@@ -50,6 +50,21 @@ try {
   const names = tools.map((t) => t.name).sort();
   check('tools/list', JSON.stringify(names) === JSON.stringify(['apply_edits', 'apply_update', 'build_editor', 'check_fonts', 'check_update', 'close_editor', 'diagram_mermaid', 'editor_action', 'editor_assign_project', 'editor_get', 'editor_import', 'editor_list_documents', 'editor_new', 'editor_ops', 'editor_outline', 'editor_trash', 'export_design_pack', 'export_document', 'harvest_crawl', 'harvest_merge', 'harvest_model', 'harvest_sources', 'host_health', 'learning_conflicts', 'learning_distill', 'learning_export', 'learning_forget', 'learning_import', 'learning_promote', 'learning_retire', 'learning_rules', 'open_in_editor', 'open_recent_document', 'picker_cancel', 'picker_choose', 'picker_go', 'picker_mkdir', 'picker_open', 'picker_state', 'recent_documents', 'render_diagram', 'sources_evidence', 'sources_frames', 'sources_get', 'sources_list', 'sources_write', 'validate_edits']), names.join(','));
   check('every tool has a description and an input schema', tools.every((t) => t.description && t.inputSchema?.type === 'object'));
+  {
+    // Skills over MCP: the business-wrap skill is listed with a SHA-256 manifest that matches SKILL.md on disk
+    const { z } = await import('zod');
+    const any = z.object({}).passthrough();
+    const list = await client.request({ method: 'skills/list', params: {} }, any);
+    const e = (list.skills || []).find((s) => s.frontmatter?.name === 'business-wrap');
+    const md = fs.readFileSync(path.join(REPO, 'SKILL.md'));
+    const top = e?.resources?.find((r) => r.uri === e.uri);
+    check('skills/list: business-wrap with the SKILL.md digest', !!top && top.digest === `sha256:${crypto.createHash('sha256').update(md).digest('hex')}` && top.size === md.length, e?.uri);
+    const read = await client.readResource({ uri: 'skill://business-wrap/bible/04-edits-contract.md' });
+    check('resources/read: a bible file the skill links to', /edits/i.test(read.contents?.[0]?.text || ''));
+    let refused = false;
+    try { await client.request({ method: 'skills/get', params: { uri: 'skill://nope/SKILL.md' } }, any); } catch (err) { refused = err.code === -32602; }
+    check('skills/get: an unknown skill is -32602', refused);
+  }
 
   let r = await client.callTool({ name: 'validate_edits', arguments: { edits: editsFile } });
   {

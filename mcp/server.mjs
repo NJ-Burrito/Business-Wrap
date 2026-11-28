@@ -21,6 +21,25 @@ import { registerLearningTools } from '../engine/learning/mcp-tools.mjs';
 import { registerSourcesTools } from '../engine/sources/mcp-tools.mjs';
 import { open as openEditor, close as closeEditors, library } from '../engine/cli.mjs';
 import { harvestSources } from '../engine/harvest/sources.mjs';
+import { skillCatalog } from './skills-mcp.mjs';
+
+// Skills over MCP (io.modelcontextprotocol/skills): the business-wrap skill travels with this server, so a client
+// that loads skills from MCP servers gets the SKILL.md that matches these tools. The skill root is the repo, so only
+// SKILL.md and the documents it points to are served (the spec allows 512 files / 16 MiB per skill).
+const SKILL_FILES = ['bible', 'docs/guide.md', 'docs/guide.ar.md', 'mcp/README.md', 'mcp/README.ar.md', 'fonts/README.md',
+  'design/README.md', 'templates/_doctypes/README.md', 'templates/pack.schema.json'];
+function serveSkills(server) {
+  const skills = skillCatalog([{ dir: REPO, files: SKILL_FILES }]);
+  server.server.registerCapabilities({ resources: {}, extensions: skills.capability });
+  const on = (method, fn) => server.server.setRequestHandler(
+    z.object({ method: z.literal(method), params: z.object({}).passthrough().optional() }).passthrough(),
+    async (req) => fn(req.params || {}));
+  on('skills/list', () => skills.list());
+  on('skills/get', (p) => skills.get(p.uri));
+  on('resources/list', () => skills.resources());
+  on('resources/templates/list', () => ({ resourceTemplates: [] }));
+  on('resources/read', (p) => skills.read(p.uri));
+}
 
 const pkg = JSON.parse(fs.readFileSync(path.join(REPO, 'package.json'), 'utf8'));
 const readJson = (p) => JSON.parse(fs.readFileSync(path.resolve(p), 'utf8'));
@@ -422,5 +441,6 @@ UPDATE AVAILABLE: Business-Wrap ${notice.latest} (installed ${notice.current}). 
   registerEditorTools(server, z, guard);
   registerLearningTools(server, z, guard);
   registerSourcesTools(server, z, guard);
+  serveSkills(server);
   return server;
 }
