@@ -17,6 +17,14 @@
 
 **Jump to:** [🧐 What is it?](#-what-is-it) · [📑 The document studio](#-the-document-studio) · [🚀 Start in 3 steps](#-start-in-3-steps) · [✅ Before you start](#-before-you-start) · [🔒 Is it safe?](#-is-it-safe) · [❓ Questions](#-questions) · [🆘 Problems?](#-problems) · [💻 For developers](#-for-developers--للمطورين)
 
+**Install (Claude Code plugin, one line):**
+
+```bash
+claude plugin marketplace add NJ-Burrito/Business-Wrap && claude plugin install business-wrap@business-wrap
+```
+
+Other ways (release zip, MCP only, from source): [Install](#-install).
+
 ## 🧐 What is it?
 
 📄 Business-Wrap writes the documents a business analyst or a tester hands to a client or to another department: a requirements specification, a test plan, a user manual, release notes, minutes and more. **17 document types**, each with its own designed layout.
