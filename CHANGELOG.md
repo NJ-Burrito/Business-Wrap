@@ -10,6 +10,17 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follo
 
 ## [Unreleased]
 
+### Added
+- «Font» on the text and table-cell format bars is now grouped: Thmanyah fonts, outside fonts added to this document (with «+ Add an outside font…», ttf / otf / woff), and this computer's fonts, which show only when asked for, so the list stays short.
+- MCP: the skills extension now declares `directoryRead` and answers `resources/directory/read` for `skill://business-wrap` and its folders.
+
+<div dir="rtl">
+
+- «نوع الخط» في شريطي تنسيق النص والخلايا صار مقسّمًا: خطوط ثمانية، وخطوط خارجية مضافة إلى هذه الوثيقة (مع «+ إضافة خط خارجي…»)، وخطوط هذا الجهاز عند طلبها فقط، فتبقى القائمة قصيرة.
+- MCP: امتداد المهارات يعلن `directoryRead` ويجيب `resources/directory/read`.
+
+</div>
+
 ## [0.25.0] - 2026-11-28
 
 ### ⚡ In 10 seconds / في عشر ثوان

@@ -64,6 +64,16 @@ try {
     let refused = false;
     try { await client.request({ method: 'skills/get', params: { uri: 'skill://nope/SKILL.md' } }, any); } catch (err) { refused = err.code === -32602; }
     check('skills/get: an unknown skill is -32602', refused);
+    const caps = client.getServerCapabilities();
+    check('skills: directoryRead declared', caps?.extensions?.['io.modelcontextprotocol/skills']?.directoryRead === true);
+    const rootDir = await client.request({ method: 'resources/directory/read', params: { uri: 'skill://business-wrap' } }, any);
+    const kids = (rootDir.resources || []).map((r) => `${r.name}:${r.mimeType}`);
+    check('directory/read: root lists SKILL.md and bible/ as a directory', rootDir.resultType === 'complete' && kids.includes('SKILL.md:text/markdown') && kids.includes('bible:inode/directory') && typeof rootDir.ttlMs === 'number', kids.join(' '));
+    const bibleDir = await client.request({ method: 'resources/directory/read', params: { uri: 'skill://business-wrap/bible' } }, any);
+    check('directory/read: bible/ lists the edits contract', (bibleDir.resources || []).some((r) => r.uri === 'skill://business-wrap/bible/04-edits-contract.md'));
+    let notDir = false;
+    try { await client.request({ method: 'resources/directory/read', params: { uri: 'skill://business-wrap/SKILL.md' } }, any); } catch (err) { notDir = err.code === -32602; }
+    check('directory/read: a file is -32602', notDir);
   }
 
   let r = await client.callTool({ name: 'validate_edits', arguments: { edits: editsFile } });
