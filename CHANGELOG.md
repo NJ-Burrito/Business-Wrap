@@ -10,7 +10,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follo
 
 ## [Unreleased]
 
-### Added
+## [0.26.0] - 2026-11-30
+
+### ⚡ In 10 seconds / في عشر ثوان
 - «Font» on the text and table-cell format bars is now grouped: Thmanyah fonts, outside fonts added to this document (with «+ Add an outside font…», ttf / otf / woff), and this computer's fonts, which show only when asked for, so the list stays short.
 - MCP: the skills extension now declares `directoryRead` and answers `resources/directory/read` for `skill://business-wrap` and its folders.
 - SRS document type: a one-page «Review notes form» (`reviewForm` in the document JSON) as page 2, after the cover and before the document control. A reviewer writes page, section, note and type (edit, add, delete) on 12 numbered rows; a tinted column is left for the company's response. It is part of the page model in the HTML editor, the PDF and the DOCX, uses the theme's own colour roles, is editable in place at `/reviewForm/...` and is switched off with `layout.hide` holding `review` (Design panel, parts list).
