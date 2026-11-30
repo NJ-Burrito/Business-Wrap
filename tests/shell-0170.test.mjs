@@ -195,7 +195,7 @@ for (const width of [1366, 1920]) {
       await close();
       await open('fmtFont');
       const f0 = await state();
-      await page.evaluate(() => { const f = document.getElementById('bw-ui-host').shadowRoot.querySelector('.dialog select'); f.value = [...f.options].pop().value; f.dispatchEvent(new Event('change', { bubbles: true })); });
+      await page.evaluate(() => { const f = document.getElementById('bw-ui-host').shadowRoot.querySelector('.dialog select'); f.value = [...f.options].filter((o) => !o.value.startsWith('__bw_font_')).pop().value; /* the last real face: the list ends in actions */ f.dispatchEvent(new Event('change', { bubbles: true })); });
       const f1 = await state();
       check(`N13 ${L}: the font dialog previews the face chosen and shows every row in its own face`, !!f0 && f0.optFonts.length >= 2 && f0.optFonts.every(Boolean) && f1.family !== f0.family && f1.family.includes(f1.v), JSON.stringify({ f0: f0?.family, f1: f1?.family, v: f1?.v, opts: f0?.optFonts }));
       await close();

@@ -39,6 +39,7 @@ function serveSkills(server) {
   on('resources/list', () => skills.resources());
   on('resources/templates/list', () => ({ resourceTemplates: [] }));
   on('resources/read', (p) => skills.read(p.uri));
+  on('resources/directory/read', (p) => skills.dir(p.uri));
 }
 
 const pkg = JSON.parse(fs.readFileSync(path.join(REPO, 'package.json'), 'utf8'));
