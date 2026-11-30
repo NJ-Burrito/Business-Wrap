@@ -26,6 +26,7 @@ sys.modules.setdefault('build_docx', sys.modules[__name__])
 import theme as theme_mod
 import model_docx as MD
 import cover_design as CD
+import docx_review as RV
 DEFAULT_BODY_FONT = 'thmanyah serif text'
 HANDLED_KINDS = frozenset({'prose', 'subhead', 'table', 'figure', 'diagram', 'stories', 'gap', 'shots'})
 from docx_text import (ARABIC, LATIN_DIGIT, OPENERS, split_by_script, set_para_bidi, LRI, PDI, RLM, _TRAILING_CLOSERS, _CLOSER_MATE, add_script_runs)
@@ -153,7 +154,15 @@ def build(doc_json: Path, out_docx: Path, logo: Path | None, font: str, workdir:
         else:
             CD.tighten_cover_header(cover_section, cv)
     spine_front = bool(cv and cv['design'] == 'spine' and 'cover' not in hide and TYPED)
+    _review_foot = None
+    if RV.review_shown(data):  # the review-notes form: page 2, after the cover and before the document control
+        _review_foot = RV.add_review_form(document, data, font, roles, counters)
     add_control_front_matter(document, data, font, counters, toc=toc, spine=spine_front)
+    if _review_foot is not None:  # what comes after the form starts a new page
+        _nx = _review_foot._p.getnext()
+        if _nx is not None and _nx.tag == qn('w:p'):
+            from docx.text.paragraph import Paragraph
+            Paragraph(_nx, document._body).paragraph_format.page_break_before = True
     _front_shown = bool(set(('control', 'revisions', 'toc')) - hide) or bool(data.get('approvals'))
     _first_ci = next((k for k, c in enumerate(data['chapters']) if not c.get('hidden')), -1)
     _ch1_break = spine_front and _front_shown  # 0.19.0 C11: chapter 1 opens on a new page after the front matter

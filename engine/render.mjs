@@ -968,6 +968,55 @@ export function shotBox(block) {
   const w = Math.min(120, (90 * rw) / rh);
   return { w: +w.toFixed(2), h: +((w * rh) / rw).toFixed(2), rw, rh };
 }
+/** 0.20.0 the review-notes form (`doc.reviewForm`): one A4 page after the cover and before the document control, a form a reviewer fills by hand.
+ *  It reads the theme's own roles (primary = navy, accent = gold, card, rules); '' (no byte) for a document without one, or with `layout.hide` holding `review`. */
+export const reviewFormShown = (doc) => !!doc?.reviewForm && typeof doc.reviewForm === 'object' && Array.isArray(doc.reviewForm.columns) && !(doc.layout?.hide || []).includes('review');
+function reviewFormCss(doc, fam = {}) {
+  if (!reviewFormShown(doc)) return '';
+  const g = pageGeom(doc);
+  const mg = marginsOf(doc) || MARGIN_DEFAULT;
+  const h = Math.floor((g.h - mg.top - mg.bottom - 1) * 10) / 10; // the page's content height less 1 mm, so the form never spills a second page
+  const T = '.bw-doc .bw-review';
+  const D = fam.display ? `${fam.display},serif` : 'serif';
+  return `/* 0.20.0 review-notes form: one page, the table fills its height */
+${T}{--rf-bleed:7mm;height:${h}mm;display:flex;flex-direction:column;break-after:page;break-inside:avoid;
+  margin-inline:calc(var(--rf-bleed) - var(--pm-start,var(--page-side))) calc(var(--rf-bleed) - var(--pm-end,var(--page-side)));line-height:1.55}
+${T} .rf-top{display:flex;flex-direction:column;gap:1.8mm;padding:0 calc(var(--pm-start,var(--page-side)) - var(--rf-bleed)) 2.5mm;border-bottom:1.2px solid var(--accent-rule);margin-bottom:3mm}
+${T} .rf-title{font-family:${D};font-size:var(--t-h1);font-weight:700;color:var(--primary);line-height:1.35}
+${T} .rf-who{display:flex;gap:4mm;font-size:var(--t-table);color:var(--muted);white-space:nowrap}
+${T} .rf-who span{display:flex;align-items:flex-end;gap:1.5mm}
+${T} .rf-who i{display:inline-block;width:30mm;height:4mm;border-bottom:1px solid var(--muted)}
+${T} .rf-who i.s{width:20mm}
+${T} .rf-steps{display:grid;grid-template-columns:1fr 1.45fr 1fr;margin-bottom:3.5mm;border-bottom:1px solid var(--rule)}
+${T} .rf-step{display:flex;gap:2.2mm;align-items:baseline;padding:0 3mm 2.5mm;font-size:var(--t-table);line-height:1.5}
+${T} .rf-step+.rf-step{border-inline-start:1px solid var(--rule)}
+${T} .rf-step .n{flex:none;font-family:${D};font-size:var(--t-h3);font-weight:700;color:var(--accent)}
+${T} .rf-step strong{display:block;color:var(--primary)}
+${T} .rf-step.co strong{color:var(--accent)}
+${T} .rf-step .chip{font-weight:700;color:var(--primary)}
+${T} .rf-form{flex:1;display:flex;min-height:0}
+${T} table.rf.rf{width:100%;height:100%;margin:0;border-collapse:collapse;table-layout:fixed;font-size:var(--t-table);line-height:1.3}
+${T} table.rf.rf th{background:none;color:var(--primary);font-weight:700;padding:2mm;text-align:center;vertical-align:middle;border-bottom:1.2pt solid var(--primary)}
+${T} table.rf.rf th+th{border-inline-start:1px solid var(--rule-strong)}
+${T} table.rf.rf th.co{color:var(--accent);border-bottom-color:var(--accent-rule);border-inline-start:1.2pt solid var(--accent-rule)}
+${T} table.rf.rf tr.own th{font-size:var(--t-table);padding:1.1mm 2mm;border-bottom:0}
+${T} table.rf.rf tr.own th.rev{background:var(--primary-100);color:var(--primary)}
+${T} table.rf.rf tr.own th.co{background:var(--card);color:var(--accent)}
+${T} table.rf.rf tr.own th i{display:inline-block;width:1.8mm;height:1.8mm;border-radius:50%;background:currentColor;margin-inline-end:1.5mm;vertical-align:middle}
+${T} table.rf.rf td{padding:.6mm 2mm;vertical-align:top;background:none;border-bottom:1px solid var(--rule-strong)}
+${T} table.rf.rf td+td{border-inline-start:1px solid var(--rule-strong)}
+${T} table.rf.rf tbody tr:last-child td{border-bottom:1.2pt solid var(--muted)}
+${T} table.rf.rf td.n{text-align:center;vertical-align:middle;font-family:${D};font-weight:700;color:var(--accent)}
+${T} table.rf.rf td.co{background:var(--card);border-inline-start:1.2pt solid var(--accent-rule)}
+${T} table.rf.rf td.ty{vertical-align:middle}
+${T} .rf-cb{display:flex;align-items:center;gap:1.6mm;font-size:var(--t-table);line-height:1.1;color:var(--ink-soft,var(--ink))}
+${T} .rf-cb i{flex:none;width:3mm;height:3mm;border:1.2px solid var(--ink-soft,var(--ink));border-radius:.4mm;background:#fff}
+${T} .rf-foot{display:flex;justify-content:space-between;font-size:var(--t-table);color:var(--muted);margin-top:1.8mm;padding:0 calc(var(--pm-start,var(--page-side)) - var(--rf-bleed))}
+${T} .rf-foot .line{display:inline-block;min-width:10mm;border-bottom:1px solid var(--muted)}
+${T} table.rf.rf td.co,${T} table.rf.rf tr.own th{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+`;
+}
+
 /** The page-flow and status polish of a typed document; '' (no byte) for any other document. */
 export function polishCss(doc) {
   if (!isTyped(doc)) return '';
@@ -1084,7 +1133,7 @@ ${modelCss(doc)}${sanitizeCss(doc.design?.css).css}
   const paper = safeToken(['paper', theme.vars.paper]) ? theme.vars.paper : '#fff';
   const PAGE_ART_MM = 140;
   // 0.18.0: the cover designs and the user manual's look; '' (and no byte) for a document that asks for neither
-  const designCss = [coverCss(doc, theme, { display }), manualCss(doc), polishCss(doc), tableKeysCss(doc)].filter(Boolean).map((s) => (s.endsWith('\n') ? s : `${s}\n`)).join('');
+  const designCss = [coverCss(doc, theme, { display }), manualCss(doc), polishCss(doc), tableKeysCss(doc), reviewFormCss(doc, { display })].filter(Boolean).map((s) => (s.endsWith('\n') ? s : `${s}\n`)).join('');
   return `${doc ? uploadedFontCss(doc) : ''}
 *{box-sizing:border-box}
 :root{
@@ -2241,14 +2290,39 @@ ${partsArr.map((part, k) => `<div class="${partClass(k)}" data-b="${attr(b)}" da
   <table class="control"${o.editor ? ` data-rows="/controlTable/rows" data-cols="/controlTable/columns" data-w="${w}"` : ''}><colgroup>${cols}</colgroup>${rowsC
     .map((row, r) => `<tr${o.editor ? ` data-r="${r}"` : ''}>${Array.from({ length: w }, (_, k) => cell(row[k], r, k)).join('')}</tr>`).join('')}</table>${extra}</div>`;
   }
+  // 0.20.0: the review-notes form (`doc.reviewForm`): page 2, after the cover and before the document control; editable in place at /reviewForm/...
+  const reviewForm = () => {
+    const f = doc.reviewForm;
+    if (!reviewFormShown(doc)) return '';
+    const fp = (k, i) => `/reviewForm/${k}${i === undefined ? '' : '/' + i}`;
+    const txt = (k, v = f[k]) => `<span${dp(fp(k))}>${bidi(v ?? '')}</span>`;
+    const steps = (f.steps || []).map((s, i) => `<div class="rf-step${s.company ? ' co' : ''}"><b class="n">${i + 1}</b><div><strong${dp(`/reviewForm/steps/${i}/title`)}>${bidi(s.title ?? '')}</strong><span${dp(`/reviewForm/steps/${i}/text`)}>${bidi(s.text ?? '')}</span>${s.chip ? `<br><span class="chip"${dp(`/reviewForm/steps/${i}/chip`)}>${bidi(s.chip)}</span>` : ''}</div></div>`).join('');
+    const cols = f.columns;
+    const widths = Array.isArray(f.colWidths) && f.colWidths.length === cols.length ? f.colWidths : [4.5, 10, 12.5, 36.5, 10, 26.5];
+    const last = cols.length - 1;
+    const n = Math.min(40, Math.max(1, Math.round(+f.rows || 12)));
+    const types = (f.types || []).map((t, i) => `<div class="rf-cb"><i></i><span${dp(`/reviewForm/types/${i}`)}>${bidi(t)}</span></div>`).join('');
+    const rows = Array.from({ length: n }, (_, r) => `<tr><td class="n">${r + 1}</td><td></td><td></td><td></td><td class="ty">${types}</td><td class="co"></td></tr>`).join('');
+    const ft = f.foot || {};
+    return `<div class="bw-review" data-part="review">
+  <div class="rf-top"><div class="rf-title" role="heading" aria-level="2"${dp(fp('title'))}>${bidi(f.title ?? '')}</div>
+    <div class="rf-who"><span><span${dp(fp('reviewer'))}>${bidi(f.reviewer ?? '')}</span><i></i></span><span><span${dp(fp('date'))}>${bidi(f.date ?? '')}</span><i class="s"></i></span></div></div>
+  <div class="rf-steps">${steps}</div>
+  <div class="rf-form"><table class="rf"><colgroup>${cols.map((_, i) => `<col style="width:${+widths[i] || 10}%">`).join('')}</colgroup>
+    <thead><tr class="own"><th class="rev" colspan="${last}"><i></i><span${dp('/reviewForm/bands/reviewer')}>${bidi(f.bands?.reviewer ?? '')}</span></th><th class="co"><i></i><span${dp('/reviewForm/bands/company')}>${bidi(f.bands?.company ?? '')}</span></th></tr>
+    <tr class="cols">${cols.map((c, i) => `<th${i === last ? ' class="co"' : ''}${dp(`/reviewForm/columns/${i}`)}>${bidi(c)}</th>`).join('')}</tr></thead>
+    <tbody>${rows}</tbody></table></div>
+  <div class="rf-foot"><span${dp('/reviewForm/foot/more')}>${bidi(ft.more ?? '')}</span><span><span${dp('/reviewForm/foot/page')}>${bidi(ft.page ?? '')}</span> <span class="line"></span> <span${dp('/reviewForm/foot/of')}>${bidi(ft.of ?? '')}</span> <span class="line"></span></span></div>
+</div>`;
+  };
   const order = [...(doc.layout?.front || []).filter((k) => FRONT[k]), ...Object.keys(FRONT).filter((k) => !(doc.layout?.front || []).includes(k))];
   // 0.19.0 C10: the parts `layout.back` names (a form and a sheet: control and revisions by default; approvals go with control) print after the last
   // chapter under «Document control»; a form and a sheet print no contents list
   const back = backOf(doc);
   const backSet = new Set(back.includes('control') && FRONT.approvals ? [...back, 'approvals'] : back);
   const shown = order.filter((k) => !hide.has(k) && !backSet.has(k) && !(k === 'toc' && noContents(doc)));
-  const front = shown.length ? `<h2>${lb('controlChapter')}</h2>
-  ${shown.map((k) => FRONT[k]()).join(NL)}` : '';
+  const front = reviewForm() + (shown.length ? `<h2>${lb('controlChapter')}</h2>
+  ${shown.map((k) => FRONT[k]()).join(NL)}` : '');
   const backKeys = order.filter((k) => backSet.has(k) && !hide.has(k));
   const backPart = backKeys.length ? `<section class="chapter bw-back" data-part="back"${pageStyle(PM.segments.length - 1)}><h2>${lb('backMatter', L.backMatter ?? FAMILY_LABELS.backMatter[lang])}</h2>
   ${backKeys.map((k) => FRONT[k]()).join(NL)}</section>` : '';
