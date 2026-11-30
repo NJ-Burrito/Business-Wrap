@@ -1,7 +1,8 @@
 // Skills over MCP (extension io.modelcontextprotocol/skills, SEP-2640): serve a skill folder from the server itself,
 // so the skill a client loads always matches the server version. No dependencies.
 // skills/list and skills/get return each skill's frontmatter and a complete manifest (uri, sha256 digest, size);
-// resources/read returns the bytes. The folder is read on every call, so a changed file gets a new digest at once.
+// resources/read returns the bytes; resources/directory/read (directoryRead) lists one directory's direct children.
+// The folder is read on every call, so a changed file gets a new digest at once.
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -70,7 +71,7 @@ export function skillCatalog(skills) {
     return s && s.rels.has(m[2]) ? { s, rel: m[2] } : null;
   };
   return {
-    capability: { [SKILLS_EXT]: {} },
+    capability: { [SKILLS_EXT]: { directoryRead: true } },
     list: () => ({ resultType: 'complete', skills: load().map((x) => x.entry), ...TTL }),
     get: (uri) => {
       const f = find(uri);
@@ -79,6 +80,24 @@ export function skillCatalog(skills) {
     },
     resources: () => ({ resources: load().flatMap((x) => x.entry.resources.map((r) => ({
       uri: r.uri, name: r.uri.slice('skill://'.length), mimeType: mime(r.uri), size: r.size }))) }),
+    /** resources/directory/read: the direct children of skill://<name>[/<sub>], built from the same served set as the
+     *  manifest, so a listing never names a file the manifest leaves out. No trailing slash (spec); one page. */
+    dir: (uri) => {
+      const m = /^skill:\/\/([^/]+)(?:\/(.+?))?\/?$/.exec(String(uri || ''));
+      const s = m && load().find((x) => x.entry.frontmatter.name === m[1]);
+      const sub = m?.[2] || '';
+      const pre = sub ? `${sub}/` : '';
+      if (!s || (sub && ![...s.rels].some((r) => r.startsWith(pre)))) throw new SkillError(`Not a directory: ${uri}`);
+      const kids = new Map();
+      for (const r of s.rels) {
+        if (!r.startsWith(pre)) continue;
+        const [head, ...rest] = r.slice(pre.length).split('/');
+        const u = `skill://${m[1]}/${pre}${head}`;
+        if (rest.length) kids.set(u, { uri: u, name: head, mimeType: 'inode/directory' });
+        else kids.set(u, { uri: u, name: head, mimeType: mime(head), size: fs.statSync(path.join(s.dir, pre + head)).size });
+      }
+      return { resultType: 'complete', resources: [...kids.values()].sort((a, b) => a.uri.localeCompare(b.uri)), ...TTL };
+    },
     read: (uri) => {
       const f = find(uri);
       if (!f) throw new SkillError(`Resource not found: ${uri}`);

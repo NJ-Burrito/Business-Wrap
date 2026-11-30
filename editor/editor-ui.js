@@ -502,7 +502,7 @@ function arriveEl(el) { clearTimeout(el.bwLeave); el.bwLeave = 0; el.classList.r
 /** 0.17.0 (note 13): `preview` = { text, css(value) -> inline css, opt?(value) -> css of one list row, chips? } draws a live preview of the value under the field:
  *  the text under the selection (else a sample) in the face, size and colour being chosen, at its real point size, updated on every keystroke / arrow / click.
  *  A list shows each row in its own face; `chips` are one-press values (the type scale). */
-function ask(label, value = '', { type = 'text', options = [], min, max, step, preview = null } = {}) {
+function ask(label, value = '', { type = 'text', options = [], min, max, step, preview = null, now = [] } = {}) {
   const d = root.querySelector('.dialog');
   if (!d.hidden && d.bwDirty?.()) { dlgNudge(d); return Promise.resolve(''); }
   d.bwCancel?.();
@@ -510,9 +510,11 @@ function ask(label, value = '', { type = 'text', options = [], min, max, step, p
   d.hidden = false;
   d.setAttribute('aria-label', label);
   const num = (k, v) => (v != null ? ` ${k}="${esc(String(v))}"` : '');
+  // a select option is a value, a [value, label] pair, or (one level) {group, options} for an <optgroup>
+  const opt = (o) => { const [v, l] = Array.isArray(o) ? o : [o, o]; return `<option value="${esc(v)}"${v === value ? ' selected' : ''}${preview?.opt ? ` style="${attr(preview.opt(v))}"` : ''}>${esc(l)}</option>`; };
   const field = type === 'color' ? `<input type="color" value="${esc(/^#[0-9a-f]{6}$/i.test(value) ? value : '#000000')}" />`
     : type === 'number' ? `<input type="number" inputmode="decimal" value="${esc(String(value))}"${num('min', min)}${num('max', max)}${num('step', step)} />`
-      : type === 'select' ? `<select>${options.map((o) => { const [v, l] = Array.isArray(o) ? o : [o, o]; return `<option value="${esc(v)}"${v === value ? ' selected' : ''}${preview?.opt ? ` style="${attr(preview.opt(v))}"` : ''}>${esc(l)}</option>`; }).join('')}</select>`
+      : type === 'select' ? `<select>${options.map((o) => (o?.group ? `<optgroup label="${esc(o.group)}">${o.options.map(opt).join('')}</optgroup>` : opt(o))).join('')}</select>`
         : `<textarea rows="3">${esc(value)}</textarea>`;
   const pvHtml = preview ? `${preview.chips ? `<div class="dlg-chips" role="group" aria-label="${esc(t('ux.previewSizes'))}">${preview.chips.map((c) => `<button type="button" class="b" data-chip="${esc(String(c))}"><span class="w">${esc(String(c))}</span></button>`).join('')}</div>` : ''}<div class="dlg-prev"><span class="dlg-prev-k">${esc(t('ux.preview'))}</span><div class="dlg-prev-t" dir="auto" role="img" aria-label="${esc(t('ux.preview'))}">${esc(preview.text || t('ux.previewSample'))}</div></div>` : '';
   d.innerHTML = `<label>${esc(label)}${field}</label>${preview ? pvHtml : ''}<p class="dlg-hint" hidden>${esc(t('ux.dlgKeep'))}</p><div class="btns"><button type="button" class="b primary" data-k="ok"><span class="w">${esc(t('save'))}</span></button><button type="button" class="b" data-k="no"><span class="w">${esc(t('close'))}</span></button></div>`;
@@ -530,6 +532,8 @@ function ask(label, value = '', { type = 'text', options = [], min, max, step, p
   return new Promise((res) => {
     const done = (v) => { d.bwDirty = null; d.bwCancel = null; leaveEl(d, () => { d.hidden = true; }); res(v); };
     d.bwCancel = () => done('');
+    // `now`: select values that act at once (an «add…» entry), without waiting for Save
+    if (now.length) f.addEventListener('change', () => { if (now.includes(f.value)) done(f.value); });
     d.onclick = (e) => {
       const k = e.target.closest('button')?.dataset.k;
       if (k) done(k === 'ok' ? f.value.trim() : '');

@@ -11,10 +11,14 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follo
 ## [Unreleased]
 
 ### Added
+- «Font» on the text and table-cell format bars is now grouped: Thmanyah fonts, outside fonts added to this document (with «+ Add an outside font…», ttf / otf / woff), and this computer's fonts, which show only when asked for, so the list stays short.
+- MCP: the skills extension now declares `directoryRead` and answers `resources/directory/read` for `skill://business-wrap` and its folders.
 - SRS document type: a one-page «Review notes form» (`reviewForm` in the document JSON) as page 2, after the cover and before the document control. A reviewer writes page, section, note and type (edit, add, delete) on 12 numbered rows; a tinted column is left for the company's response. It is part of the page model in the HTML editor, the PDF and the DOCX, uses the theme's own colour roles, is editable in place at `/reviewForm/...` and is switched off with `layout.hide` holding `review` (Design panel, parts list).
 
 <div dir="rtl">
 
+- «نوع الخط» في شريطي تنسيق النص والخلايا صار مقسّمًا: خطوط ثمانية، وخطوط خارجية مضافة إلى هذه الوثيقة (مع «+ إضافة خط خارجي…»)، وخطوط هذا الجهاز عند طلبها فقط، فتبقى القائمة قصيرة.
+- MCP: امتداد المهارات يعلن `directoryRead` ويجيب `resources/directory/read`.
 - نوع وثيقة SRS: صفحة «نموذج ملاحظات المراجعة» (المفتاح `reviewForm` في JSON الوثيقة) هي الصفحة الثانية بعد الغلاف وقبل ضبط الوثيقة. يكتب المراجع الصفحة والقسم والملاحظة والنوع (تعديل، إضافة، حذف) في 12 صفاً مرقماً، ويبقى عمود ملون لرد الشركة. تظهر في المحرر وفي PDF وفي DOCX، وتستعمل ألوان القالب نفسها، وتُحرَّر في موضعها، وتُخفى بإضافة `review` إلى `layout.hide`.
 
 </div>

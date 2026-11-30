@@ -172,25 +172,53 @@ const FONTS = {
     if (FONTS.local || !('queryLocalFonts' in window) || !navigator.permissions) return;
     try { if ((await navigator.permissions.query({ name: 'local-fonts' })).state === 'granted') await FONTS.loadLocal(null, true); } catch { /* the permission name is unknown here: wait for the button */ }
   },
+  /** «نوع الخط» on the format bars: Thmanyah first, then the outside fonts added to this document (with «add»), then this
+   *  computer's fonts only on request, so the list stays short. Resolves to a usable family, or '' when cancelled. */
+  async pickRun(current, preview) {
+    const ADD = '__bw_font_add__', MACHINE = '__bw_font_machine__';
+    for (;;) {
+      const proj = FONTS.project();
+      const up = FONTS.sort([...new Set(FONTS.uploaded().map((f) => f.family))]).filter((f) => !proj.includes(f));
+      const machine = FONTS.local ? FONTS.local.map((x) => x.family).filter((f) => !proj.includes(f) && !up.includes(f)) : null;
+      const groups = [
+        { group: t('w2.fontThmanyah'), options: proj },
+        { group: t('w2.fontOutside'), options: [...up, [ADD, t('w2.fontAdd')]] },
+        { group: t('w2.fontMachine'), options: machine || [[MACHINE, t('w2.fontShowMachine')]] },
+      ].filter((g) => g.options.length);
+      const v = await ask(t('w2.fontPrompt'), FONTS.known(current) ? current : proj[0], { type: 'select', options: groups, preview, now: [ADD, MACHINE] });
+      if (v === ADD) { current = (await FONTS.addFace()) || current; continue; }
+      if (v === MACHINE) { await FONTS.loadLocal(null, true); if (!FONTS.local) toast(t('font.' + (FONTS.status || 'noApi')), 'warn'); continue; }
+      return FONTS.known(v) ? v : '';
+    }
+  },
+  /** a family a run can use: a project font, one added to this document, or a machine font already read */
+  known(fam) {
+    return !!fam && (FONTS.project().includes(fam) || FONTS.uploaded().some((f) => f.family === fam) || !!FONTS.local?.some((x) => x.family === fam));
+  },
   async upload(role) {
+    if (!(await FONTS.addFace(role))) return;
+    FONTS.toggle(role, false);
+    openDrawer('theme');
+    root.querySelector(`.drawer [data-fpopen="${role}"]`)?.focus();
+  },
+  /** read a font file into doc.design.fontFaces (given a role, it becomes that role's font); resolves to its family or '' */
+  async addFace(role = '') {
     const f = await pickFile('.ttf,.otf,.woff,.woff2,font/ttf,font/otf,font/woff,font/woff2');
-    if (!f) return;
-    if (f.size > FONT_MAX_BYTES) { toast(t('font.tooBig'), 'err'); return; }
+    if (!f) return '';
+    if (f.size > FONT_MAX_BYTES) { toast(t('font.tooBig'), 'err'); return ''; }
     const bytes = new Uint8Array(await f.arrayBuffer());
     const info = sfntFromBytes(bytes);
-    if (!info || info.format === 'ttc') { toast(t('font.badFile'), 'err'); return; }
+    if (!info || info.format === 'ttc') { toast(t('font.badFile'), 'err'); return ''; }
     const family = (info.family || f.name.replace(/\.[^.]+$/, '')).replace(/[^\p{L}\p{N}\s._-]/gu, '').trim().slice(0, 80) || 'Uploaded font';
     const src = await readAs(new Blob([bytes], { type: `font/${info.format}` }), 'url');
     const weight = info.weight >= 600 ? 700 : 400;
     const d = cur().doc;
     const next = JSON.parse(JSON.stringify(d.design || {}));
     next.fontFaces = [...(next.fontFaces || []).filter((x) => !(x.family === family && +x.weight === weight)), { family, weight, src, format: info.format, outlines: info.outlines, embed: !!info.embeddable }];
-    next.fonts = { ...(next.fonts || {}), [role]: family };
+    if (role) next.fonts = { ...(next.fonts || {}), [role]: family };
     commit([{ op: 'replace', path: '/design', value: next, old: d.design }], { mirror: true });
     toast(t('font.added', { x: family }), 'ok');
-    FONTS.toggle(role, false);
-    openDrawer('theme');
-    root.querySelector(`.drawer [data-fpopen="${role}"]`)?.focus();
+    return family;
   },
   remove(fam) {
     const d = cur().doc;
