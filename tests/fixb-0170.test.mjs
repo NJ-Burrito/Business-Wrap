@@ -44,7 +44,7 @@ try {
     return { text: pv.textContent.trim(), family: getComputedStyle(pv).fontFamily, v: f?.value, optFonts: [...d.querySelectorAll('option')].map((o) => o.style.fontFamily) };
   });
   const a = await read();
-  await page.evaluate(() => { const f = document.getElementById('bw-ui-host').shadowRoot.querySelector('.dialog select'); f.value = [...f.options].pop().value; f.dispatchEvent(new Event('change', { bubbles: true })); });
+  await page.evaluate(() => { const f = document.getElementById('bw-ui-host').shadowRoot.querySelector('.dialog select'); f.value = [...f.options].filter((o) => !o.value.startsWith('__bw_font_')).pop().value; /* the last real face: «add…» / «show this computer's fonts…» are actions, not faces */ f.dispatchEvent(new Event('change', { bubbles: true })); });
   const b = await read();
   check('cells font dialog: a live preview exists and shows the selected cell\'s text', !!a && a.text === 'Quarterly plan', JSON.stringify(a));
   check('cells font dialog: every option row is drawn in its own face', !!a && a.optFonts.length >= 2 && a.optFonts.every(Boolean), JSON.stringify(a?.optFonts));
