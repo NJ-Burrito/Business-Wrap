@@ -19,7 +19,7 @@ import { safeSvg } from '../../engine/render.mjs';
 
 export const LIMITS = { editionBytes: 14 * 1024, totalBytes: 400 * 1024, svgBytes: 6 * 1024, svgViewBox: '0 0 120 170', contrast: 4.5, graphic: 3 };
 const CONTROL_KEYS = ['documentId', 'title', 'preparedBy', 'documentType', 'classification', 'owner', 'issuedOn', 'version', 'status', 'reviewCycle'];
-const TOP_KEYS = ['composedAt', 'control', 'revisions', 'chapters', 'labels', 'openQuestions', 'controlTable', 'chrome', 'layout', 'cover'];
+const TOP_KEYS = ['composedAt', 'control', 'revisions', 'chapters', 'labels', 'openQuestions', 'controlTable', 'chrome', 'layout', 'cover', 'reviewForm'];
 const FORBIDDEN_TOP = ['design', 'coverDesign', 'docType', 'service', 'motif'];
 const dirOf = (o) => path.join(o?.root || REPO, 'templates', '_doctypes');
 const rootOf = (o) => o?.root || REPO;
@@ -274,6 +274,22 @@ export function blockKeyErrors(b, where) {
   }
   return { errors, warnings };
 }
+/** 0.20.0: `reviewForm` (the review-notes page after the cover): text leaves, three steps, six columns, 1 to 40 empty rows, the tick-box words. */
+export function reviewFormErrors(f, ed) {
+  const isStr = (v) => typeof v === 'string' && v.trim() !== '';
+  const e = [];
+  if (!f || typeof f !== 'object' || Array.isArray(f)) return [`${ed}: reviewForm must be an object`];
+  for (const k of ['title', 'reviewer', 'date']) if (!isStr(f[k])) e.push(`${ed}: reviewForm.${k} is missing`);
+  if (!Array.isArray(f.steps) || !f.steps.length || f.steps.length > 4 || !f.steps.every((s) => s && isStr(s.title) && isStr(s.text))) e.push(`${ed}: reviewForm.steps is 1 to 4 steps with a title and a text`);
+  if (!f.bands || !isStr(f.bands.reviewer) || !isStr(f.bands.company)) e.push(`${ed}: reviewForm.bands needs reviewer and company`);
+  if (!Array.isArray(f.columns) || f.columns.length < 3 || f.columns.length > 8 || !f.columns.every(isStr)) e.push(`${ed}: reviewForm.columns is 3 to 8 headings`);
+  if (Array.isArray(f.columns) && Array.isArray(f.colWidths) && f.colWidths.length !== f.columns.length) e.push(`${ed}: reviewForm.colWidths must have one width per column`);
+  if (!Array.isArray(f.types) || f.types.length > 5 || !f.types.every(isStr)) e.push(`${ed}: reviewForm.types is at most 5 words`);
+  if (!Number.isInteger(f.rows) || f.rows < 1 || f.rows > 40) e.push(`${ed}: reviewForm.rows is a whole number from 1 to 40`);
+  if (!f.foot || !['more', 'page', 'of'].every((k) => isStr(f.foot[k]))) e.push(`${ed}: reviewForm.foot needs more, page and of`);
+  return e;
+}
+
 /** S6: `approvals` rows (Role, Name, Organisation, Date, Signature) are allowed in typed content while name, date and signature are empty (C7). */
 export function approvalsErrors(rows, ed) {
   if (!Array.isArray(rows)) return [`${ed}: approvals must be an array of rows`];
@@ -341,6 +357,7 @@ export function shapeOf(doc) {
     layout: doc.layout || null,
     chapters: (doc.chapters || []).map((c) => ({ blocks: (c.blocks || []).map(blockShape), sections: (c.sections || []).map((s) => (s.blocks || []).map(blockShape)) })),
     openQuestions: (doc.openQuestions || []).length,
+    reviewForm: isPlain(doc.reviewForm) ? { steps: (doc.reviewForm.steps || []).map((x) => !!x.chip + ':' + !!x.company), cols: (doc.reviewForm.columns || []).length, types: (doc.reviewForm.types || []).length, rows: doc.reviewForm.rows } : null,
     cover: isPlain(doc.cover) ? {
       cols: doc.cover.cols ?? null,
       fields: Array.isArray(doc.cover.fields) ? doc.cover.fields.map((f) => f?.kind || 'text') : null,
@@ -397,6 +414,7 @@ function docErrors(doc, ed, t, isSource, warn = () => {}) {
   const allowed = new Set([...TOP_KEYS, ...(isSource ? ['service', 'approvals'] : [])]);
   for (const k of Object.keys(doc)) {
     if (!isSource && FORBIDDEN_TOP.includes(k)) e.push(`${ed}: «${k}» is composed from type.json, never written in the content`);
+    else if (k === 'reviewForm') e.push(...reviewFormErrors(doc[k], ed));
     else if (k === 'approvals') e.push(...approvalsErrors(doc[k], ed)); // 0.19.0 S6 (C7): rows to be signed print on the control page
     else if (!allowed.has(k)) e.push(`${ed}: unknown top-level key «${k}»`);
   }

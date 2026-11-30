@@ -66,6 +66,50 @@
   "layout": {
     "tocDepth": 1
   },
+  "reviewForm": {
+    "title": "Review notes form: Software Requirements Specification (SRS)",
+    "reviewer": "Reviewer name",
+    "date": "Date",
+    "steps": [
+      {
+        "title": "Do not write on the document",
+        "text": "Record all notes in the table below only."
+      },
+      {
+        "title": "For each note",
+        "text": "Page · section or clause · note and required change · type:",
+        "chip": "Edit · Add · Delete"
+      },
+      {
+        "title": "Company column",
+        "text": "«Company response / action taken» is filled in by the company after it receives the form.",
+        "company": true
+      }
+    ],
+    "bands": {
+      "reviewer": "Filled in by the reviewer",
+      "company": "Filled in by the company"
+    },
+    "columns": [
+      "#",
+      "Page",
+      "Section / clause",
+      "Note and required change",
+      "Type",
+      "Company response / action taken"
+    ],
+    "types": [
+      "Edit",
+      "Add",
+      "Delete"
+    ],
+    "rows": 12,
+    "foot": {
+      "more": "Need more space? Print an extra copy of this page.",
+      "page": "Form page",
+      "of": "of"
+    }
+  },
   "chapters": [
     {
       "number": "1",
