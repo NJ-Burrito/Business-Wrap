@@ -155,7 +155,9 @@ ${ld ? `<script type="application/ld+json">${ld}</script>\n` : ''}<link rel="ico
 <link rel="stylesheet" href="${pre}assets/tokens.css">
 <link rel="stylesheet" href="${pre}assets/icons.css">
 <link rel="stylesheet" href="${pre}assets/site.css">
-<script src="${pre}assets/site.js" defer></script>`;
+<link rel="stylesheet" href="${pre}assets/nj-signature.css">
+<script src="${pre}assets/site.js" defer></script>
+<script src="${pre}assets/nj-signature.js" defer></script>`;
 }
 
 // The wordmark is live text in Thmanyah Serif Display beside the inlined cover mark (the mark builds on load, c.3).
@@ -228,6 +230,7 @@ function footer(lang, pre) {
     <div class="foot-brand">${mark('is-dark')}<p><strong>${T[lang].name}</strong><span>${ar ? 'أدلة تدخل. وثيقة واحدة بلغتين.' : 'Evidence in. One document, two languages.'}</span></p></div>
     <nav class="foot-row" aria-label="${ar ? 'صفحات الموقع' : 'Site pages'}">${legal}</nav>
     <nav class="foot-row foot-family" aria-label="${ar ? 'العائلة والروابط' : 'Family and links'}"><a href="https://nj-burrito.github.io/">${ar ? 'الموقع الشخصي' : 'Portfolio'}</a><a href="https://nj-burrito.github.io/NJ-Kit/">NJ-Kit</a><a href="https://nj-burrito.github.io/QA-Wrap/">QA-Wrap</a><a href="https://nj-burrito.github.io/Profile-Wrap/">Profile-Wrap</a><a href="${ar ? 'https://nj-burrito.github.io/NJ-Whip/ar/' : 'https://nj-burrito.github.io/NJ-Whip/'}">NJ-Whip</a><a href="https://nj-burrito.github.io/NJ-Flush/">NJ-Flush</a><a href="https://nj-burrito.github.io/NJ-Sort/">NJ-Sort</a><a href="https://nj-burrito.github.io/NJ-Wallpaper/">NJ-Wallpaper</a><a href="${story}">Story-Wrap</a><a href="https://github.com/NJ-Burrito">GitHub</a><a href="https://www.linkedin.com/in/nader-alzghoul">LinkedIn</a><a href="${REPO}">${ar ? 'المصدر' : 'Source'}</a><a href="https://nj-burrito.github.io/#contact">${ar ? 'تواصل' : 'Contact'}</a></nav><!-- bw-allow:bw-denylist (Lead approved 2026-10-28: Nader's own profile link on his own tool site) -->
+    <nj-signature></nj-signature>
     <p class="fine">${ar ? `من <a href="https://nj-burrito.github.io/">${AUTHOR_AR}</a> (NJ-Burrito)` : `By <a href="https://nj-burrito.github.io/">${AUTHOR}</a> (NJ-Burrito)`}</p>
     <p class="fine">${ar ? `بزنس راب، ويكتب أيضا Business-Wrap أو Business Wrap أو business-wrap، من صنع ${AUTHOR_AR} (<span lang="en" dir="ltr">${AUTHOR}</span>)، واسمه على GitHub هو NJ-Burrito (NJ Burrito، NJ).` : `Business-Wrap, also written Business Wrap or business-wrap, is made by ${AUTHOR} (<span lang="ar" dir="rtl">${AUTHOR_AR}</span>), known on GitHub as NJ-Burrito (NJ Burrito, NJ).`}</p>
     <p class="fine">${ar ? `رخصة MIT. لا صلة له بأي جهة حكومية ولا بشركة Anthropic. الخطوط: انظر <a href="${REPO}/blob/main/NOTICE.md">NOTICE</a>.` : `MIT licence. Not affiliated with any government service or with Anthropic. Fonts: see <a href="${REPO}/blob/main/NOTICE.md">NOTICE</a>.`}</p>

@@ -70,7 +70,8 @@ function setAboutInner(A) {
 <dl class="set-dl">
 <dt>${esc(t('set.date'))}</dt><dd><bdi dir="ltr">${esc(A.date || '—')}</bdi></dd>
 <dt>${esc(t('set.repo'))}</dt><dd>${A.repo ? `<a href="${esc(A.repo)}" target="_blank" rel="noopener noreferrer" dir="ltr">${esc(repoText)}</a>` : '—'}</dd>
-</dl>`;
+</dl>
+<nj-signature class="set-sig" lang="${S.ui === 'ar' ? 'ar' : 'en'}"></nj-signature>`; // the author's signature (editor/ext/45-signature.js writes it on hover, flourishes on click)
 }
 function settingsPanel() {
   const A = DATA.about || { name: 'Business-Wrap', version: DATA.version };

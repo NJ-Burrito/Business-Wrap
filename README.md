@@ -293,7 +293,7 @@ Tested on Windows 11 with Node 24 and Chrome. It needs Node 20+, Google Chrome (
 
 🔌 **MCP server only** (any MCP client, stdio, local; 0.22.0 from the GitHub tag; npm still serves 0.12.0):
 ```
-claude mcp add business-wrap -- npx -y -p github:NJ-Burrito/Business-Wrap#v0.26.0 business-wrap-mcp
+claude mcp add business-wrap -- npx -y -p github:NJ-Burrito/Business-Wrap#v0.26.1 business-wrap-mcp
 ```
 
 💻 **From source:** `git clone https://github.com/NJ-Burrito/Business-Wrap`, then the [Start in 3 steps](#-start-in-3-steps).
@@ -562,6 +562,11 @@ every edit, save, export, sign, lock and unlock is an entry in a hash-chained, s
 
 ## 🌐 More from NJ
 👤 By Nader Alzghoul (NJ-Burrito): [Portfolio](https://nj-burrito.github.io/) · [LinkedIn](https://www.linkedin.com/in/nader-alzghoul) · [GitHub](https://github.com/NJ-Burrito) <!-- bw-allow:bw-denylist (author credit, SEO brief seo1104) -->
+
+<p align="center"><a href="https://nj-burrito.github.io/"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/NJ-Burrito/Business-Wrap/main/site/assets/media/nj-signature-dark.gif">
+  <img src="https://raw.githubusercontent.com/NJ-Burrito/Business-Wrap/main/site/assets/media/nj-signature-light.gif" alt="Nader Alzghoul's signature" width="360"> <!-- bw-allow:bw-denylist (author credit; the owner signs his own tool) -->
+</picture></a></p>
 
 [Portfolio](https://nj-burrito.github.io/) · [NJ-Kit](https://nj-burrito.github.io/NJ-Kit/) · [QA-Wrap](https://nj-burrito.github.io/QA-Wrap/) · [Profile-Wrap](https://nj-burrito.github.io/Profile-Wrap/) · [NJ-Whip](https://nj-burrito.github.io/NJ-Whip/) · [NJ-Flush](https://nj-burrito.github.io/NJ-Flush/) (free Windows RAM cleaner) · [NJ-Sort](https://nj-burrito.github.io/NJ-Sort/) (keeps Windows desktop icons in place) · [NJ-Wallpaper](https://nj-burrito.github.io/NJ-Wallpaper/) (a light live wallpaper for Windows) · [Story-Wrap](https://nj-burrito.github.io/story-wrap/) · [GitHub](https://github.com/NJ-Burrito)
 

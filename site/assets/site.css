@@ -313,6 +313,7 @@ html[data-theme="dark"] .tile::before { background: var(--bw-accent); }
 .foot-row a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; }
 .foot-row:first-of-type a { font-weight: 700; }
 .foot-family { padding-top: 8px; border-top: 1px solid var(--bw-hair); }
+.site-foot nj-signature { --nj-sig-glow: var(--bw-accent); margin-top: 20px; inline-size: min(100%, 15rem); }
 .site-foot .fine { margin-top: 16px; color: var(--bw-on-glass-soft); font-size: var(--bw-size-xs); }
 
 /* read pages: support, privacy, terms */
