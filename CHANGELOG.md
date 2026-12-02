@@ -10,6 +10,19 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follo
 
 ## [Unreleased]
 
+## [0.26.1] - 2026-12-03
+
+### ⚡ In 10 seconds / في عشر ثوان
+- The author's signature is added: Settings › About in the editor, the footer of every page of the website, and both READMEs. It writes itself when you hover it and flourishes when you click it; with reduced motion it only dims for a moment.
+- It is the shared `<nj-signature>` component (no dependencies), shipped inside the editor and under the site's own origin, so the strict page and editor content-security policies are unchanged.
+
+<div dir="rtl">
+
+- أضيف توقيع المؤلف: في الإعدادات › حول في المحرر، وفي تذييل كل صفحة من الموقع، وفي ملفي README. يُكتب بنفسه عند تمرير المؤشر عليه، ويزدهر عند النقر؛ ومع تفضيل تقليل الحركة يخفت لحظة فقط.
+- هو المكوّن المشترك `<nj-signature>` بلا أي اعتماد، يُشحن داخل المحرر ومن أصل الموقع نفسه، فلا تتغير سياسة أمن المحتوى الصارمة في الصفحات ولا في المحرر.
+
+</div>
+
 ## [0.26.0] - 2026-11-30
 
 ### ⚡ In 10 seconds / في عشر ثوان
