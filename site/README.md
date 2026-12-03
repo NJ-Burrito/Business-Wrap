@@ -9,4 +9,4 @@ Static pages for https://nj-burrito.github.io/Business-Wrap/ (English) and https
 - Fonts: `assets/fonts/thmanyah-{sans-400,sans-700,serif-display-700}.woff2`, the only three font paths the security gate allows on the site. Cairo is banned.
 - Security: a meta CSP with `script-src 'self'` and no inline script (the JSON-LD block is data), `font-src 'self'`, no third-party request, no cookies; localStorage keeps the theme only.
 - Motion (tokens in `tokens.css`): the masthead mark builds once, the hero cover object builds once, sections reveal once, The Rule draws under one phrase per view, cross-page view transitions move the spine between `/` and `/ar/`. Under reduced motion nothing moves and the video is not played.
-- `404.html` is bilingual with absolute paths (Pages serves it for any missing address).
+- `404.html` holds an English and an Arabic page, shows one at a time, and uses absolute paths (Pages serves it for any missing address).
