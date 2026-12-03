@@ -8,7 +8,8 @@
 // Placeholders: {{head path="" en="" ar="" desc="" desc-ar=""}}, {{header page=""}}, {{family}}, {{footer}},
 // {{icon:NAME}} (brand icon, inlined so its micro-animation runs), {{ui:NAME}} (Lucide UI glyph), {{copy}},
 // {{version}} (package.json), {{mark}} (the cover mark, inlined), {{media:NAME}} (hero media, see MEDIA).
-// A page whose source starts with <!-- bilingual --> (404.html) keeps both languages and uses absolute URLs.
+// A page whose source starts with <!-- bilingual --> (404.html) is one file for every missing address: the English page with
+// the Arabic page inside <template id="page-ar"> (assets/404.js swaps it in), both with absolute URLs.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -268,13 +269,14 @@ function build(file, lang) {
   const bilingual = s.startsWith('<!-- bilingual -->');
   if (bilingual) s = s.replace(/^<!-- bilingual -->\n/, '');
   const pre = bilingual ? '/Business-Wrap/' : lang === 'ar' ? '../' : '';
+  const links = bilingual && lang === 'ar' ? '/Business-Wrap/ar/' : pre;
   const twin = file === 'index.html' ? (lang === 'ar' ? '../' : 'ar/') : (lang === 'ar' ? `../${file}` : `ar/${file}`);
   const ldFile = path.join(HERE, 'pages', file.replace(/\.html$/, '.ld.json'));
   const ld = fs.existsSync(ldFile) ? JSON.stringify(JSON.parse(fs.readFileSync(ldFile, 'utf8').replace(/\{\{version\}\}/g, VERSION).replace(/\{\{author\}\}/g, AUTHOR).replace(/\{\{author-ar\}\}/g, AUTHOR_AR).replace(/\{\{linkedin\}\}/g, LINKEDIN))) : '';
   s = s.replace(/<html[^>]*>/, `<html lang="${lang}" dir="${lang === 'ar' ? 'rtl' : 'ltr'}" data-lang="${lang}">`);
   s = s.replace(/\{\{head ([^}]*)\}\}/, (_, a) => head(attrs(a), lang, file, ld, pre));
-  s = s.replace(/\{\{header ([^}]*)\}\}/, (_, a) => header(attrs(a).page, lang, pre, bilingual ? `/Business-Wrap/${lang === 'ar' ? '' : 'ar/'}` : twin));
-  s = s.replace(/\{\{family\}\}/g, () => family(lang)).replace(/\{\{footer\}\}/g, () => footer(lang, pre));
+  s = s.replace(/\{\{header ([^}]*)\}\}/, (_, a) => header(attrs(a).page, lang, links, bilingual ? (lang === 'ar' ? '#en' : '#ar') : twin));
+  s = s.replace(/\{\{family\}\}/g, () => family(lang)).replace(/\{\{footer\}\}/g, () => footer(lang, links));
   s = s.replace(/\{\{icon:([a-z-]+)\}\}/g, (_, n) => icon(n));
   s = s.replace(/\{\{ui:([a-z-]+)\}\}/g, (_, n) => ui(n));
   s = s.replace(/\{\{mark\}\}/g, () => mark());
@@ -282,7 +284,7 @@ function build(file, lang) {
   s = s.replace(/\{\{version\}\}/g, VERSION);
   s = s.replace(/\{\{copy\}\}/g, `<button type="button" class="copy" aria-label="${T[lang].copy}">${ui('copy')}${ui('check')}</button>`);
   if (/\{\{/.test(s)) throw new Error(`${file}: unresolved placeholder ${s.match(/\{\{[^}]*\}\}/)[0]}`);
-  if (!bilingual) s = stripLang(s, lang === 'ar' ? 'en' : 'ar');
+  s = stripLang(s, lang === 'ar' ? 'en' : 'ar');
   // page-relative asset URLs: the Arabic edition lives one folder down
   if (pre === '../') s = s.replace(/(\s(?:href|src|poster|data-poster)=")assets\//g, '$1../assets/');
   if (bilingual) s = s.replace(/(\s(?:href|src|poster|data-poster)=")assets\//g, '$1/Business-Wrap/assets/');
@@ -291,6 +293,11 @@ function build(file, lang) {
   // no tashkeel on public Arabic (the gate below refuses it)
   if (/[\u064B-\u0652]/.test(s)) throw new Error(`${lang}/${file}: Arabic diacritics found (public Arabic is unvowelled)`);
   if (/\u2014/.test(s)) throw new Error(`${lang}/${file}: em dash found`);
+  if (bilingual && lang === 'en') {
+    const ar = build(file, 'ar');
+    const body = ar.match(/<body>\n([\s\S]*?)<script src=[^>]*404\.js[^>]*><\/script>/)[1];
+    s = s.replace(/(?=<script src=[^>]*404\.js)/, () => `<template id="page-ar" data-title="${ar.match(/<title>(.*?)<\/title>/)[1]}">\n${body}</template>\n`);
+  }
   return s;
 }
 

@@ -341,10 +341,9 @@ html[data-theme="dark"] .tile::before { background: var(--bw-accent); }
 .doc p + p { margin-top: 12px; }
 .doc pre.licence { white-space: pre-wrap; background: var(--bw-surface); border: 1px solid var(--bw-line); border-radius: var(--bw-radius-sm); padding: 16px; font-size: .8rem; line-height: 1.6; direction: ltr; text-align: left; overflow-wrap: anywhere; }
 
-/* 404: one requirement row of an SRS table, in both languages */
+/* 404: one requirement row of an SRS table */
 .req { max-width: 62rem; padding-block: 64px 96px; }
-.req h1 { font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.5rem); margin-bottom: 4px; }
-.req .h-ar { font: 700 clamp(1.25rem, 1rem + 1vw, 1.6rem)/1.4 var(--bw-font-display); color: var(--bw-ink-muted); margin: 0 0 24px; }
+.req h1 { font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.5rem); margin-bottom: 24px; }
 .req .eyebrow { margin-bottom: 8px; color: var(--bw-ink-faint); font: 700 var(--bw-size-xs) var(--bw-font-ui); }
 .req .data code { overflow-wrap: anywhere; }
 .req-no { display: inline-block; padding: 4px 12px; border-radius: var(--bw-radius-xs); background: var(--bw-signal-wash); color: var(--bw-on-signal-wash); font: 700 var(--bw-size-xs) var(--bw-font-ui); white-space: nowrap; }

@@ -2,28 +2,40 @@
 <!DOCTYPE html>
 <html>
 <head>
-{{head path="404.html" en="Business-Wrap: page not found" ar="بزنس راب: الصفحة غير موجودة" desc="This page is not here. Go back to the Business-Wrap home page, in English or Arabic." desc-ar="هذه الصفحة غير موجودة."}}
+{{head path="404.html" en="Business-Wrap: page not found" ar="بزنس راب: الصفحة غير موجودة" desc="This page is not here. Go back to the Business-Wrap home page." desc-ar="هذه الصفحة غير موجودة."}}
 </head>
 <body>
 {{header page="404"}}
 <main id="main" class="wrap">
-<article class="doc req">
-  <p class="eyebrow" lang="en" dir="ltr">Requirements check &middot; extract</p>
-  <h1 lang="en" dir="ltr">One requirement is not met</h1>
-  <p class="h-ar" lang="ar" dir="rtl">متطلب واحد غير مستوفى</p>
+<article class="doc req" data-l="en">
+  <p class="eyebrow">Requirements check &middot; extract</p>
+  <h1>One requirement is not met</h1>
   <div class="table-wrap">
     <table class="data req-table">
-      <caption class="sr-only">Requirement REQ-404 in English and Arabic</caption>
-      <thead><tr><th scope="col">ID</th><th scope="col">Requirement &middot; المتطلب</th><th scope="col">Priority &middot; الأولوية</th><th scope="col">Status &middot; الحالة</th><th scope="col">Remark &middot; ملاحظة</th></tr></thead>
+      <caption class="sr-only">Requirement REQ-404</caption>
+      <thead><tr><th scope="col">ID</th><th scope="col">Requirement</th><th scope="col">Priority</th><th scope="col">Status</th><th scope="col">Remark</th></tr></thead>
       <tbody>
-        <tr lang="en" dir="ltr" id="req-en">
+        <tr>
           <th scope="row">REQ-404</th>
           <td data-label="Requirement">The page at <code class="p"></code> shall exist.</td>
           <td data-label="Priority">High</td>
           <td data-label="Status"><span class="req-no">Not met</span></td>
           <td data-label="Remark">The address may be old or mistyped. Use the home page below.</td>
         </tr>
-        <tr lang="ar" dir="rtl" id="req-ar">
+      </tbody>
+    </table>
+  </div>
+  <p class="actions"><a class="btn btn-primary" href="/Business-Wrap/">{{ui:arrow}}Business-Wrap home</a></p>
+</article>
+<article class="doc req" data-l="ar">
+  <p class="eyebrow">فحص المتطلبات &middot; مقتطف</p>
+  <h1>متطلب واحد غير مستوفى</h1>
+  <div class="table-wrap">
+    <table class="data req-table">
+      <caption class="sr-only">المتطلب REQ-404</caption>
+      <thead><tr><th scope="col">الرمز</th><th scope="col">المتطلب</th><th scope="col">الأولوية</th><th scope="col">الحالة</th><th scope="col">ملاحظة</th></tr></thead>
+      <tbody>
+        <tr>
           <th scope="row">REQ-404</th>
           <td data-label="المتطلب">يجب أن تكون الصفحة <code class="p" dir="ltr"></code> موجودة.</td>
           <td data-label="الأولوية">عالية</td>
@@ -33,10 +45,10 @@
       </tbody>
     </table>
   </div>
-  <p class="actions"><a class="btn btn-primary" href="/Business-Wrap/" lang="en" dir="ltr">{{ui:arrow}}Business-Wrap home</a><a class="btn btn-primary" href="/Business-Wrap/ar/" lang="ar" dir="rtl">{{ui:arrow}}الصفحة الرئيسية بالعربية</a></p>
+  <p class="actions"><a class="btn btn-primary" href="/Business-Wrap/ar/">{{ui:arrow}}الصفحة الرئيسية</a></p>
 </article>
 </main>
 {{footer}}
-<script src="/Business-Wrap/assets/404.js" defer></script>
+<script src="/Business-Wrap/assets/404.js"></script>
 </body>
 </html>
