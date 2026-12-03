@@ -4,6 +4,11 @@
 
 <p align="center"><img src="https://raw.githubusercontent.com/NJ-Burrito/Business-Wrap/main/site/assets/media/hero.gif" alt="Business-Wrap: evidence in, one Arabic and English requirements document out" width="720"></p>
 
+<p align="center"><a href="https://nj-burrito.github.io/"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/NJ-Burrito/Business-Wrap/main/site/assets/media/nj-signature-dark.gif">
+  <img src="https://raw.githubusercontent.com/NJ-Burrito/Business-Wrap/main/site/assets/media/nj-signature-light.gif" alt="Nader Alzghoul's signature" width="360"> <!-- bw-allow:bw-denylist (author credit; the owner signs his own tool) -->
+</picture></a></p>
+
 <p align="center">
   <a href="https://nj-burrito.github.io/Business-Wrap/"><img src="https://img.shields.io/badge/website-nj--burrito.github.io-d3c6a6?labelColor=001e3d" alt="Website"></a>
   <a href="https://github.com/NJ-Burrito/Business-Wrap/releases/latest"><img src="https://img.shields.io/github/v/release/NJ-Burrito/Business-Wrap?label=release&color=d3c6a6&labelColor=001e3d" alt="Release"></a>
@@ -562,11 +567,6 @@ every edit, save, export, sign, lock and unlock is an entry in a hash-chained, s
 
 ## 🌐 More from NJ
 👤 By Nader Alzghoul (NJ-Burrito): [Portfolio](https://nj-burrito.github.io/) · [LinkedIn](https://www.linkedin.com/in/nader-alzghoul) · [GitHub](https://github.com/NJ-Burrito) <!-- bw-allow:bw-denylist (author credit, SEO brief seo1104) -->
-
-<p align="center"><a href="https://nj-burrito.github.io/"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/NJ-Burrito/Business-Wrap/main/site/assets/media/nj-signature-dark.gif">
-  <img src="https://raw.githubusercontent.com/NJ-Burrito/Business-Wrap/main/site/assets/media/nj-signature-light.gif" alt="Nader Alzghoul's signature" width="360"> <!-- bw-allow:bw-denylist (author credit; the owner signs his own tool) -->
-</picture></a></p>
 
 [Portfolio](https://nj-burrito.github.io/) · [NJ-Kit](https://nj-burrito.github.io/NJ-Kit/) · [QA-Wrap](https://nj-burrito.github.io/QA-Wrap/) · [Profile-Wrap](https://nj-burrito.github.io/Profile-Wrap/) · [NJ-Whip](https://nj-burrito.github.io/NJ-Whip/) · [NJ-Flush](https://nj-burrito.github.io/NJ-Flush/) (free Windows RAM cleaner) · [NJ-Sort](https://nj-burrito.github.io/NJ-Sort/) (keeps Windows desktop icons in place) · [NJ-Wallpaper](https://nj-burrito.github.io/NJ-Wallpaper/) (a light live wallpaper for Windows) · [Story-Wrap](https://nj-burrito.github.io/story-wrap/) · [GitHub](https://github.com/NJ-Burrito)
 
