@@ -6,6 +6,11 @@
 
 <p align="center"><img src="https://raw.githubusercontent.com/NJ-Burrito/Business-Wrap/main/site/assets/media/hero-ar.gif" alt="بزنس راب: أدلة تدخل، ووثيقة متطلبات واحدة بالعربية والإنجليزية تخرج" width="720"></p>
 
+<p align="center"><a href="https://nj-burrito.github.io/"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/NJ-Burrito/Business-Wrap/main/site/assets/media/nj-signature-dark.gif">
+  <img src="https://raw.githubusercontent.com/NJ-Burrito/Business-Wrap/main/site/assets/media/nj-signature-light.gif" alt="توقيع نادر الزغول" width="360"> <!-- bw-allow:bw-denylist (author credit; the owner signs his own tool) -->
+</picture></a></p>
+
 <p align="center">
   <a href="https://nj-burrito.github.io/Business-Wrap/ar/"><img src="https://img.shields.io/badge/website-nj--burrito.github.io-d3c6a6?labelColor=001e3d" alt="الموقع"></a>
   <a href="https://github.com/NJ-Burrito/Business-Wrap/releases/latest"><img src="https://img.shields.io/github/v/release/NJ-Burrito/Business-Wrap?label=release&color=d3c6a6&labelColor=001e3d" alt="الإصدار"></a>
@@ -594,11 +599,6 @@ git config core.hooksPath .githooks
 
 ## 🌐 المزيد من NJ
 👤 من نادر الزغول (NJ-Burrito): [الموقع الشخصي](https://nj-burrito.github.io/) · [لينكدإن](https://www.linkedin.com/in/nader-alzghoul) · [GitHub](https://github.com/NJ-Burrito) <!-- bw-allow:bw-denylist (author credit, SEO brief seo1104) -->
-
-<p align="center"><a href="https://nj-burrito.github.io/"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/NJ-Burrito/Business-Wrap/main/site/assets/media/nj-signature-dark.gif">
-  <img src="https://raw.githubusercontent.com/NJ-Burrito/Business-Wrap/main/site/assets/media/nj-signature-light.gif" alt="توقيع نادر الزغول" width="360"> <!-- bw-allow:bw-denylist (author credit; the owner signs his own tool) -->
-</picture></a></p>
 
 [الموقع الشخصي](https://nj-burrito.github.io/) · [NJ-Kit](https://nj-burrito.github.io/NJ-Kit/) · [QA-Wrap](https://nj-burrito.github.io/QA-Wrap/) · [Profile-Wrap](https://nj-burrito.github.io/Profile-Wrap/) · [NJ-Whip](https://nj-burrito.github.io/NJ-Whip/ar/) · [NJ-Flush](https://nj-burrito.github.io/NJ-Flush/) (منظف ذاكرة ويندوز مجاني) · [NJ-Sort](https://nj-burrito.github.io/NJ-Sort/) (يثبت أيقونات سطح المكتب في أماكنها) · [NJ-Wallpaper](https://nj-burrito.github.io/NJ-Wallpaper/) (خلفية حية خفيفة لويندوز) · [Story-Wrap](https://nj-burrito.github.io/story-wrap/ar/) · [GitHub](https://github.com/NJ-Burrito)
 
