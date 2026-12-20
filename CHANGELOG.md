@@ -10,6 +10,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follo
 
 ## [Unreleased]
 
+### Added / أضيف
+- `bible/15-rules-and-mistakes.md` and its Arabic pair: write every rule with one believable mistake and the exact correction the system gives, then copy the row into `test-cases`. / المرجع 15 بالعربية والإنجليزية: كل قاعدة مع خطأ معقول ونص تصحيح النظام له، ثم ينتقل الصف إلى حالات الاختبار.
+
 ## [0.26.1] - 2026-12-03
 
 ### ⚡ In 10 seconds / في عشر ثوان

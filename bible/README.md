@@ -15,6 +15,7 @@
 | 8 | `08-harvest.md` | Start a document from a process model (BPMN, Flowable, draw.io, YAML) or by crawling a live service |
 | 9 | `09-template-packs.md` | Template packs, the neutral model, the evidence stage and ledger, profiles, and how to author a pack |
 | 10 | `10-learning.md` | Local learning: what the editor captures, how lessons become rules, how agents use them, privacy |
+| 15 | `15-rules-and-mistakes.md` | How to write a rule with its believable mistake, the correction the system gives, and the test case it becomes |
 | — | `contracts/edits.schema.json`, `contracts/wrappers.schema.json`, `contracts/design-pack.schema.json`, `contracts/service-record.schema.json`, `contracts/profile.schema.json`, `../templates/pack.schema.json` | Machine contracts |
 
 ## House rules (non-negotiable)
