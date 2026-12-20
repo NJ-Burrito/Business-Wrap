@@ -130,6 +130,7 @@ The harvest above gives a quick document; **this is the method that yields the f
 | The full requirements document from evidence, template packs, profiles, the evidence ledger | `bible/09-template-packs.md`, `templates/pack.schema.json`, `bible/contracts/service-record.schema.json`, `bible/contracts/profile.schema.json` |
 | What the tool learned from the user's edits; rules, conflicts, privacy | `bible/10-learning.md`, `npm run learn -- rules` |
 | The 17 document types, the start page, adding a type | `bible/14-document-types.md`, `templates/_doctypes/README.md` |
+| Writing a rule with its believable mistake and the message, and turning it into a test case | `bible/15-rules-and-mistakes.md` |
 | Install, quickstart, troubleshooting | `docs/guide.md` |
 
 ## Quick reference

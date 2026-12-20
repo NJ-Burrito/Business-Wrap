@@ -17,6 +17,7 @@
 | 8 | `08-harvest.ar.md` | بدء وثيقة من نموذج إجراء (BPMN وFlowable وdraw.io وYAML) أو بالمرور على خدمة فعلية |
 | 9 | `09-template-packs.ar.md` | حزم القوالب، والنموذج المحايد، ومرحلة الأدلة وسجل العناصر، وملفات تعريف الجهات، وكيف تكتب حزمة |
 | 10 | `10-learning.ar.md` | التعلّم المحلي: ما يلتقطه المحرّر، وكيف تصير الدروس قواعد، وكيف يستخدمها المساعدون، والخصوصية |
+| 15 | `15-rules-and-mistakes.ar.md` | كيف تُكتب القاعدة مع خطأ معقول وتصحيح النظام له، وحالة الاختبار الناتجة |
 | — | `contracts/edits.schema.json` و`contracts/wrappers.schema.json` و`contracts/design-pack.schema.json` و`contracts/service-record.schema.json` و`contracts/profile.schema.json` و`../templates/pack.schema.json` | العقود الآلية |
 
 ## قواعد ثابتة
