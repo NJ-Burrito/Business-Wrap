@@ -95,6 +95,11 @@ function xplAside() {
   const left = window.innerWidth - 12 - w - 6, top = parseFloat(getComputedStyle(dock).insetBlockStart) || 0;
   let hit = false;
   for (const h of document.querySelectorAll('#bw-pair [data-dg-cv]')) { const r = h.getBoundingClientRect(); if (r.width && r.right > left && r.top + r.height > top) { hit = true; break; } }
+  if (!hit) { // the field being written in (its whole table) is never under the panel
+    const f = document.activeElement?.closest?.('#bw-pair main.bw-doc [data-p]');
+    const r = f?.isContentEditable && (f.closest('table') || f).getBoundingClientRect();
+    hit = !!r && r.right > left && r.bottom > top && r.top < top + (dock.scrollHeight || 320);
+  }
   if (hit) dock.dataset.aside = '1'; else { delete dock.dataset.aside; if (!document.querySelector('#bw-ui-host') || !root.querySelector('.drawer:not([hidden])')) delete dock.dataset.force; }
 }
 let XPL_ASIDE_RAF = 0;
@@ -177,6 +182,7 @@ function xplWire() {
   root.__xplWired = true;
   if (typeof MutationObserver === 'function') new MutationObserver(xplAsideSoon).observe(document.body, { childList: true, subtree: true }); // the pages are drawn after the panel: watch the body, a frame at a time
   window.addEventListener('resize', xplAsideSoon);
+  for (const ev of ['focusin', 'focusout']) document.addEventListener(ev, xplAsideSoon);
   // cand = the ONE tool a card is waiting for ({ el, k, src, x, y }); timer = its single rest timer; last = the previous pointer sample
   const st = { timer: 0, hold: 0, el: null, cand: null, last: null };
   xplWire.st = st;
@@ -291,7 +297,7 @@ function xplShow(el, k) {
   const swap = !card.hidden; // a card is open: its content is replaced in place, it is never closed and reopened
   const key = CMDS.find((c) => c.id === k)?.key;
   // the name: the visible word under the tool, else its label without the "(shortcut)" tail
-  const name = (el.querySelector('.w, .sw, .rb-tl')?.textContent || el.getAttribute('aria-label') || el.dataset.tt || t(k) || '').split(':')[0].replace(/\s*\([^)]*\)\s*$/, '').trim() || t(k);
+  const name = (el.querySelector('.w, .sw, .rb-tl')?.textContent || (el.matches('input, select, textarea') && el.closest('label')?.firstChild?.nodeValue) || el.getAttribute('aria-label') || el.dataset.tt || t(k) || '').split(':')[0].replace(/\s*\([^)]*\)\s*$/, '').trim() || t(k);
   card.dir = shell.dataset.tdir || 'rtl';
   card.lang = S.ui;
   card.innerHTML = `<div class="xa" aria-hidden="true">${xplArtFor(k)}</div><div class="xb"><div class="xt"><b>${esc(name)}</b>${key ? `<kbd>${esc(key)}</kbd>` : ''}</div><p>${esc(t(`explain.${k}`))}</p><button type="button" class="xm" hidden>${esc(t('xpl.more'))}</button></div>`;

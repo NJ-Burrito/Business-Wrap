@@ -470,6 +470,7 @@ const rbHasText = (snap) => { const s = getSelection(); if (!s.rangeCount || (s.
 /** The text range back by its path, once a re-render replaced the nodes the old range pointed at. */
 function rbRestoreText(snap) {
   if (!snap?.at || rbHasText(snap)) return;
+  if (root.activeElement?.matches?.(RB_TEXT) && root.activeElement.closest('.dialog, .drawer, .bw-modal, .scrim')) return; // the command asked something: what is typed now is the answer, it must never land in the document
   const main = [...document.querySelectorAll('#bw-pair main.bw-doc')].find((m) => m.dataset.locale === snap.at.ed) || document.querySelector('#bw-pair main.bw-doc');
   const el = main && [...main.querySelectorAll('[data-p]')].find((x) => x.dataset.p === snap.at.p);
   if (!el || (document.activeElement?.closest?.('#bw-pair') === null && document.activeElement && document.activeElement !== document.body && !document.activeElement.closest?.('#bw-ui-host') && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName))) return;

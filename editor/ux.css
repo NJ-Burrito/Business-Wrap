@@ -2,10 +2,10 @@
    The layout keeps the default right-to-left arrangement in both languages; only words take the text direction. */
 
 /* ── A1: words follow data-tdir, boxes never move ── */
-.shell[data-tdir="ltr"] :is(.w, .st, .cw, .sw, .m, .sel, .pn, h2, h3, p, li, label, input, textarea, select, option, td, th, .hint, .badge, .xpl) { direction: ltr; }
-.shell[data-tdir="rtl"] :is(.w, .st, .cw, .sw, .m, .sel, .pn, h2, h3, p, li, label, input, textarea, select, option, td, th, .hint, .badge, .xpl) { direction: rtl; }
-.shell[data-tdir="ltr"] .drawer :is(h2, h3, p, li, label) { text-align: left; }
-.shell[data-tdir="rtl"] .drawer :is(h2, h3, p, li, label) { text-align: right; }
+:is(.shell, .bw-modal)[data-tdir="ltr"] :is(.w, .st, .cw, .sw, .m, .sel, .pn, h2, h3, p, li, label, strong, small, input, textarea, select, option, td, th, .hint, .badge, .xpl) { direction: ltr; }
+:is(.shell, .bw-modal)[data-tdir="rtl"] :is(.w, .st, .cw, .sw, .m, .sel, .pn, h2, h3, p, li, label, strong, small, input, textarea, select, option, td, th, .hint, .badge, .xpl) { direction: rtl; }
+.shell[data-tdir="ltr"] .drawer :is(h2, h3, p, li, label), .shell[data-tdir="ltr"] .dialog :is(h2, p, label, strong, small), .bw-modal[data-tdir="ltr"] :is(h2, h3, p, li, label:not(.chk)) { text-align: left; }
+.shell[data-tdir="rtl"] .drawer :is(h2, h3, p, li, label), .shell[data-tdir="rtl"] .dialog :is(h2, p, label, strong, small), .bw-modal[data-tdir="rtl"] :is(h2, h3, p, li, label:not(.chk)) { text-align: right; }
 
 /* the toolbar's words keep the width of the longer language (uxWidest): centre them in that room */
 .island :is(.w, .st)[style*="min-width"] { text-align: center; }

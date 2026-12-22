@@ -39,6 +39,7 @@ function bwModal({ title, html, buttons, mount, cls = '', modal = true }) {
   return new Promise((res) => {
     const m = document.createElement('div');
     m.className = `bw-modal ${cls}`;
+    m.dataset.tdir = uiDir(); // the card sits beside .shell: its words take the reading direction themselves
     m.innerHTML = `<div class="bw-modal-card" role="dialog" aria-modal="${modal}" aria-labelledby="bw-modal-h"><h2 id="bw-modal-h">${esc(title)}</h2>${html}<div class="btns">${buttons.map(([k, l, primary]) => `<button type="button" class="b${primary ? ' primary' : ''}" data-mk="${esc(k)}"><span class="w">${esc(l)}</span></button>`).join('')}</div></div>`;
     // a toolbar rebuild (root.innerHTML) drops it: put it back until it is answered
     const keep = new MutationObserver(() => { if (!m.isConnected) root.appendChild(m); });
