@@ -43,7 +43,7 @@ export function registerSourcesTools(server, z, guard) {
 
   server.registerTool('sources_write', {
     title: 'Write the Claude pass back',
-    description: 'Write cleaned lines and/or facts for one source. lines (the whole list, same shape as sources_get: text, loc, who?, deleted?, orig? = the text before the correction) replace the preview and rebuild the candidate facts; facts (the whole list: text, kind, loc?, who?, confidence 0..1?, note?, id? = the candidate it refines) then replace the facts. A person\'s accepted / rejected decision on a fact id is kept. Never invent: every fact must come from the source.',
+    description: 'Write cleaned lines and/or facts for one source. lines (whole list, shaped as in sources_get: text, loc, who?, deleted?, orig? = text before correction) replace the preview and rebuild the candidate facts; facts (whole list: text, kind, loc?, who?, confidence 0..1?, note?, id? = candidate it refines) then replace the facts. A person\'s accepted / rejected decision on a fact id is kept. Never invent: every fact must come from the source.',
     inputSchema: {
       id: z.string().describe('Source id'),
       lines: z.array(z.object({ text: z.string(), loc: z.string().optional(), who: z.string().optional(), deleted: z.boolean().optional(), orig: z.string().optional(), low: z.boolean().optional(), alt: z.string().optional() })).optional(),

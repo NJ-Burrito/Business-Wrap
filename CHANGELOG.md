@@ -10,6 +10,23 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follo
 
 ## [Unreleased]
 
+## [0.26.2] - 2026-12-22
+
+### ⚡ In 10 seconds / في عشر ثوان
+- The skill costs about a third as much to load: `SKILL.md` went from about 6,000 to about 2,200 tokens. The detail is in `bible/00-how-to.md` and its Arabic pair, read when a task needs it.
+- `AGENTS.md` points at that detail instead of repeating it, and four MCP tool descriptions are shorter. No command, parameter, limit or refusal code changed.
+
+<div dir="rtl">
+
+- صار تحميل المهارة بنحو ثلث كلفته: نزل `SKILL.md` من نحو 6000 إلى نحو 2200 رمز. والتفاصيل في `bible/00-how-to.md` ونظيره العربي، وتُقرأ عند الحاجة إليها.
+- يحيل `AGENTS.md` إلى تلك التفاصيل بدل تكرارها، وقصرت أوصاف أربع أدوات MCP. ولم يتغير أمر ولا معامل ولا حد ولا رمز رفض.
+
+</div>
+
+### Changed / تغيّر
+- The update notes in `SKILL.md` and `AGENTS.md` now match the editor: a banner, opened through `engine/cli.mjs open`. / صار وصف التحديث في `SKILL.md` و`AGENTS.md` مطابقاً للمحرر: شريط تنبيه، ويُفتح بـ `engine/cli.mjs open`.
+- The example agent name no longer names a model version. / لم يعد مثال اسم الوكيل يذكر إصدار نموذج.
+
 ### Added / أضيف
 - `bible/15-rules-and-mistakes.md` and its Arabic pair: write every rule with one believable mistake and the exact correction the system gives, then copy the row into `test-cases`. / المرجع 15 بالعربية والإنجليزية: كل قاعدة مع خطأ معقول ونص تصحيح النظام له، ثم ينتقل الصف إلى حالات الاختبار.
 

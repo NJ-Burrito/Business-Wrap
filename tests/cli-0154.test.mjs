@@ -20,7 +20,7 @@ const { checkFlags, VERBS } = await import('../engine/cli.mjs');
 const parses = (line) => { const [verb, ...rest] = line.split(' '); try { checkFlags(verb, rest); return true; } catch { return false; } };
 
 // 1) the invocations written in the usage header of engine/cli.mjs, README(.ar), docs/*.md, commands/*.md, mcp/*.mjs (collected from the files, not typed)
-const files = ['engine/cli.mjs', 'README.md', 'README.ar.md', ...fs.readdirSync(path.join(REPO, 'docs')).filter((f) => f.endsWith('.md')).map((f) => 'docs/' + f), ...fs.readdirSync(path.join(REPO, 'commands')).map((f) => 'commands/' + f), 'mcp/server.mjs', 'mcp/editor-tools.mjs', 'hooks/hooks.json', 'SKILL.md'];
+const files = ['engine/cli.mjs', 'README.md', 'README.ar.md', ...fs.readdirSync(path.join(REPO, 'docs')).filter((f) => f.endsWith('.md')).map((f) => 'docs/' + f), ...fs.readdirSync(path.join(REPO, 'commands')).map((f) => 'commands/' + f), 'mcp/server.mjs', 'mcp/editor-tools.mjs', 'hooks/hooks.json', 'SKILL.md', 'bible/00-how-to.md', 'bible/00-how-to.ar.md'];
 const found = new Set();
 for (const f of files) {
   const txt = fs.readFileSync(path.join(REPO, f), 'utf8');
