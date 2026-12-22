@@ -113,7 +113,7 @@ async function w2chromeAction(id) {
   const op = id.replace(/^(hdr|ftr|ch)/, '');
   // hdr*/ftr* add to their band; ch* work on the item picked on screen, whichever band it is in
   const part = id === 'hdrConf' ? 'footer' : id.startsWith('hdr') ? 'header' : id.startsWith('ftr') ? 'footer' : W2.sel?.part;
-  if (op === 'Text') { const v = await ask(t('w2.textPrompt')); if (v) W2_CHROME.add(part, { kind: 'text', value: v }); return; }
+  if (op === 'Text') { const v = await ask(t('w2.textPrompt'), '', { lines: true }); if (v) W2_CHROME.add(part, { kind: 'text', value: v }); return; }
   if (op === 'Field') { openDrawer(part === 'header' ? 'w2hdrField' : 'w2ftrField'); return; }
   if (op === 'Logo') { const img = await pickImage(); if (img) W2_CHROME.add(part, { kind: 'logo', value: 'header', src: img.src }); return; }
   if (op === 'Conf') { const v = await ask(t('w2.confPrompt'), labelsOf().confidential || ''); if (v) setText('/labels/confidential', v); render(); return; }

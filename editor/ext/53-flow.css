@@ -1,0 +1,13 @@
+/* the outline's rows: the title jumps, the two arrows move it (53-flow.js) */
+.ol-r { display: flex; align-items: center; gap: 2px; }
+.ol-r .ol-go { flex: 1; min-inline-size: 0; min-block-size: 32px; }
+.ol-r .ol-mv { flex: none; display: inline-grid; place-items: center; inline-size: 32px; block-size: 32px; padding: 0; border-radius: 8px; color: var(--panel-soft); }
+.ol-r .ol-mv .ic { inline-size: 16px; block-size: 16px; }
+.ol-r .ol-mv:hover:not(:disabled) { background: var(--wash); color: var(--navy); }
+.ol-r .ol-mv:disabled { opacity: .35; cursor: default; }
+/* the gold Save carries a dot while the file on disk is behind the document (refreshUi); its tooltip says how many changes */
+.b.bar-save { position: relative; }
+.b.bar-save[data-dirty]::after { content: ""; position: absolute; inset-block-start: 5px; inset-inline-end: 5px; inline-size: 8px; block-size: 8px; border-radius: 50%; background: var(--deep); box-shadow: 0 0 0 1.5px var(--on-glass); }
+/* the first-launch card over the start page: in the empty Recent column, clear of the document types */
+:host-context(html[data-bw-start="open"]) .bw-modal.pf-first { right: auto; left: 20px; bottom: 20px; }
+:host-context(html[data-bw-start="open"]) .bw-modal.pf-first .bw-modal-card { width: 304px; }

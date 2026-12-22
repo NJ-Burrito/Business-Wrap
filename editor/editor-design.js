@@ -130,7 +130,7 @@ function selFollow(from, to, was) {
 }
 /* ── block actions ─────────────────────────────────────────────────────── */
 const A = {
-  duplicate() { const b = blockOf(S.sel?.b); if (b) { commit([{ op: 'duplicate', path: b.ptr }], { mirror: true }); S.sel.b = `${b.arr}/${b.i + 1}`; paintSel(); } },
+  duplicate() { const b = blockOf(S.sel?.b); if (!b) toast(t('flowPick'), 'info'); else { commit([{ op: 'duplicate', path: b.ptr }], { mirror: true }); S.sel.b = `${b.arr}/${b.i + 1}`; paintSel(); } },
   delete() {
     const b = blockOf(S.sel?.b);
     if (!b) return;
@@ -173,7 +173,7 @@ const A = {
       if (j < 0 || j >= doc.chapters.length) return;
       from = `/chapters/${chap[1]}`;
       to = `/chapters/${j}`;
-    } else return;
+    } else { toast(t('flowPick'), 'info'); return; }
     const was = S.sel && { ...S.sel };
     commit([{ op: 'move', from, path: to }], { mirror: true });
     selFollow(from, to, was);
@@ -210,7 +210,7 @@ const A = {
     if (!x) return;
     if (x.rows === '/toc') { A.tocAdd(x); return; }
     if (!rowsReady(x)) return;
-    commit([{ op: 'insert', path: `${x.rows}/${x.r + 1}`, value: Array.from({ length: x.w || 1 }, () => '') }], { mirror: true });
+    commit([{ op: 'insert', path: `${x.rows}/${x.r + 1}`, value: newRow(get(cur().doc, x.rows), x.r, x.w) }], { mirror: true });
   },
   rowDel() {
     const x = tableCtx();
@@ -273,7 +273,7 @@ const A = {
   async comment() {
     const target = S.sel?.b || S.sel?.p;
     if (!target) return;
-    const text = await ask(t('commentPrompt'));
+    const text = await ask(t('commentPrompt'), '', { lines: true });
     if (!text) return;
     cur().comments.push({ id: `c${Date.now().toString(36)}`, path: target, text, at: new Date().toISOString(), service: S.svc, locale: S.ed });
     touched();
@@ -433,12 +433,13 @@ function startDrag(ev) {
 /* ── find & replace ────────────────────────────────────────────────────── */
 let findAt = -1;
 function findHits(q) {
-  return textLeaves(cur().doc).filter((x) => findFolded(x.value, q).length);
+  const on = new Set([...(mainOf(S.ed)?.querySelectorAll('[data-p]') || [])].map((el) => el.dataset.p)); // a value the page does not print has no place to go to
+  return textLeaves(cur().doc).filter((x) => on.has(x.path) && findFolded(x.value, q).length);
 }
-function findNext(q) {
+function findNext(q, dir = 1) {
   const hits = findHits(q);
   if (!hits.length) return 0;
-  findAt = (findAt + 1) % hits.length;
+  findAt = findAt < 0 ? (dir > 0 ? 0 : hits.length - 1) : (findAt + dir + hits.length) % hits.length;
   const el = mainOf(S.ed)?.querySelector(`[data-p="${CSS.escape(hits[findAt].path)}"]`);
   document.querySelectorAll('.bw-hit').forEach((x) => x.classList.remove('bw-hit'));
   if (el) { el.classList.add('bw-hit'); el.scrollIntoView({ block: 'center', behavior: reduced() ? 'auto' : 'smooth' }); }
@@ -536,6 +537,7 @@ function validate() {
   const rej = sanitizeCss(d.design?.css).rejected;
   if (rej.length) out.push(['warn', t('vCss', { x: rej.join(' · ') }), '#design:css']);
   out.push(...reqIdCheck(d));
+  { const left = starterLeft(d); if (left.length) out.push(['warn', t('flowStarter', { n: left.length }), left[0]]); } // 53-flow.js
   // logos are placed freely (overlays) or sit in the design pack's slots: count both, flag only when there are none
   const placed = (d.overlays || []).filter((o) => o.kind === 'logo').length;
   const slotted = ['start', 'center', 'end', 'header'].filter((k) => S.theme.logos?.[k]).length;
@@ -554,6 +556,7 @@ function reqIdCheck(d) {
   const seen = { FR: new Map(), BR: new Map() };
   const want = { FR: 1, BR: 1 };
   for (const { path, value } of textLeaves(d)) {
+    if (/\/rows\/\d+\/[1-9]\d*$/.test(path)) continue; // only the first column defines a code; «Source: BR-01» in a later column cites it
     const m = /^\s*(FR|BR)-0*(\d{1,4})\s*$/.exec(textOf(value));
     if (!m) continue;
     const [, pre, num] = m;

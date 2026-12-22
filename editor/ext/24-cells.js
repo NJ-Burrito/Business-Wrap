@@ -270,7 +270,7 @@ A.rowAdd = () => {
   if (!x) return A_CORE.rowAdd();
   const rs = [...new Set(x.cells.map((c) => c[0]))];
   const at = Math.max(...rs) + 1, n = rs.length;
-  const ops = Array.from({ length: n }, () => ({ op: 'insert', path: `${x.rows}/${at}`, value: Array.from({ length: x.w }, () => '') }));
+  const ops = Array.from({ length: n }, (_, k) => ({ op: 'insert', path: `${x.rows}/${at}`, value: newRow(x.blk.rows, at - 1, x.w, n - 1 - k) })); // each goes in above the last, so the codes read in order
   if (x.blk.merges?.length) ops.push(ceMember(x.blk, x.b, 'merges', shiftMerges(x.blk.merges, 'row', at, n)));
   if (x.blk.rowHeights) ops.push(ceMember(x.blk, x.b, 'rowHeights', [...x.blk.rowHeights.slice(0, at), ...Array(n).fill(null), ...x.blk.rowHeights.slice(at)]));
   commit(ops, { ed: x.ed, mirror: true });

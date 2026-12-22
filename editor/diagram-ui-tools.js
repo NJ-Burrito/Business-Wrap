@@ -417,7 +417,7 @@ async function dgAction(a) {
     case 'dgLegend': { S.dg.legend = null; m.legend = m.legend === false ? undefined : false; if (m.legend === undefined) delete m.legend; break; }
     case 'dgMermaidOut': download(`${S.svc}.${S.dg.ed}.diagram.mmd`, DIAGRAM.toMermaid(m), 'text/plain'); return;
     case 'dgMermaidIn': {
-      const code = await ask(t('dgMermaidPrompt'), DIAGRAM.toMermaid(m));
+      const code = await ask(t('dgMermaidPrompt'), DIAGRAM.toMermaid(m), { lines: true });
       if (!code) return;
       try { dgSave(DIAGRAM.fromMermaid(code, { locale: S.dg.ed })); } catch (err) { toast(t('dgMermaidBad', { x: err.message }), 'err'); }
       return;
