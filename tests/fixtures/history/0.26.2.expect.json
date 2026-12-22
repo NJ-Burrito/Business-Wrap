@@ -1,0 +1,30 @@
+{
+ "version": "0.26.2",
+ "format": 1,
+ "bwlog": 1,
+ "services": {
+  "event-permit": {
+   "ar": {
+    "ops": 4,
+    "opIds": "gmxyg0kcw0.0,gmxyg0kja1.0,gmxyg0kp52.0,gmxyg0li33.0",
+    "marks": 2,
+    "comments": 0,
+    "versions": 0
+   },
+   "en": {
+    "ops": 0,
+    "opIds": "",
+    "marks": 2,
+    "comments": 0,
+    "versions": 0
+   }
+  }
+ },
+ "logs": {
+  "event-permit": {
+   "entries": 8,
+   "kinds": "actor-key,open,op,op,op,saveHtml,op,saveHtml",
+   "head": "21ef41f6ba9ff64ed91bd4c15c4a592d2cef7bfc34afb30d0cc297ed697296f5"
+  }
+ }
+}

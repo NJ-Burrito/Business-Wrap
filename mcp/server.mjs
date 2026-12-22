@@ -313,7 +313,7 @@ UPDATE AVAILABLE: Business-Wrap ${notice.latest} (installed ${notice.current}). 
 
   server.registerTool('open_in_editor', {
     title: 'Open in the Business-Wrap editor',
-    description: 'Start the local host in the background (no console window) if it is not running, put the documents into the editor (library import when the host has one) and open a browser tab on it. Give documents (JSON files or folders), or editor (a built .html), or doc_id (a document of the editor library: the tab that holds it is reported, else one is added; a document of the save folder is found too). With NO arguments it opens a blank tab (the host starts if needed; no document is created). Opening the same files again gives the same library id. Returns {url, doc_id}.',
+    description: 'Start the local host in the background (no console window) if needed and open the editor in a browser tab. Give documents, editor, or doc_id (from the editor library or the save folder; a tab already holding it is reported instead of opening another). With NO arguments: a blank tab, no document created. The same files give the same library id. Returns {url, doc_id}.',
     inputSchema: {
       documents: z.array(z.string()).optional().describe('Document JSON files or folders'),
       editor: z.string().optional().describe('A built editor .html'),
@@ -389,7 +389,7 @@ UPDATE AVAILABLE: Business-Wrap ${notice.latest} (installed ${notice.current}). 
   }));
   server.registerTool('close_editor', {
     title: 'Close the editor and its host',
-    description: 'Turn Business-Wrap off (same as `business-wrap stop --all` and the editor power button): every open tab saves first, then every local host, server and browser window this install started stops. Never the host of another install, and not a host that another running MCP server (another agent) started: that one is named under skipped and left running. The reply names the host it stopped.',
+    description: 'Turn Business-Wrap off (as `business-wrap stop --all`): open tabs save first, then every host, server and browser window this install started stops. Never another install\'s host; a host another running MCP server started is left running and named under skipped. The reply names the host it stopped.',
     inputSchema: {},
     annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: false },
   }, guard(async () => closeEditors({ caller: `mcp:${process.pid}` })));
