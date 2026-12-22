@@ -5,6 +5,7 @@
 ## Read in this order
 | # | File | Answers |
 |---|---|---|
+| 0 | `00-how-to.md` | Editor, document types, harvest, the full document from evidence, and the command list |
 | 1 | `01-pipeline.md` | What runs, in what order, and what each stage writes |
 | 2 | `02-document-standard.md` | What a document must contain and how it is laid out, in Arabic and English |
 | 3 | `03-gates.md` | Every gate, what it proves, and the defect that made it necessary |

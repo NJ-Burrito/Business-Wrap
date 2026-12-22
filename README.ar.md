@@ -310,7 +310,7 @@ claude plugin marketplace add NJ-Burrito/Business-Wrap && claude plugin install 
 <div dir="ltr">
 
 ```
-claude mcp add business-wrap -- npx -y -p github:NJ-Burrito/Business-Wrap#v0.26.1 business-wrap-mcp
+claude mcp add business-wrap -- npx -y -p github:NJ-Burrito/Business-Wrap#v0.27.0 business-wrap-mcp
 ```
 
 </div>
@@ -478,6 +478,17 @@ npm run harvest:merge -- <harvest.json> <process.json>       # the union of both
 **حزم القوالب:** الخدمة الإلكترونية، والتجارة الإلكترونية، ومركز الاتصال، والموافقات، وSaaS، وIEEE 29148 العامة، إضافة إلى حزمتك (`templates/_example-custom`). كل متطلب يذكر دليله. التفاصيل في [bible/09-template-packs.ar.md](bible/09-template-packs.ar.md).
 
 **التعلم المحلي:** سجل لتعديلاتك في `.local/learning/` على هذا الجهاز فقط؛ ويحول `npm run learn` التصحيحات المتكررة إلى قواعد لمساعدك الذكي. الإعدادات ← «التعلم المحلي» لإيقافه أو مسح كل ما تعلمه. التفاصيل في [bible/10-learning.ar.md](bible/10-learning.ar.md).
+
+</details>
+
+<details open>
+<summary>🆕 الجديد في 0.27: أسهل على محلل الأعمال</summary>
+
+- ⌨️ **متطلب بضغطة واحدة:** مفتاح Tab في آخر خلية يضيف صفاً برمزه التالي، والكتابة تحل محل «…».
+- 🗂️ **نقل الأقسام من المخطط** في النسختين معاً، بخطوة تراجع واحدة.
+- 🔎 **البحث يعد النتائج** أثناء الكتابة، ويجد Ctrl+K الأقسام والنص أيضاً.
+- ✅ **الفحص** يعد النص الإرشادي الذي لم يُستبدل بعد، ولم تعد وثيقة SRS جديدة تفتح بخطأ غير صحيح.
+- 🏷️ **سمِّ الوثيقة** عند إنشائها. المراجعة كاملة: [`docs/ux/2026-12-22-ba-review.md`](docs/ux/2026-12-22-ba-review.md).
 
 </details>
 

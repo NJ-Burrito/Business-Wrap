@@ -10,8 +10,18 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follo
 
 ## [Unreleased]
 
+## [0.27.0] - 2026-12-22
+
+### ⚡ In 10 seconds / في عشر ثوان
+- Easier for a business analyst: 17 problems found by doing real work in the editor, all fixed. A new requirement takes one key, sections move from the outline, and Find counts its results.
+
+<div dir="rtl">
+
+- أسهل على محلل الأعمال: 17 مشكلة ظهرت أثناء عمل حقيقي في المحرر، وكلها أُصلحت. متطلب جديد بضغطة واحدة، والأقسام تنتقل من المخطط، والبحث يعد نتائجه.
+
+</div>
+
 ### Added / أضيف
-- `bible/15-rules-and-mistakes.md` and its Arabic pair: write every rule with one believable mistake and the exact correction the system gives, then copy the row into `test-cases`. / المرجع 15 بالعربية والإنجليزية: كل قاعدة مع خطأ معقول ونص تصحيح النظام له، ثم ينتقل الصف إلى حالات الاختبار.
 - ⌨️ **A requirement in one keystroke**: Tab in the last cell adds a row with the next code (FR-04) and the caret in it; typing in a «…» cell replaces it; a new section, chapter or paragraph opens with its words selected. / **متطلب بضغطة واحدة**: مفتاح Tab في آخر خلية يضيف صفا برمزه التالي (FR-04) والمؤشر فيه؛ والكتابة في خلية «…» تحل محلها؛ والقسم أو الفصل أو الفقرة الجديدة تفتح ونصها محدد.
 - 🗂️ **The outline moves chapters and sections** up and down, in both editions, in one undo step. / **المخطط ينقل الفصول والأقسام** للأعلى والأسفل في النسختين بخطوة تراجع واحدة.
 - 🏷️ **A document name beside Create** on the start page: it goes on the cover, in the title of both editions, in the picker and in the file name. / **اسم الوثيقة بجانب «إنشاء»** في صفحة البداية: يظهر على الغلاف وفي عنوان النسختين وفي القائمة واسم الملف.
@@ -25,6 +35,26 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follo
 - **A new SRS opened with an error**: a code cited in a later column (Source: BR-01) counted as a duplicate. / **وثيقة SRS جديدة كانت تفتح بخطأ**: الرمز المذكور في عمود لاحق كان يعد مكررا.
 - **An English document showed «خدمة جديدة»** in the picker, in a figure's caption and as its export folder. / **الوثيقة الإنجليزية كانت تعرض «خدمة جديدة»** في القائمة وتعليق الشكل ومجلد التصدير.
 - The change log names a place («3.3 Functional requirements, row 3») instead of a pointer; English questions read left to right; a tool pressed with nothing picked says what to do; the Explain panel no longer covers the table being written; the start page fits a narrow window. / سجل التغييرات يسمي الموضع بدلا من المؤشر التقني؛ والأسئلة الإنجليزية تقرأ من اليسار؛ والأداة المضغوطة دون تحديد تقول ما المطلوب؛ ولوحة الشرح لا تغطي الجدول الذي يكتب فيه؛ وصفحة البداية تتسع للنافذة الضيقة.
+
+## [0.26.2] - 2026-12-22
+
+### ⚡ In 10 seconds / في عشر ثوان
+- The skill costs about a third as much to load: `SKILL.md` went from about 6,000 to about 2,200 tokens. The detail is in `bible/00-how-to.md` and its Arabic pair, read when a task needs it.
+- `AGENTS.md` points at that detail instead of repeating it, and four MCP tool descriptions are shorter. No command, parameter, limit or refusal code changed.
+
+<div dir="rtl">
+
+- صار تحميل المهارة بنحو ثلث كلفته: نزل `SKILL.md` من نحو 6000 إلى نحو 2200 رمز. والتفاصيل في `bible/00-how-to.md` ونظيره العربي، وتُقرأ عند الحاجة إليها.
+- يحيل `AGENTS.md` إلى تلك التفاصيل بدل تكرارها، وقصرت أوصاف أربع أدوات MCP. ولم يتغير أمر ولا معامل ولا حد ولا رمز رفض.
+
+</div>
+
+### Changed / تغيّر
+- The update notes in `SKILL.md` and `AGENTS.md` now match the editor: a banner, opened through `engine/cli.mjs open`. / صار وصف التحديث في `SKILL.md` و`AGENTS.md` مطابقاً للمحرر: شريط تنبيه، ويُفتح بـ `engine/cli.mjs open`.
+- The example agent name no longer names a model version. / لم يعد مثال اسم الوكيل يذكر إصدار نموذج.
+
+### Added / أضيف
+- `bible/15-rules-and-mistakes.md` and its Arabic pair: write every rule with one believable mistake and the exact correction the system gives, then copy the row into `test-cases`. / المرجع 15 بالعربية والإنجليزية: كل قاعدة مع خطأ معقول ونص تصحيح النظام له، ثم ينتقل الصف إلى حالات الاختبار.
 
 ## [0.26.1] - 2026-12-03
 

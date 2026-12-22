@@ -11,7 +11,7 @@
 ```bash
 business-wrap editor list --project DEMO
 business-wrap editor outline --doc BW-SRS-001 --locale ar
-business-wrap editor ops --doc BW-SRS-001 --locale ar --ops-file ops.json --agent "Claude (Opus 5.5)"
+business-wrap editor ops --doc BW-SRS-001 --locale ar --ops-file ops.json --agent "Claude (Opus)"
 cat ops.json | business-wrap editor ops --doc BW-SRS-001 --locale ar --ops-file -
 ```
 
@@ -69,7 +69,7 @@ Result shapes the tools expect from the tab: `list` → `{documents:[{id, title,
 
 ```bash
 business-wrap editor list --project DEMO
-business-wrap editor ops --doc BW-SRS-001 --locale ar --ops-file ops.json --agent "Claude (Opus 5.5)"
+business-wrap editor ops --doc BW-SRS-001 --locale ar --ops-file ops.json --agent "Claude (Opus)"
 ```
 
 قائمة التعديلات أو المؤشر لا يمرّان وسيطا في سطر الأوامر أبدا: أعطِ ملفا أو stdin.
