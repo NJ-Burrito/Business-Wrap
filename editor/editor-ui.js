@@ -156,7 +156,7 @@ function mountUi() {
 const UI_OWN = '.ctx, .drawer, .dialog, .toasts, #cmdlist';
 const UI_OWN_ATTR = new Set(['data-theme', 'lang', 'dir']);
 const UI_RUNTIME = '.xpl, .pager, .xpl-dock, .bw-busy, .rd-exit, .ribbon';
-const UI_KEEP_ATTR = new Set(['style', 'data-tt', 'aria-describedby', 'popover', 'data-open', 'disabled']);
+const UI_KEEP_ATTR = new Set(['data-dirty', 'style', 'data-tt', 'aria-describedby', 'popover', 'data-open', 'disabled']);
 const UI_RUNTIME_CLS = /^(has-sel|sq\d|nw|folded|sel-fold|done|swap|tick|in|closing)$/;
 function uiMorph(a, b, fresh = false) {
   // fresh: the new markup is the whole truth about `disabled` (a ribbon tab switch lands other buttons in the same slots, so the old tab's disabled must not carry over)
@@ -299,6 +299,9 @@ function refreshUi() {
   if (!c) return;
   zoomPillSync();
   const n = opCount();
+  const sv = root.querySelector('.bar-save');
+  if (sv && sv.hasAttribute('data-dirty') !== n > 0) sv.toggleAttribute('data-dirty', n > 0);
+  if (sv && lastCount !== n) sv.title = n ? `${t('save')} (Ctrl+S): ${t('flowUnsaved', { n })}` : `${t('save')} (Ctrl+S)`;
   if (n !== lastCount) {
     const el = c.querySelector('.n');
     el.textContent = String(n);
@@ -502,7 +505,7 @@ function arriveEl(el) { clearTimeout(el.bwLeave); el.bwLeave = 0; el.classList.r
 /** 0.17.0 (note 13): `preview` = { text, css(value) -> inline css, opt?(value) -> css of one list row, chips? } draws a live preview of the value under the field:
  *  the text under the selection (else a sample) in the face, size and colour being chosen, at its real point size, updated on every keystroke / arrow / click.
  *  A list shows each row in its own face; `chips` are one-press values (the type scale). */
-function ask(label, value = '', { type = 'text', options = [], min, max, step, preview = null, now = [] } = {}) {
+function ask(label, value = '', { type = 'text', options = [], min, max, step, preview = null, now = [], lines = false } = {}) { // lines: true = a longer text (Enter is a new line); else one line, and Enter saves it
   const d = root.querySelector('.dialog');
   if (!d.hidden && d.bwDirty?.()) { dlgNudge(d); return Promise.resolve(''); }
   d.bwCancel?.();
@@ -515,7 +518,7 @@ function ask(label, value = '', { type = 'text', options = [], min, max, step, p
   const field = type === 'color' ? `<input type="color" value="${esc(/^#[0-9a-f]{6}$/i.test(value) ? value : '#000000')}" />`
     : type === 'number' ? `<input type="number" inputmode="decimal" value="${esc(String(value))}"${num('min', min)}${num('max', max)}${num('step', step)} />`
       : type === 'select' ? `<select>${options.map((o) => (o?.group ? `<optgroup label="${esc(o.group)}">${o.options.map(opt).join('')}</optgroup>` : opt(o))).join('')}</select>`
-        : `<textarea rows="3">${esc(value)}</textarea>`;
+        : `<textarea rows="${lines ? 3 : 1}">${esc(value)}</textarea>`;
   const pvHtml = preview ? `${preview.chips ? `<div class="dlg-chips" role="group" aria-label="${esc(t('ux.previewSizes'))}">${preview.chips.map((c) => `<button type="button" class="b" data-chip="${esc(String(c))}"><span class="w">${esc(String(c))}</span></button>`).join('')}</div>` : ''}<div class="dlg-prev"><span class="dlg-prev-k">${esc(t('ux.preview'))}</span><div class="dlg-prev-t" dir="auto" role="img" aria-label="${esc(t('ux.preview'))}">${esc(preview.text || t('ux.previewSample'))}</div></div>` : '';
   d.innerHTML = `<label>${esc(label)}${field}</label>${preview ? pvHtml : ''}<p class="dlg-hint" hidden>${esc(t('ux.dlgKeep'))}</p><div class="btns"><button type="button" class="b primary" data-k="ok"><span class="w">${esc(t('save'))}</span></button><button type="button" class="b" data-k="no"><span class="w">${esc(t('close'))}</span></button></div>`;
   const f = d.querySelector('textarea, input, select');
@@ -529,6 +532,7 @@ function ask(label, value = '', { type = 'text', options = [], min, max, step, p
     upd();
   }
   f.focus();
+  if (type === 'text' && !lines) f.select();
   return new Promise((res) => {
     const done = (v) => { d.bwDirty = null; d.bwCancel = null; leaveEl(d, () => { d.hidden = true; }); res(v); };
     d.bwCancel = () => done('');
@@ -540,7 +544,7 @@ function ask(label, value = '', { type = 'text', options = [], min, max, step, p
     };
     d.onkeydown = (e) => {
       if (e.key === 'Escape') done('');
-      else if (e.key === 'Enter' && f.tagName !== 'TEXTAREA') { e.preventDefault(); done(f.value.trim()); }
+      else if (e.key === 'Enter' && !e.isComposing && (f.tagName !== 'TEXTAREA' || (!lines && !e.shiftKey && e.target === f))) { e.preventDefault(); done(f.value.trim()); }
     };
   });
 }
@@ -570,9 +574,11 @@ function wirePalette() {
     else if (e.key === 'Escape') { e.preventDefault(); closePalette(); }
   });
   root.querySelector('#cmdlist').addEventListener('click', (e) => {
-    const li = e.target.closest('[data-cmd]');
+    const li = e.target.closest('[data-cmd], [data-goto], [data-find]');
     if (!li) return;
     closePalette();
+    if (li.dataset.goto) { const el = mainOf(S.ed)?.querySelector(`[data-p="${CSS.escape(li.dataset.goto)}"]:not(.toc *)`); el?.scrollIntoView({ block: 'center', behavior: isCalm() ? 'auto' : 'smooth' }); if (el) selectEl(el); return; }
+    if (li.dataset.find) { openDrawer('find'); const q = root.querySelector('.drawer [data-f="q"]'); q.value = li.dataset.find; findAt = -1; findStep(root.querySelector('.drawer')); return; }
     runAction(li.dataset.cmd);
   });
 }
@@ -594,8 +600,16 @@ function fillPalette() {
     if (c.group !== g) { g = c.group; html += `<li role="presentation" class="gh">${esc(t('grp_' + g))}</li>`; }
     html += `<li role="option" id="cmd-${c.id}" data-cmd="${c.id}" aria-selected="${i === palIdx}" style="--k:${i}"><span class="i">${ic(c.id)}</span><span class="w">${esc(t(c.id))}</span>${c.key ? `<kbd>${esc(c.key)}</kbd>` : ''}</li>`;
   });
+  // the words typed are often the document's own: its sections, then a search of its text (the same box finds a tool or a place)
+  const raw = root.querySelector('.palette input').value.trim();
+  if (q.length > 1) {
+    const d = cur().doc, NUM = docNumbers(d);
+    const secs = d.chapters.flatMap((ch, i) => [[`/chapters/${i}/title`, `${NUM.ch[i]} ${textOf(ch.title)}`], ...ch.sections.map((s, j) => [`/chapters/${i}/sections/${j}/title`, `${NUM.sec[i][j]} ${textOf(s.title)}`])]).filter((x) => fold(x[1]).includes(q)).slice(0, 6);
+    if (secs.length) html += `<li role="presentation" class="gh">${esc(t('flowSections'))}</li>` + secs.map(([p, w], k) => `<li role="option" id="cmd-goto-${k}" data-goto="${p}" aria-selected="false"><span class="i">${ic('outline')}</span><span class="w">${esc(w)}</span></li>`).join('');
+    html += `<li role="option" id="cmd-findin" data-find="${esc(raw)}" aria-selected="false"><span class="i">${ic('find')}</span><span class="w">${esc(t('flowFindIn', { q: raw }))}</span></li>`;
+  }
   list.innerHTML = html;
-  root.querySelector('.palette .empty').hidden = hits.length > 0;
+  root.querySelector('.palette .empty').hidden = hits.length > 0 || q.length > 1;
   markPal();
 }
 function markPal() {

@@ -103,7 +103,7 @@ function pcFolderTitle() {
   const only = editionsOf(cur().doc);
   const order = only?.length === 1 ? [only[0]] : ['ar', 'en'];
   const names = order.map((l) => name(M[S.svc][l]?.doc)).filter(Boolean);
-  return names.find((x) => x !== 'خدمة جديدة' && x !== 'New service') || names[0] || '';
+  return names.find((x) => x !== 'خدمة جديدة' && x !== 'New service') || name(cur().doc) || names[0] || ''; // still unnamed: the edition in view, the same folder Save uses
 }
 function pcFetchDownload(url, name) {
   const x = document.createElement('a');

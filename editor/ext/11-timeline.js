@@ -66,12 +66,12 @@ const TL = (() => {
     for (let k = 0; k < 100000 && e.ops.length < n && e.redo.length; k++) redo();
   }
   const when = (iso) => { try { return new Date(iso).toLocaleTimeString(S.ui === 'ar' ? 'ar' : 'en', { hour: '2-digit', minute: '2-digit' }); } catch { return ''; } };
-  const field = (p) => String(p || '').split('/').filter(Boolean).slice(-2).join(' › ');
   function label(g) {
     const o = g.ops.find((x) => !x.path?.startsWith('/manual') && !x.path?.startsWith('/labels')) || g.ops[0];
     const verb = t(`tl_${o.op}`) === `tl_${o.op}` ? o.op : t(`tl_${o.op}`);
     const v = o.op === 'setText' && typeof o.value === 'string' ? ` «${o.value.slice(0, 40)}${o.value.length > 40 ? '…' : ''}»` : '';
-    return `${verb} · ${field(o.path)}${v}`;
+    const e = cur(), k = e.ops.indexOf(g.ops.at(-1)); // an undone group is not in the list: its place is read as the document stands now
+    return `${verb} · ${placeName(o.path, k < 0 ? [] : e.ops.slice(k + 1))}${v}`;
   }
   /* «مقارنة بآخر حفظ HTML»: the document at the last Save HTML (its live op ids, the epoch) against now, text by text */
   let cmp = false;
@@ -102,7 +102,7 @@ const TL = (() => {
   }
   function cmpHtml(e) {
     const ds = diff(e);
-    const li = (d) => `<li class="tl-diff" data-path="${esc(d.path)}"><small>${esc(field(d.path))}</small><div><del>${esc(d.was ?? '—')}</del> → <ins>${esc(d.now ?? '—')}</ins></div>${d.was !== undefined && d.now !== undefined ? `<button type="button" data-tl="one" data-p="${esc(encodeURIComponent(d.path))}">${esc(t('tlRestoreOne'))}</button>` : ''}</li>`;
+    const li = (d) => `<li class="tl-diff" data-path="${esc(d.path)}"><small>${esc(placeName(d.path))}</small><div><del>${esc(d.was ?? '—')}</del> → <ins>${esc(d.now ?? '—')}</ins></div>${d.was !== undefined && d.now !== undefined ? `<button type="button" data-tl="one" data-p="${esc(encodeURIComponent(d.path))}">${esc(t('tlRestoreOne'))}</button>` : ''}</li>`;
     return `<p class="hint" role="status">${esc(t('tlCmpLead', { n: ds.length }))}</p><ol class="list tl-cmp" data-n="${ds.length}">${ds.map(li).join('') || `<li class="hint">${esc(t('tlCmpNone'))}</li>`}</ol>`;
   }
   function drawer() {

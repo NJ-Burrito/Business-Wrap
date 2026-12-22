@@ -1,0 +1,10 @@
+{
+  "ar": {
+    "startName": "اسم الوثيقة (اختياري)",
+    "startNameEg": "مثال: تجديد رخصة متجر"
+  },
+  "en": {
+    "startName": "Document name (optional)",
+    "startNameEg": "e.g. Shop licence renewal"
+  }
+}

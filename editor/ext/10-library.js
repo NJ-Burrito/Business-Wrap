@@ -75,6 +75,7 @@ const LIB = (() => {
     if (syncing) return;
     const op = (ops || []).find((o) => /^\/control\/(coverTitle|title)$/.test(o?.path || ''));
     if (!op) return;
+    queueMicrotask(() => rename());
     const a = document.activeElement;
     if (a?.isContentEditable && a.dataset?.p === op.path) return; // focusout below
     queueMicrotask(() => syncTitle(ed, op.path));
@@ -98,6 +99,15 @@ const LIB = (() => {
     const dt = Object.values(M[id] || {}).map((e) => e.doc?.docType).find((x) => typeof x === 'string' && x);
     return dt ? { docType: dt } : {};
   }
+  /** Each edition goes by its own name (the English one never by the Arabic placeholder): the picker, a figure's caption. */
+  function rename(id = S.svc) {
+    const s = DATA.services.find((x) => x.id === id);
+    if (!s || !isDoc(id)) return;
+    for (const ed of Object.keys(M[id])) { const n = titleOf(id, ed); M[id][ed].name = n; if (s.editions[ed]) s.editions[ed].name = n; }
+    const o = [...(root.querySelector('[data-a="svc"]')?.options || [])].find((x) => x.value === id);
+    const w = s.editions[S.ed]?.name;
+    if (o && w && o.textContent !== w) o.textContent = w;
+  }
   /** An entry into the session (DATA.services + M), replacing what was there. */
   function mount(entry) {
     let s = DATA.services.find((x) => x.id === entry.id);
@@ -108,6 +118,7 @@ const LIB = (() => {
       const e = M[entry.id][ed] = { base: JSON.parse(x.raw), raw: x.raw, hash: x.hash, name: entry.title, ops: x.ops || [], redo: [], status: x.status || {}, stale: new Set(x.stale || []), comments: x.comments || [], versions: x.versions || [], marks: x.marks || [], epochIds: x.epochIds || [], doc: null };
       rebuild(e);
     }
+    rename(entry.id);
     EXT.lock?.set(entry.id, entry.lock || null);
     if (!pending[entry.id]) savedAt[entry.id] = entry.savedAt;
   }
@@ -277,13 +288,23 @@ const LIB = (() => {
     show(entry.id, ed);
     return entry;
   }
+  /** The starter with the person's own name for the document on its cover and in its title («<kind>: <name>»). */
+  function named(raw, name) {
+    const n = String(name || '').trim().slice(0, 120);
+    if (!n) return raw;
+    const d = JSON.parse(raw), c = d.control || (d.control = {});
+    const kind = KIND.exec(String(c.title || ''))?.[1];
+    if (c.coverTitle != null) c.coverTitle = n;
+    c.title = kind ? `${kind}: ${n}` : n;
+    return JSON.stringify(d, null, 1);
+  }
   /** document studio: a new document of registry type `id`, built from the payload's composed pair (docs.ar and docs.en: design, cover design, layout and
    *  starter content already written by engine/doctypes.mjs compose). Both editions exist at once; `ed` is the one the editor opens on. Unsaved until the first
    *  edit, exactly like New (F8). Returns the entry, or null (toast) when the type is unknown. */
-  async function newFromType(id, ed) {
+  async function newFromType(id, ed, name = '') {
     const ty = EXT.start?.type?.(id);
     const docs = {};
-    for (const e of ['ar', 'en']) if (typeof ty?.docs?.[e] === 'string') docs[e] = ty.docs[e];
+    for (const e of ['ar', 'en']) if (typeof ty?.docs?.[e] === 'string') docs[e] = named(ty.docs[e], name);
     if (!Object.keys(docs).length) { toast(t('startOpenFail'), 'warn'); return null; }
     try { return await fromDocs(docs, 'type', false, ed === 'ar' || ed === 'en' ? ed : undefined); } catch (e) { console.error(e); toast(t('startOpenFail'), 'warn'); return null; }
   }

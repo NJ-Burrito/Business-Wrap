@@ -225,7 +225,7 @@ function openDrawer(kind, soft = false) {
     setTimeout(() => loadThumbs(d), 0);
   } else if (kind === 'outline') {
     d.setAttribute('aria-label', t('outline'));
-    html = head(t('outline')) + `<ol class="list nav">${(() => { const NUM = docNumbers(cur().doc); return cur().doc.chapters.map((ch, i) => `<li><button type="button" data-go="/chapters/${i}/title">${esc(NUM.ch[i])} ${esc(ch.title)}</button><ol>${ch.sections.map((s, j) => `<li><button type="button" data-go="/chapters/${i}/sections/${j}/title">${esc(NUM.sec[i][j])} ${esc(s.title)}</button></li>`).join('')}</ol></li>`).join(''); })()}</ol>`;
+    html = head(t('outline')) + outlineHtml();
   } else if (kind === 'find') {
     d.setAttribute('aria-label', t('find'));
     html = head(t('find')) + `<label>${esc(t('findLabel'))}<input data-f="q" type="search"></label><label>${esc(t('replaceLabel'))}<input data-f="r" type="text"></label><p class="hint">${esc(t('foldHint'))}</p><div class="btns"><button type="button" class="b primary" data-k="next"><span class="w">${esc(t('findNext'))}</span></button><button type="button" class="b" data-k="all"><span class="w">${esc(t('replaceAll'))}</span></button></div><p class="out" role="status"></p>`;
@@ -234,7 +234,7 @@ function openDrawer(kind, soft = false) {
     const e = cur();
     const st = (o) => e.status[o.id] || 'pending';
     html = head(t('historyTitle')) + `<div class="btns"><button type="button" class="b" data-k="snap"><span class="w">${esc(t('snapshot'))}</span></button><button type="button" class="b" data-k="log"><span class="w">${esc(t('exportLog'))}</span></button></div>
-<ol class="list log">${e.ops.map((o, i) => `<li class="${st(o)}"><code>${esc(o.op)}</code> <span class="path">${esc(o.path)}</span>${o.op === 'setText' ? `<div class="diff"><del>${esc(o.old ?? '')}</del><ins>${esc(o.value)}</ins></div>` : ''}<div class="btns"><span class="badge">${esc(t(st(o)))}</span><button type="button" data-ok="${i}" aria-pressed="${st(o) === 'approved'}">${esc(t('approve'))}</button><button type="button" data-no="${i}" aria-pressed="${st(o) === 'rejected'}">${esc(t('reject'))}</button></div></li>`).reverse().join('')}</ol>
+<ol class="list log">${e.ops.map((o, i) => `<li class="${st(o)}"><b>${esc(t(`tl_${o.op}`))}</b> <span class="path" title="${esc(o.path)}">${esc(placeName(o.path, e.ops.slice(i + 1)))}</span>${o.op === 'setText' ? `<div class="diff"><del>${esc(o.old ?? '')}</del><ins>${esc(o.value)}</ins></div>` : ''}<div class="btns"><span class="badge">${esc(t(st(o)))}</span><button type="button" data-ok="${i}" aria-pressed="${st(o) === 'approved'}">${esc(t('approve'))}</button><button type="button" data-no="${i}" aria-pressed="${st(o) === 'rejected'}">${esc(t('reject'))}</button></div></li>`).reverse().join('')}</ol>
 <h3>${esc(t('snapshot'))}</h3><ul class="list">${e.versions.map((v, i) => `<li>${esc(v.name)} <small>${esc(v.at)}</small> <button type="button" data-diff="${i}">${esc(t('diff'))}</button></li>`).join('')}</ul><div class="difftable"></div>
 ${e.comments.length ? `<h3>${esc(t('comment'))}</h3><ul class="list">${e.comments.map((c, i) => `<li><button type="button" data-go="${esc(c.path)}">${esc(c.text)}</button> <button type="button" data-delc="${i}" aria-label="${esc(t('delete'))}">${ic('close')}</button></li>`).join('')}</ul><div class="btns"><button type="button" class="b" data-k="cexp"><span class="w">${esc(t('comment'))}</span></button></div>` : ''}`;
   } else if (kind === 'theme') {
@@ -270,10 +270,14 @@ ${e.comments.length ? `<h3>${esc(t('comment'))}</h3><ul class="list">${e.comment
   x?.mount?.(d);
   d.onclick = onDrawer;
   d.oninput = (e) => {
+    if (e.target.dataset?.f === 'q' && S.drawer === 'find') { findAt = -1; const q = e.target.value.trim(); d.querySelector('.out').textContent = q ? findSay(q, findHits(q).length) : ''; return; }
     if (DP.input(e)) return;
     DESIGN.input(e.target);
   };
-  d.onkeydown = (e) => { DP.keydown(e); };
+  d.onkeydown = (e) => {
+    if (e.key === 'Enter' && e.target.dataset?.f === 'q' && S.drawer === 'find') { e.preventDefault(); findStep(d, e.shiftKey ? -1 : 1); return; }
+    DP.keydown(e);
+  };
   d.onbeforeinput = (e) => { DP.beforeinput(e); };
   d.onpaste = (e) => { const big = (e.clipboardData?.getData('text/plain') || '').length > 20000; const end = big ? EXT.busy?.begin('busy.work') : null; try { DP.paste(e); } finally { end?.(); } };
   d.onchange = (e) => {
@@ -291,6 +295,35 @@ ${e.comments.length ? `<h3>${esc(t('comment'))}</h3><ul class="list">${e.comment
   }
 }
 
+/** «Found: 12 · 3/12», or what to do when nothing matches. */
+const findSay = (q, n) => (n ? t('found', { n }) + (findAt >= 0 ? ` · ${findAt + 1}/${n}` : '') : t('flowNoHit', { q }));
+function findStep(d, dir = 1) {
+  const q = d.querySelector('[data-f="q"]').value.trim();
+  if (q) d.querySelector('.out').textContent = findSay(q, findNext(q, dir));
+}
+/* ── the outline moves chapters and sections ── */
+function outlineHtml() {
+  const d = cur().doc, NUM = docNumbers(d);
+  const row = (ptr, no, title, i, n) => {
+    const name = `${no} ${textOf(title)}`.trim();
+    const mv = (dir, k, off) => `<button type="button" class="ol-mv" data-omv="${ptr}" data-od="${dir}" title="${esc(t(k, { x: name }))}" aria-label="${esc(t(k, { x: name }))}"${off ? ' disabled' : ''}>${ic(dir < 0 ? 'moveUp' : 'moveDown')}</button>`;
+    return `<div class="ol-r"><button type="button" class="ol-go" data-go="${ptr}/title">${esc(name)}</button>${n > 1 ? mv(-1, 'flowUp', i === 0) + mv(1, 'flowDown', i === n - 1) : ''}</div>`;
+  };
+  return `<ol class="list nav ol">${d.chapters.map((ch, i) => `<li>${row(`/chapters/${i}`, NUM.ch[i], ch.title, i, d.chapters.length)}<ol>${ch.sections.map((s, j) => `<li>${row(`/chapters/${i}/sections/${j}`, NUM.sec[i][j], s.title, j, ch.sections.length)}</li>`).join('')}</ol></li>`).join('')}</ol>`;
+}
+function outlineMove(ptr, dir) {
+  const m = /^(.*)\/(\d+)$/.exec(ptr);
+  const n = get(cur().doc, m[1]).length, to = +m[2] + dir;
+  if (to < 0 || to >= n) return;
+  S.typingGroup = null;
+  commit([{ op: 'move', from: ptr, path: `${m[1]}/${to}` }], { mirror: true });
+  S.sel = null; paintSel(); refreshUi();
+  if (S.drawer === 'outline') openDrawer('outline', true);
+  const pick = (d) => root.querySelector(`.drawer [data-omv="${m[1]}/${to}"][data-od="${d}"]:not([disabled])`);
+  (pick(dir) || pick(-dir))?.focus(); // the same button follows the section, so a second press moves it again
+  mainOf(S.ed)?.querySelector(`[data-p="${m[1]}/${to}/title"]:not(.toc *)`)?.scrollIntoView({ block: 'center', behavior: isCalm() ? 'auto' : 'smooth' });
+}
+
 async function onDrawer(e) {
   if (FONTS.click(e)) return;
   const x = e.target.closest('button');
@@ -298,6 +331,7 @@ async function onDrawer(e) {
   const d = root.querySelector('.drawer');
   const k = x.dataset.k;
   if (k === 'close') { closeDrawer(); return; }
+  if (x.dataset.omv) { outlineMove(x.dataset.omv, +x.dataset.od); return; }
   if (S.drawer === 'settings' && await settingsClick(x)) return;
   if (x.dataset.page) {
     const first = x.dataset.first || '';
@@ -348,7 +382,7 @@ async function onDrawer(e) {
     }
     return;
   }
-  if (k === 'next') d.querySelector('.out').textContent = t('found', { n: findNext(d.querySelector('[data-f="q"]').value) });
+  if (k === 'next') findStep(d);
   if (k === 'all') d.querySelector('.out').textContent = t('found', { n: replaceAll(d.querySelector('[data-f="q"]').value, d.querySelector('[data-f="r"]').value) });
   const e2 = cur();
   if (x.dataset.ok !== undefined || x.dataset.no !== undefined) {
@@ -367,7 +401,7 @@ async function onDrawer(e) {
   if (x.dataset.diff !== undefined) {
     const v = e2.versions[+x.dataset.diff];
     const rows = diffDocs(applyOps(e2.base, v.ops), e2.doc);
-    d.querySelector('.difftable').innerHTML = `<table><thead><tr><th>#</th><th>${esc(t('before'))}</th><th>${esc(t('after'))}</th></tr></thead><tbody>${rows.map((r) => `<tr><td class="path">${esc(r.path)}</td><td><del>${esc(r.before ?? '')}</del></td><td><ins>${esc(r.after ?? '')}</ins></td></tr>`).join('')}</tbody></table>`;
+    d.querySelector('.difftable').innerHTML = `<table><thead><tr><th>#</th><th>${esc(t('before'))}</th><th>${esc(t('after'))}</th></tr></thead><tbody>${rows.map((r) => `<tr><td class="path" title="${esc(r.path)}">${esc(placeName(r.path))}</td><td><del>${esc(r.before ?? '')}</del></td><td><ins>${esc(r.after ?? '')}</ins></td></tr>`).join('')}</tbody></table>`;
   }
   if (k === 'log') {
     const log = { kind: 'bw-change-log', version: 1, service: S.svc, locale: S.ed, baseHash: e2.hash, exportedAt: new Date().toISOString(), changes: e2.ops.map((o) => ({ ...o, status: e2.status[o.id] || 'pending' })), versions: e2.versions.map((v) => ({ name: v.name, at: v.at, ops: v.ops.length })) };

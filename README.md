@@ -298,7 +298,7 @@ Tested on Windows 11 with Node 24 and Chrome. It needs Node 20+, Google Chrome (
 
 🔌 **MCP server only** (any MCP client, stdio, local; 0.22.0 from the GitHub tag; npm still serves 0.12.0):
 ```
-claude mcp add business-wrap -- npx -y -p github:NJ-Burrito/Business-Wrap#v0.26.2 business-wrap-mcp
+claude mcp add business-wrap -- npx -y -p github:NJ-Burrito/Business-Wrap#v0.27.0 business-wrap-mcp
 ```
 
 💻 **From source:** `git clone https://github.com/NJ-Burrito/Business-Wrap`, then the [Start in 3 steps](#-start-in-3-steps).
@@ -451,6 +451,17 @@ Each gives the Arabic and English document JSON and an editor. In the editor: **
 **Template packs:** e-service, e-commerce, call-centre, approval, SaaS, generic IEEE 29148, plus your own (`templates/_example-custom`). Every requirement cites its evidence. See [bible/09-template-packs.md](bible/09-template-packs.md).
 
 **Local learning:** a journal of your edits in `.local/learning/` on this machine only; `npm run learn` turns repeated corrections into rules for your AI agent. Settings → "Local learning" to switch it off or forget everything. See [bible/10-learning.md](bible/10-learning.md).
+
+</details>
+
+<details open>
+<summary>🆕 New in 0.27: easier for a business analyst</summary>
+
+- ⌨️ **One key for a requirement:** Tab in the last cell adds a row with the next code, and typing replaces the «…».
+- 🗂️ **Move sections from the outline**, in both languages, with one undo.
+- 🔎 **Find counts results** as you type, and Ctrl+K also finds sections and text.
+- ✅ **Check** counts guidance text nobody has replaced yet, and no longer opens a new SRS with a false error.
+- 🏷️ **Name the document** when you create it. The full review: [`docs/ux/2026-12-22-ba-review.md`](docs/ux/2026-12-22-ba-review.md).
 
 </details>
 

@@ -266,6 +266,7 @@ const START = (() => {
 <h3 id="st-pn" lang="${pl}" dir="${dir}" ${ix()}>${esc(nm(ty, pl))}</h3><p class="st-pd" lang="${pl}" dir="${dir}" ${ix()}>${esc(dsc(ty, pl))}</p>
 <div class="st-plw" ${ix()}><span class="st-lab" id="st-pl-l">${esc(t('startLang'))}</span>
 <div class="st-seg st-seg-w" role="radiogroup" aria-labelledby="st-pl-l"><button type="button" role="radio" aria-checked="${pl === 'ar'}" data-st-pl="ar" lang="ar">${esc(t('startLangAr'))}</button><button type="button" role="radio" aria-checked="${pl === 'en'}" data-st-pl="en" lang="en">${esc(t('startLangEn'))}</button></div></div>
+<label class="st-lab st-named" ${ix()}><span>${esc(t('startName'))}</span><input type="text" data-st-name maxlength="120" autocomplete="off" dir="auto" placeholder="${esc(t('startNameEg'))}" value="${esc(st.name || '')}"></label>
 <button type="button" class="st-btn st-primary" data-st-a="create" data-bw-create="${esc(ty.id)}" ${ix()}>${ic('add')}<span>${esc(t('startCreate'))}</span></button>
 <div class="st-info" ${ix()}>${say('purpose')}${say('whenToUse')}${chapters.length ? `<h4>${esc(t('startSections'))}</h4><ol lang="${pl}" dir="${dir}" data-st-sections>${chapters.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>` : emptyDoc ? `<h4>${esc(t('startSections'))}</h4><p lang="${pl}" dir="${dir}" data-st-sections-empty>${esc(pl === 'ar' ? 'صفحة فارغة واحدة' : 'One empty page')}</p>` : ''}${say('audience')}</div>
 <p class="st-hint" ${ix()}>${esc(t('startHint'))}</p></div>`;
@@ -308,8 +309,9 @@ const START = (() => {
     try {
       const want = ed || (st.sel === id ? st.pl : lang());
       const L = LIBX();
-      const entry = L ? await L.newFromType(id, want) : null;
+      const entry = L ? await L.newFromType(id, want, st.sel === id ? st.name : '') : null;
       if (!entry) { toast(t('startOpenFail'), 'warn', { actions: [[t('startBlank'), () => { create('blank'); }]] }); return null; }
+      st.name = '';
       close(true);
       window.dispatchEvent(new CustomEvent('bw:start-create', { detail: { id, ed: want, doc: entry.id } }));
       return entry;
@@ -417,7 +419,7 @@ const START = (() => {
     if (!(await load())) { if (!opts.auto) toast(t('startNoTypes'), 'warn'); return false; }
     if (isOpen()) return true;
     if (S.drawer) closeDrawer(); // Find, Outline … of the document behind: hidden under this page, it would take the page's keys (onKey)
-    Object.assign(st, { cat: 'all', q: '', sel: null, first: true, rec: [], last: 0, gone: new Set(), kind: '', pl: lang() });
+    Object.assign(st, { cat: 'all', q: '', sel: null, first: true, rec: [], last: 0, gone: new Set(), kind: '', pl: lang(), name: '' });
     st.opener = root.activeElement || null;
     el = document.createElement('dialog');
     el.className = 'bw-start';
@@ -427,7 +429,7 @@ const START = (() => {
     el.addEventListener('click', onClick);
     el.addEventListener('dblclick', (ev) => { const tile = ev.target.closest('.st-tile'); if (tile) create(tile.dataset.type); });
     el.addEventListener('keydown', onKey);
-    el.addEventListener('input', (ev) => { if (ev.target.matches('[data-st-q]')) { st.q = ev.target.value; st.first = false; chrome(); gallery(); } });
+    el.addEventListener('input', (ev) => { if (ev.target.matches('[data-st-q]')) { st.q = ev.target.value; st.first = false; chrome(); gallery(); } else if (ev.target.matches('[data-st-name]')) st.name = ev.target.value; });
     el.addEventListener('dragover', (ev) => { if ([...(ev.dataTransfer?.items || [])].some((x) => x.kind === 'file')) { ev.preventDefault(); ev.stopPropagation(); el.querySelector('.st-side').classList.add('st-over'); } });
     el.addEventListener('dragleave', (ev) => { if (!ev.relatedTarget || !el.contains(ev.relatedTarget)) el.querySelector('.st-side').classList.remove('st-over'); });
     el.addEventListener('drop', (ev) => { ev.stopPropagation(); dropped(ev); });
@@ -484,7 +486,10 @@ const START = (() => {
     document.documentElement.dataset.bwStart = 'closed';
     if (!allowed()) return;
     if (document.documentElement.dataset.bwSessionSettled !== '1') await new Promise((ok) => window.addEventListener('bw:session-settled', ok, { once: true }));
-    try { await window.BW?.whenReady?.(20000); } catch { return; } // a first-launch card or another question is still open: not stacked on it
+    // the first-launch card is a corner card, not a question to answer first: the start page opens under it (it used to wait 20 s and then never open).
+    // Any other open question is waited for, however long the person takes.
+    const waits = () => readyBlockers().filter((x) => !/^(hold:profile|dialog:pf-first)$/.test(x));
+    while (waits().length) await BWU.sleep(100);
     // owner rule 2026-11-16: opening the tool or starting the host always lands here, whatever document is behind it. The resume popup decides otherwise only
     // when it was closed with «not now» / Esc ('asked': stay on the document in view) or answered with documents to open ('resumed' / 'older'); a reloaded tab keeps its document.
     if (stays()) return;

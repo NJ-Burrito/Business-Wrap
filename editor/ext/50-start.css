@@ -250,3 +250,14 @@ dialog.bw-start ::selection { background: var(--bw-marker); color: var(--bw-on-m
 
 /* Settings opened from the start page's own bar (2026-11-16) sits above it (the page is z 44, the drawer 39 by itself) */
 :host-context(html[data-bw-start="open"]) .drawer { z-index: 46; inset-block-start: 76px; } /* 64px bar (--st-bar, scoped to .bw-start) + 12px */
+
+/* the document's name, in the side panel above Create */
+.bw-start .st-named { display: grid; gap: var(--bw-space-2); font-weight: 700; }
+.bw-start .st-named input { min-height: 44px; padding: 0 var(--bw-space-3); border: 1px solid var(--bw-ink-muted); border-radius: var(--bw-radius-md, 10px); background: var(--bw-surface); color: var(--bw-ink); font-size: 14px; font-weight: 500; }
+.bw-start .st-named input::placeholder { color: var(--bw-ink-muted); opacity: 1; }
+/* a window under 1024 px (a split screen): one column, the recent documents under the gallery; nothing is cut off at the edge */
+@media (max-width: 1023px) {
+  .bw-start .st-wrap { min-width: 0; grid-template-columns: minmax(0, 1fr); }
+  .bw-start .st-bar { flex-wrap: wrap; }
+  .bw-start :is(.st-head, .st-chips) { flex-wrap: wrap; }
+}

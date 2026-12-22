@@ -161,7 +161,7 @@ try {
     await cell(1, 2).click();
     await page.keyboard.press('Control+A');
     await page.keyboard.type('=SUM(A1:A2)');
-    await page.keyboard.press('Tab');
+    await cell(0, 0).click(); // leave the cell with a click: Tab in the last cell adds a row (0.27.0, tests/ba-flow.test.mjs)
     await page.waitForTimeout(300);
     const steps = () => ev(() => new Set(window.BW.M[window.BW.S.svc].en.ops.map((o) => o.id.split('.')[0])).size);
     const rows = async () => (await get(`${ptr}/rows`, 'en')).length;
