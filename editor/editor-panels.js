@@ -225,7 +225,7 @@ function openDrawer(kind, soft = false) {
     setTimeout(() => loadThumbs(d), 0);
   } else if (kind === 'outline') {
     d.setAttribute('aria-label', t('outline'));
-    html = head(t('outline')) + outlineHtml(); // 53-flow.js
+    html = head(t('outline')) + outlineHtml();
   } else if (kind === 'find') {
     d.setAttribute('aria-label', t('find'));
     html = head(t('find')) + `<label>${esc(t('findLabel'))}<input data-f="q" type="search"></label><label>${esc(t('replaceLabel'))}<input data-f="r" type="text"></label><p class="hint">${esc(t('foldHint'))}</p><div class="btns"><button type="button" class="b primary" data-k="next"><span class="w">${esc(t('findNext'))}</span></button><button type="button" class="b" data-k="all"><span class="w">${esc(t('replaceAll'))}</span></button></div><p class="out" role="status"></p>`;
@@ -301,6 +301,29 @@ function findStep(d, dir = 1) {
   const q = d.querySelector('[data-f="q"]').value.trim();
   if (q) d.querySelector('.out').textContent = findSay(q, findNext(q, dir));
 }
+/* ── the outline moves chapters and sections ── */
+function outlineHtml() {
+  const d = cur().doc, NUM = docNumbers(d);
+  const row = (ptr, no, title, i, n) => {
+    const name = `${no} ${textOf(title)}`.trim();
+    const mv = (dir, k, off) => `<button type="button" class="ol-mv" data-omv="${ptr}" data-od="${dir}" title="${esc(t(k, { x: name }))}" aria-label="${esc(t(k, { x: name }))}"${off ? ' disabled' : ''}>${ic(dir < 0 ? 'moveUp' : 'moveDown')}</button>`;
+    return `<div class="ol-r"><button type="button" class="ol-go" data-go="${ptr}/title">${esc(name)}</button>${n > 1 ? mv(-1, 'flowUp', i === 0) + mv(1, 'flowDown', i === n - 1) : ''}</div>`;
+  };
+  return `<ol class="list nav ol">${d.chapters.map((ch, i) => `<li>${row(`/chapters/${i}`, NUM.ch[i], ch.title, i, d.chapters.length)}<ol>${ch.sections.map((s, j) => `<li>${row(`/chapters/${i}/sections/${j}`, NUM.sec[i][j], s.title, j, ch.sections.length)}</li>`).join('')}</ol></li>`).join('')}</ol>`;
+}
+function outlineMove(ptr, dir) {
+  const m = /^(.*)\/(\d+)$/.exec(ptr);
+  const n = get(cur().doc, m[1]).length, to = +m[2] + dir;
+  if (to < 0 || to >= n) return;
+  S.typingGroup = null;
+  commit([{ op: 'move', from: ptr, path: `${m[1]}/${to}` }], { mirror: true });
+  S.sel = null; paintSel(); refreshUi();
+  if (S.drawer === 'outline') openDrawer('outline', true);
+  const pick = (d) => root.querySelector(`.drawer [data-omv="${m[1]}/${to}"][data-od="${d}"]:not([disabled])`);
+  (pick(dir) || pick(-dir))?.focus(); // the same button follows the section, so a second press moves it again
+  mainOf(S.ed)?.querySelector(`[data-p="${m[1]}/${to}/title"]:not(.toc *)`)?.scrollIntoView({ block: 'center', behavior: isCalm() ? 'auto' : 'smooth' });
+}
+
 async function onDrawer(e) {
   if (FONTS.click(e)) return;
   const x = e.target.closest('button');
@@ -308,6 +331,7 @@ async function onDrawer(e) {
   const d = root.querySelector('.drawer');
   const k = x.dataset.k;
   if (k === 'close') { closeDrawer(); return; }
+  if (x.dataset.omv) { outlineMove(x.dataset.omv, +x.dataset.od); return; }
   if (S.drawer === 'settings' && await settingsClick(x)) return;
   if (x.dataset.page) {
     const first = x.dataset.first || '';

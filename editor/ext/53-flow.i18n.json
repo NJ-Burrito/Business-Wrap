@@ -1,35 +1,9 @@
 {
   "ar": {
-    "flowPick": "اختر فقرة أو جدولا أو عنوانا أولا، ثم اضغط الأداة.",
-    "flowUp": "انقل للأعلى: {x}",
-    "flowDown": "انقل للأسفل: {x}",
-    "flowStarter": "نص إرشادي لم يستبدل بعد: {n}. اكتب نصك مكانه أو احذفه قبل المشاركة.",
-    "flowFindIn": "ابحث في الوثيقة عن «{q}»",
-    "flowSections": "أقسام الوثيقة",
-    "flowRow": "الصف {r}، العمود {c}",
-    "flowPara": "الفقرة {n}",
-    "flowTitle": "العنوان",
-    "flowControl": "ضبط الوثيقة",
-    "flowDocument": "الوثيقة",
-    "flowNoHit": "لا توجد نتيجة لـ «{q}». جرب كلمة أقصر.",
-    "flowUnsaved": "تعديلات لم تحفظ في الملف: {n}. والمسودة محفوظة تلقائيا؛ اضغط Ctrl+S لحفظ الملف.",
     "startName": "اسم الوثيقة (اختياري)",
     "startNameEg": "مثال: تجديد رخصة متجر"
   },
   "en": {
-    "flowPick": "Pick a paragraph, a table or a heading first, then press the tool.",
-    "flowUp": "Move up: {x}",
-    "flowDown": "Move down: {x}",
-    "flowStarter": "Guidance text not replaced yet: {n}. Write your own text over it, or delete it, before you share.",
-    "flowFindIn": "Find “{q}” in the document",
-    "flowSections": "Sections of this document",
-    "flowRow": "row {r}, column {c}",
-    "flowPara": "paragraph {n}",
-    "flowTitle": "heading",
-    "flowControl": "Document control",
-    "flowDocument": "Document",
-    "flowNoHit": "Nothing matches “{q}”. Try a shorter word.",
-    "flowUnsaved": "Changes not in the file yet: {n}. The draft is saved by itself; press Ctrl+S to save the file.",
     "startName": "Document name (optional)",
     "startNameEg": "e.g. Shop licence renewal"
   }

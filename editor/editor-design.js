@@ -128,6 +128,59 @@ function selFollow(from, to, was) {
   if (cell) lastCell = cell;
   if (S.sel.p && document.activeElement?.closest?.('#bw-pair')) main?.querySelector(`[data-p="${CSS.escape(S.sel.p)}"]`)?.focus?.({ preventScroll: true }); // a keyboard move from the page keeps the caret there
 }
+/** A leaf that only holds a mark to fill in: «…», «[n]», «[Name]». */
+const FLOW_MARK = /^\s*(…|\.{3}|\[[^\]]+\]|«[^»]+»)\s*$/;
+/** The code after the highest one of the same family in column 0: FR-01, FR-02 → FR-03. '' when the rows carry no codes. */
+function nextRowCode(rows, near, step = 0) {
+  const m = /^([A-Z]{1,6}(?:-[A-Z]{1,6})*-)(\d{1,4})$/.exec(textOf(rows[near]?.[0] ?? '').trim());
+  if (!m) return '';
+  const nums = rows.map((r) => textOf(r?.[0] ?? '').trim()).filter((x) => x.startsWith(m[1]) && /^\d+$/.test(x.slice(m[1].length))).map((x) => +x.slice(m[1].length));
+  return m[1] + String(Math.max(...nums) + 1 + step).padStart(m[2].length, '0');
+}
+/** A row to insert below row `near`: empty cells, its code proposed when the table numbers its rows. */
+const newRow = (rows, near, w, step = 0) => Array.from({ length: w || 1 }, (_, c) => (c === 0 && w > 1 && Array.isArray(rows) ? nextRowCode(rows, near, step) : ''));
+/* ── guidance text still in place ── */
+const FLOW_STARTER = new Map();
+/** The guidance leaves of the document's own type in `ed` (the registry's starter), or null while the registry is not loaded. */
+function starterSet(docType, ed) {
+  const k = `${docType}|${ed}`;
+  if (!FLOW_STARTER.has(k)) {
+    const raw = EXT.start?.type?.(docType)?.docs?.[ed];
+    if (!raw) return null;
+    FLOW_STARTER.set(k, new Set(textLeaves(JSON.parse(raw)).filter((x) => /\/paragraphs\/\d+$/.test(x.path)).map((x) => textOf(x.value))));
+  }
+  return FLOW_STARTER.get(k);
+}
+/** Paths of the leaves that still say what the starter said: its guidance paragraphs, and every mark to fill in. */
+function starterLeft(d, ed = S.ed) {
+  if (!d.docType) return [];
+  const set = starterSet(d.docType, ed);
+  if (!set) return [];
+  return textLeaves(d).filter((x) => x.path.startsWith('/chapters/') && (FLOW_MARK.test(textOf(x.value)) || (/\/paragraphs\/\d+$/.test(x.path) && set.has(textOf(x.value))))).map((x) => x.path);
+}
+
+/* ── the name of a place ── */
+/** Where a change was made, in the words of the page: «3.3 Functional requirements, row 2, column 2». `later`: the ops after it; once a chapter or a
+ *  section was added, moved or removed the pointer may mean another section now, so the section is not named rather than named wrongly. */
+function placeName(path, later = []) {
+  const p = String(path || '');
+  if (p.startsWith('/control')) return t('flowControl');
+  if (p.startsWith('/overlays')) return t('selImage');
+  if (p.startsWith('/design') || p.startsWith('/layout')) return t('theme');
+  const m = /^\/chapters\/(\d+)(?:\/sections\/(\d+))?/.exec(p);
+  if (!m) return t('flowDocument');
+  const d = cur().doc, NUM = docNumbers(d);
+  const moved = later.some((o) => o.op !== 'setText' && /^\/chapters\/(\d+|-)(\/sections\/(\d+|-))?$/.test(o.path));
+  const ch = d.chapters[+m[1]], s = m[2] != null ? ch?.sections[+m[2]] : null;
+  const bits = [];
+  if (!moved && ch) bits.push(s ? `${NUM.sec[+m[1]][+m[2]]} ${textOf(s.title)}` : `${NUM.ch[+m[1]]} ${textOf(ch.title)}`);
+  const rc = /\/rows\/(\d+)(?:\/(\d+))?$/.exec(p), para = /\/paragraphs\/(\d+)$/.exec(p);
+  if (rc) bits.push(rc[2] != null ? t('flowRow', { r: +rc[1] + 1, c: +rc[2] + 1 }) : `${kindName('row')} ${+rc[1] + 1}`);
+  else if (para) bits.push(t('flowPara', { n: +para[1] + 1 }));
+  else if (/\/title$/.test(p)) bits.push(t('flowTitle'));
+  return bits.join(S.ui === 'ar' ? '، ' : ', ') || t('flowDocument');
+}
+
 /* ── block actions ─────────────────────────────────────────────────────── */
 const A = {
   duplicate() { const b = blockOf(S.sel?.b); if (!b) toast(t('flowPick'), 'info'); else { commit([{ op: 'duplicate', path: b.ptr }], { mirror: true }); S.sel.b = `${b.arr}/${b.i + 1}`; paintSel(); } },
@@ -537,7 +590,7 @@ function validate() {
   const rej = sanitizeCss(d.design?.css).rejected;
   if (rej.length) out.push(['warn', t('vCss', { x: rej.join(' · ') }), '#design:css']);
   out.push(...reqIdCheck(d));
-  { const left = starterLeft(d); if (left.length) out.push(['warn', t('flowStarter', { n: left.length }), left[0]]); } // 53-flow.js
+  { const left = starterLeft(d); if (left.length) out.push(['warn', t('flowStarter', { n: left.length }), left[0]]); }
   // logos are placed freely (overlays) or sit in the design pack's slots: count both, flag only when there are none
   const placed = (d.overlays || []).filter((o) => o.kind === 'logo').length;
   const slotted = ['start', 'center', 'end', 'header'].filter((k) => S.theme.logos?.[k]).length;

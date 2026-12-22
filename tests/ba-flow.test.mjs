@@ -130,6 +130,12 @@ await S.run(async () => {
     await page.keyboard.type('Fees'); await sleep(200);
     check(`${ui}: a new section opens with its name selected`, f2[0] === '/chapters/2/sections/5/title' && (await doc('d.chapters[2].sections[5].title')) === 'Fees', JSON.stringify(f2));
 
+    // comparing with the saved version names places too
+    await page.evaluate(() => window.BW.openDrawer('history'));
+    await sh(page, (r) => r.querySelector('.drawer [data-diff="0"]').click());
+    const cmp = await sh(page, (r) => r.querySelector('.drawer .difftable').textContent);
+    check(`${ui}: comparing with a saved version shows the new section and no pointer`, cmp.includes('Fees') && !cmp.includes('/chapters/'), cmp.slice(0, 200));
+
     // nothing picked
     await page.keyboard.press('Escape'); await page.keyboard.press('Escape');
     await page.evaluate(() => window.BW.runAction('moveUp')); await sleep(200);
