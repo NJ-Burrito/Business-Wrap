@@ -12,6 +12,19 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follo
 
 ### Added / أضيف
 - `bible/15-rules-and-mistakes.md` and its Arabic pair: write every rule with one believable mistake and the exact correction the system gives, then copy the row into `test-cases`. / المرجع 15 بالعربية والإنجليزية: كل قاعدة مع خطأ معقول ونص تصحيح النظام له، ثم ينتقل الصف إلى حالات الاختبار.
+- ⌨️ **A requirement in one keystroke**: Tab in the last cell adds a row with the next code (FR-04) and the caret in it; typing in a «…» cell replaces it; a new section, chapter or paragraph opens with its words selected. / **متطلب بضغطة واحدة**: مفتاح Tab في آخر خلية يضيف صفا برمزه التالي (FR-04) والمؤشر فيه؛ والكتابة في خلية «…» تحل محلها؛ والقسم أو الفصل أو الفقرة الجديدة تفتح ونصها محدد.
+- 🗂️ **The outline moves chapters and sections** up and down, in both editions, in one undo step. / **المخطط ينقل الفصول والأقسام** للأعلى والأسفل في النسختين بخطوة تراجع واحدة.
+- 🏷️ **A document name beside Create** on the start page: it goes on the cover, in the title of both editions, in the picker and in the file name. / **اسم الوثيقة بجانب «إنشاء»** في صفحة البداية: يظهر على الغلاف وفي عنوان النسختين وفي القائمة واسم الملف.
+- 🔎 **Find counts while you type**, Enter and Shift+Enter move between results; Ctrl+K also finds a section by its name and searches the text. / **البحث يعد النتائج أثناء الكتابة**، وEnter وShift+Enter ينتقلان بينها؛ وCtrl+K يجد القسم باسمه ويبحث في النص.
+- ✅ **The Check panel counts guidance text** that nobody has replaced yet. / **لوحة الفحص تعد النص الإرشادي** الذي لم يستبدل بعد.
+- 💾 **The Save button carries a dot** while the file on disk is behind the document. / **زر الحفظ يحمل نقطة** ما دام الملف المحفوظ أقدم من الوثيقة.
+
+### Fixed / أصلح
+- **A version's name was typed into the document** when the caret was in the text before «Save version»: a question now keeps the keyboard, and Enter answers it. / **اسم الإصدار كان يكتب داخل الوثيقة** إذا كان المؤشر في النص قبل «حفظ إصدار»: السؤال يحتفظ الآن بلوحة المفاتيح، وEnter يجيبه.
+- **The start page never opened** when the first-launch card was left for 20 seconds. / **صفحة البداية لم تكن تفتح** إذا بقيت بطاقة التعريف الأولى 20 ثانية دون إجابة.
+- **A new SRS opened with an error**: a code cited in a later column (Source: BR-01) counted as a duplicate. / **وثيقة SRS جديدة كانت تفتح بخطأ**: الرمز المذكور في عمود لاحق كان يعد مكررا.
+- **An English document showed «خدمة جديدة»** in the picker, in a figure's caption and as its export folder. / **الوثيقة الإنجليزية كانت تعرض «خدمة جديدة»** في القائمة وتعليق الشكل ومجلد التصدير.
+- The change log names a place («3.3 Functional requirements, row 3») instead of a pointer; English questions read left to right; a tool pressed with nothing picked says what to do; the Explain panel no longer covers the table being written; the start page fits a narrow window. / سجل التغييرات يسمي الموضع بدلا من المؤشر التقني؛ والأسئلة الإنجليزية تقرأ من اليسار؛ والأداة المضغوطة دون تحديد تقول ما المطلوب؛ ولوحة الشرح لا تغطي الجدول الذي يكتب فيه؛ وصفحة البداية تتسع للنافذة الضيقة.
 
 ## [0.26.1] - 2026-12-03
 
