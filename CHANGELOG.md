@@ -10,6 +10,21 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follo
 
 ## [Unreleased]
 
+## [0.27.1] - 2026-12-22
+
+### ⚡ In 10 seconds / في عشر ثوان
+- Security update for the packages used to build and test Business-Wrap. The editor and your documents work as in 0.27.0.
+
+<div dir="rtl">
+
+- تحديث أمني للحزم المستخدمة في بناء بزنس راب واختباره. المحرر ووثائقك تعمل كما في 0.27.0.
+
+</div>
+
+### Security / أمان
+- 🔒 `cross-spawn` 7.0.6 → 7.1.2, which fixes three command and argument injection flaws on Windows (GHSA-w3gc-668g-rf8f, GHSA-m6qr-m48x-3xhh, GHSA-ghv9-86vm-4v8m). It is a build and test dependency and was never part of the shipped plugin or MCP bundle. / رُفعت حزمة `cross-spawn` من 7.0.6 إلى 7.1.2 لإغلاق ثلاث ثغرات حقن على Windows. تُستخدم في البناء والاختبار فقط، ولم تكن يوماً ضمن الإضافة المنشورة.
+- 🏷️ The project's own stand-in for `nanoid` has its own package name, so scanners no longer mistake it for the original (GHSA-xwg4-73v4-xw9w does not apply to it: it checks the size it is given). / صار للبديل الخاص بالمشروع عن `nanoid` اسم حزمة مستقل، فلا تخلط أدوات الفحص بينه وبين الأصل.
+
 ## [0.27.0] - 2026-12-22
 
 ### ⚡ In 10 seconds / في عشر ثوان
