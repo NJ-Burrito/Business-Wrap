@@ -34,7 +34,7 @@ def _para(host, text, font, roles, size, color, bold=False, align=None, first=Fa
 
 
 def _box(paragraph, roles):
-    """An empty tick box: two no-break spaces in a bordered run (a glyph such as ☐ is not in Thmanyah, and Word would borrow another face)."""
+    """An empty tick box: two no-break spaces in a bordered run (a glyph such as ☐ is not in the house face, and Word would borrow another face)."""
     run = paragraph.add_run('  ')
     rPr = run._element.get_or_add_rPr()
     bdr = OxmlElement('w:bdr')

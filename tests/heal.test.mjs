@@ -72,8 +72,8 @@ try {
   await healed('library schema migration (bare array → v1)', () => H.healLibrary([{ id: 'a' }]), (v) => v.lib.version === 1 && v.lib.docs.length === 1);
   await failsNoHeal('library from a newer version', () => H.healLibrary({ version: 99, docs: [] }));
   await healed('workspace folder missing → created', () => H.healWorkspace(path.join(OUT, 'ws', 'Business-Wrap')), (v) => fs.existsSync(v.dir));
-  await healed('font not installed → bundled Thmanyah', () => H.healFont('No Such Face', () => false), (v) => v.family === 'Thmanyah Serif Text');
-  await healed('Cairo is never a face: replaced by Thmanyah', () => H.healFont('Cairo', () => true), (v) => !/cairo/i.test(v.family));
+  await healed('font not installed → bundled NJ-Font', () => H.healFont('No Such Face', () => false), (v) => v.family === 'NJ Serif Text');
+  await healed('Cairo is never a face: replaced by NJ-Font', () => H.healFont('Cairo', () => true), (v) => !/cairo/i.test(v.family));
 
   // ── never heal: signature, hash, gate, document code ──
   await failsNoHeal('broken signature', () => H.refuse('signature', 'ed25519 signature does not verify'));

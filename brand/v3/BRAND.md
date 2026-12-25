@@ -4,7 +4,7 @@
 - 📄 The tool dresses like the documents it makes: paper ground, a navy spine with a gold cap, navy headings, one gold rule.
 - 🎨 Every colour is a step of the documents' own palette (`palette/tokens.json`). Nothing is retuned.
 - 🌗 Light and dark come from the same ramps; all 50 contrast pairs pass in both.
-- 🔤 Thmanyah only: Serif Display, Serif Text, Sans.
+- 🔤 NJ-Font only: Serif Display, Serif Text, Sans.
 - 🎬 One motion system for the site, the editor and the media.
 - 🖼️ Brand board: [index.html](index.html).
 
@@ -45,9 +45,9 @@ Rules
 
 | Face | Use |
 |---|---|
-| Thmanyah Serif Display 700 | headings, the wordmark (outlined in the logo files) |
-| Thmanyah Serif Text | long reading |
-| Thmanyah Sans 400, 500, 700 | the interface |
+| NJ Serif Display 700 | headings, the wordmark (outlined in the logo files) |
+| NJ Serif Text | long reading |
+| NJ Sans 400, 500, 700 | the interface |
 
 Body leading 1.7 (Arabic 1.8). Display tracking -0.015em, never on Arabic.
 
@@ -69,7 +69,7 @@ The mark is a document cover on a 64 grid: sheet, navy spine, gold cap, two ink 
 
 Animated mark: add `bw-still` to the svg to stop it, `bw-reveal` to replay it; hover or focus on its link replays The Rule. Inlined, it turns dark under an ancestor with `data-theme="dark"`.
 
-Builders: `brand/v3/tools/build_logo.py` (outlines the wordmark from the local Thmanyah Serif Display 700), `export_png.py` (PNG at 2x, downscaled, no metadata), `check_brand.py` (the gate for logo, favicons, social and icons).
+Builders: `brand/v3/tools/build_logo.py` (outlines the wordmark from the local NJ Serif Display 700), `export_png.py` (PNG at 2x, downscaled, no metadata), `check_brand.py` (the gate for logo, favicons, social and icons).
 
 | Rule | Value |
 |---|---|

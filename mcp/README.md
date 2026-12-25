@@ -12,7 +12,7 @@ claude mcp add business-wrap -- npx -y -p github:NJ-Burrito/Business-Wrap#v0.27.
 
 🔒 Local only: no network port, it reads and writes only the paths you give it.
 
-🔤 Fonts work out of the box (bundled Thmanyah fallback); `BW_FONT_DIR` wins.
+🔤 Fonts work out of the box (NJ-Font is bundled); `BW_FONT_DIR` wins.
 
 **Jump to:** [🧰 Tools](#-tools) · [▶️ Run](#️-run) · [🧪 Test](#-test)
 

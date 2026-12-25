@@ -2,7 +2,7 @@
 
 **Verdict: everything stays on your machine. Business-Wrap uploads nothing.**
 
-- The editor is a local HTML page; it makes no network requests for documents, edits, themes or fonts. Fonts load from your own folder or the bundled Thmanyah fallback, both on your machine.
+- The editor is a local HTML page; it makes no network requests for documents, edits, themes or fonts. Fonts load from your own folder or the bundled NJ-Font, both on your machine.
 - PDF printing runs a local headless Chrome; DOCX building runs locally in Python.
 - No telemetry, analytics, crash reporting or account. No cloud storage.
 - Browser storage, if used for an unsaved draft, stays in that browser profile on your machine.

@@ -28,14 +28,13 @@ out/
 .local/learning/
 journal*.jsonl
 bw-learning*.json
-# bundled fallback fonts (the owner's licensed Thmanyah copy, 2026-10-28): the only tracked font binaries
+# bundled NJ-Font files (OFL-1.1): the only tracked font binaries
 !fonts/nj-fonts/
 !fonts/nj-fonts/**
-# site web fonts (DESIGN f.1): the three self-hosted Thmanyah woff2 files the security gate allows
+# site web fonts: the two self-hosted NJ-Font woff2 files the security gate allows
 !site/assets/fonts/
-!site/assets/fonts/thmanyah-sans-400.woff2
-!site/assets/fonts/thmanyah-sans-700.woff2
-!site/assets/fonts/thmanyah-serif-display-700.woff2
+!site/assets/fonts/nj-sans.woff2
+!site/assets/fonts/nj-serif-display.woff2
 # internal working files (kept locally, not published): session handoff and agent receipts
 handoff.md
 docs/receipt-*.md

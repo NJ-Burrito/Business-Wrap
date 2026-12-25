@@ -13,8 +13,8 @@ export const STATE_DIR = () => path.resolve(process.env.BW_STATE_DIR || localBas
 export const HEAL_LOG = () => process.env.BW_HEAL_LOG || path.join(STATE_DIR(), 'heal-log.jsonl');
 /** What may never heal: the run fails, no heal is attempted, nothing is logged as HEALED. */
 export const NEVER_HEAL = ['gate', 'hash', 'signature', 'document-code'];
-/** Thmanyah is the only fallback face (Cairo is banned, never a fallback). */
-export const FALLBACK_FONT = 'Thmanyah Serif Text';
+/** NJ-Font is the only fallback face (Cairo is banned, never a fallback). */
+export const FALLBACK_FONT = 'NJ Serif Text';
 
 export function logHeal(stage, name, detail = {}) {
   const row = { at: new Date().toISOString(), verdict: 'HEALED', stage, name, ...detail };
@@ -102,7 +102,7 @@ export function healWorkspace(dir, { stage = 'workspace' } = {}) {
   logHeal(stage, 'workspace-missing', { dir });
   return { dir, healed: true };
 }
-/** A face not installed falls back to the bundled Thmanyah (never Cairo). `has(family)` says whether it resolves. */
+/** A face not installed falls back to the bundled NJ Serif Text (never Cairo). `has(family)` says whether it resolves. */
 export function healFont(family, has, { stage = 'render' } = {}) {
   if (family && !/cairo/i.test(family) && has(family)) return { family, healed: false };
   logHeal(stage, 'font-missing', { from: family || null, to: FALLBACK_FONT });

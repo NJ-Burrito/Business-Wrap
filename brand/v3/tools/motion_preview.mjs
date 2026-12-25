@@ -46,7 +46,7 @@ const page = `<!doctype html>
 <html lang="en" dir="ltr"><head><meta charset="utf-8"><title>Business-Wrap 0.17.0 · icons and motion preview</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
-body { margin: 0; background: #e8e4de; font-family: "Thmanyah Sans", "Thmanyah sans", system-ui, sans-serif; }
+body { margin: 0; background: #e8e4de; font-family: "NJ Sans", system-ui, sans-serif; }
 </style></head><body>
 <div id="host"></div>
 <script type="application/json" id="mp-data">${JSON.stringify({ frames: data.frames, img: data.img }).replace(/</g, '\\u003c')}</script>
@@ -54,8 +54,8 @@ body { margin: 0; background: #e8e4de; font-family: "Thmanyah Sans", "Thmanyah s
 const D = JSON.parse(document.getElementById('mp-data').textContent);
 const root = document.getElementById('host').attachShadow({ mode: 'open' });
 root.innerHTML = ${JSON.stringify(`<style>${data.css}
-.mp { padding: 20px 28px 80px; font-family: var(--bw-font-ui, "Thmanyah Sans", system-ui); background: var(--bw-bg); color: var(--bw-ink); min-height: 100vh; }
-.mp h1 { font-family: var(--bw-font-display, "Thmanyah Serif Display", serif); margin: 0 0 4px; font-size: 28px; }
+.mp { padding: 20px 28px 80px; font-family: var(--bw-font-ui, "NJ Sans", system-ui); background: var(--bw-bg); color: var(--bw-ink); min-height: 100vh; }
+.mp h1 { font-family: var(--bw-font-display, "NJ Serif Display", serif); margin: 0 0 4px; font-size: 28px; }
 .mp h2 { margin: 28px 0 10px; font-size: 19px; }
 .mp p { margin: 4px 0; color: var(--bw-ink-muted); max-width: 70ch; }
 .mp-bar { position: sticky; top: 0; z-index: 5; display: flex; gap: 8px; padding: 10px 0; background: var(--bw-bg); }

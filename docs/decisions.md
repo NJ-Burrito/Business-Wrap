@@ -4,6 +4,7 @@ Newest first. Each ruling: date · who · decision · why · where it is enforce
 
 | Date | Who | Decision | Why | Enforced by |
 |---|---|---|---|---|
+| 2026-12-26 | owner | NJ-Font (OFL-1.1) replaces Thmanyah everywhere and is bundled; documents that name the old families open in the NJ ones; supersedes the Thmanyah rows below | one owned font family, free to ship | `security/check.py` and `gitleaks.toml` allow the NJ-Font binaries only |
 | 2026-10-28 | owner | MIT licence; the repo is public | anyone can use and check the tool | `LICENSE`; licence fields in the package, plugin and marketplace |
 | 2026-10-28 | owner | Thmanyah ships as a bundled fallback in `fonts/nj-fonts/`, used only when no other copy is found; these files stay under the Thmanyah licence, not MIT | PDFs print with the right fonts out of the box | `security/check.py` and `gitleaks.toml` allow font binaries at that one path only |
 | 2026-10-28 | owner | Every chosen font is embedded as real text in PDF and DOCX; the font's licence is the user's responsibility | the chosen face prints as itself, never as Type 3 | export normalises each face before printing or embedding |

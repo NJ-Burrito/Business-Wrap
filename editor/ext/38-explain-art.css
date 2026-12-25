@@ -1,6 +1,6 @@
 /* the Explain illustrations (editor/xpl-art.js) in the current theme: navy glass window, gold accent, depth and a small story.
  * Brand tokens only (--bw-*), so light, dark and the dim set of 45-dark-dim.css follow; no colour of its own, no gradient or id inside the
- * SVG (a gradient in a hidden <svg> does not resolve), Thmanyah only (drawings carry no text). Loads after ux.css and 37-explain.css.
+ * SVG (a gradient in a hidden <svg> does not resolve), NJ-Font only (drawings carry no text). Loads after ux.css and 37-explain.css.
  *
  * Loop (2.4 s, every scene is written in its END state, which is the calm look):
  *    0-12 %  before  the cursor glides to the lit ribbon button

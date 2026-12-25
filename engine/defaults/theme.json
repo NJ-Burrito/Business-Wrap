@@ -2,8 +2,8 @@
   "$comment": "Fallback only: the default theme is design/ours/theme.json (the original SRS palette, roles from the source pipeline). Same role values here so a checkout without design/ still prints like the SRS.",
   "name": "business-wrap-srs",
   "fonts": {
-    "text": "Thmanyah Serif Text",
-    "display": "Thmanyah Serif Display"
+    "text": "NJ Serif Text",
+    "display": "NJ Serif Display"
   },
   "sizes": {
     "title": "22pt",

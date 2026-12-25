@@ -57,7 +57,7 @@ await S.run(async () => {
     await page.locator('.st-tile[data-type="srs"]').dblclick();
     await page.waitForFunction(() => document.documentElement.dataset.bwStart === 'closed'); await sleep(500);
     check(`${ui}: an unnamed document never goes by the other language's placeholder in the picker`, (await picker()) !== L.none, await picker());
-    const err = await page.evaluate(() => window.BW.validate().filter((x) => x[0] === 'err' && !x[1].includes('Thmanyah')).map((x) => x[1])); // a machine without the licensed font reports that, rightly
+    const err = await page.evaluate(() => window.BW.validate().filter((x) => x[0] === 'err' && !x[1].includes('NJ ')).map((x) => x[1])); // a machine without the licensed font reports that, rightly
     check(`${ui}: a new SRS starts with no error in the Check panel (FR-01 cites BR-01, it does not define it)`, err.length === 0, err.join(' | '));
 
     // named at Create

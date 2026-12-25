@@ -48,7 +48,7 @@ const check = (name, ok, detail = '') => { results.push(`${ok ? 'PASS' : 'FAIL'}
 const skip = (name, why) => { results.push(`SKIP  ${name}  — ${why}`); skips.push(name); };
 const info = (name, detail) => results.push(`INFO  ${name}  — ${detail}`);
 
-// A TrueType font of this machine stands in for "a font the user has" (the bundled fonts/nj-fonts is Thmanyah only).
+// A TrueType font of this machine stands in for "a font the user has" (the bundled fonts/nj-fonts is NJ-Font only).
 const PREFER = ['DejaVu Sans', 'Liberation Sans', 'Arial', 'Segoe UI', 'Noto Sans', 'Verdana'];
 const ttfs = systemFonts().filter((f) => f.format === 'ttf' && f.outlines === 'truetype' && f.embeddable && !f.italic && f.weight === 400 && /^[\x20-\x7e]+$/.test(f.family) && fs.statSync(f.file).size < 1.9 * 1024 * 1024);
 const FONT = PREFER.map((n) => ttfs.find((f) => f.family === n)).find(Boolean) || ttfs[0];
@@ -138,7 +138,7 @@ try {
     // ── B1: the default and the project section ──
     const btn = await shadow(page, (r) => ({ v: r.querySelector('[data-fpopen="text"] .fp-v').textContent, tag: !!r.querySelector('[data-fpopen="text"] .fp-v[data-tag]') }));
     const def = loadTheme().fonts.text;
-    check(`${ui} B1: Thmanyah stays the default (button shows it, marked default)`, btn.v === def && btn.tag, JSON.stringify(btn));
+    check(`${ui} B1: NJ-Font stays the default (button shows it, marked default)`, btn.v === def && btn.tag, JSON.stringify(btn));
 
     // ── B1: the machine list: permission on a button press, de-duplicated, A→Z (Arabic-aware), filter, keyboard ──
     await page.locator('.drawer [data-fpopen="text"]').click();

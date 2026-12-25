@@ -1,5 +1,5 @@
 // A26 selection format bar + rich leaves (0.13.0, design.md §3 A26). Rich leaf model (textOf, marks, rebase on
-// typing), the single-reader grep gate, render (allow-list tags, nested lists), the PDF (poppler words, Thmanyah,
+// typing), the single-reader grep gate, render (allow-list tags, nested lists), the PDF (poppler words, NJ-Font,
 // no Type 3), the DOCX (w:b, w:hyperlink, w:numPr ilvl 0–5), the editor bar (one op per tool, Ctrl+B, find/replace
 // across a bold run) and the back-compat golden (old documents render byte-identical). Headless Chrome, closed at the end.
 //
@@ -85,7 +85,7 @@ await exportPdf(doc, { locale: 'en', theme, pdfPath: pdf });
   check('PDF (poppler): every word of the formatted paragraph is there', words.every((w) => all.includes(w)), words.filter((w) => !all.includes(w)).join(' '));
   check('PDF: list numbers print 1. a. i.', /1\.\s*Level 0 item/.test(all) && /a\.\s*Level 1 item/.test(all) && /i\.\s*Level 2 item/.test(all), all.match(/.{0,6}Level \d item/g)?.join(' | '));
   const fonts = pdfFonts(pdf);
-  check('PDF fonts: Thmanyah only, no Type 3', fonts.length > 0 && fonts.every((f) => /Thmanyah/i.test(f.name)) && !fonts.some((f) => f.type === 'Type 3'), fonts.map((f) => f.name + ' ' + f.type).join('; '));
+  check('PDF fonts: NJ-Font only, no Type 3', fonts.length > 0 && fonts.every((f) => /\bNJ ?(Sans|Serif)/i.test(f.name)) && !fonts.some((f) => f.type === 'Type 3'), fonts.map((f) => f.name + ' ' + f.type).join('; '));
 }
 const docx = path.join(tmp, 'fmt.docx');
 exportDocx(doc, { locale: 'en', theme, docxPath: docx, embedFonts: false });
@@ -152,9 +152,9 @@ try {
   check('editor: find/replace across a bold run keeps it bold', nRep >= 1 && repl.text.startsWith('XYZW') && repl.marks.some((m) => m[2] === 'b' && m[0] === 0 && m[1] === 4), JSON.stringify(repl).slice(0, 200));
   await page.evaluate(() => window.BW.undo());
   check('editor: undo restores the word, marks kept', (await leaf()).text.startsWith(word) && (await leaf()).marks.some((m) => m[2] === 'b'));
-  // a font mark is Thmanyah only; a link must be http(s)/mailto
-  const ok = await page.evaluate(() => { const F = window.BW.EXT.w2format; F.select({ path: '/chapters/0/sections/0/blocks/0/paragraphs/0', start: 0, end: 3 }); return F.mark('font', 'Thmanyah Sans'); });
-  check('editor: font family mark (Thmanyah Sans) applied', ok && (await page.evaluate((p) => document.querySelector(`#bw-pair [data-p="${p}"] span[style*="Thmanyah Sans"]`) != null, P)));
+  // a font mark is NJ-Font only; a link must be http(s)/mailto
+  const ok = await page.evaluate(() => { const F = window.BW.EXT.w2format; F.select({ path: '/chapters/0/sections/0/blocks/0/paragraphs/0', start: 0, end: 3 }); return F.mark('font', 'NJ Sans'); });
+  check('editor: font family mark (NJ Sans) applied', ok && (await page.evaluate((p) => document.querySelector(`#bw-pair [data-p="${p}"] span[style*="NJ Sans"]`) != null, P)));
   { // 0.13.1 final pass #3 (extras2 #9): Ctrl+A in a bullet with mixed formatting, Ctrl+B, then a colour: every word, not the last
     const li = await page.evaluate(() => { const B = window.BW; const el = document.querySelector(`#bw-pair main.bw-doc[data-locale="${B.S.ed}"] li[data-p][data-pfx]`); return el && { p: el.dataset.p, pfx: el.dataset.pfx.length, n: el.textContent.length }; });
     const leafAt = (p) => page.evaluate((p) => { const B = window.BW; let o = B.M[B.S.svc][B.S.ed].doc; for (const k of p.split('/').slice(1)) o = o[k]; return o; }, p);

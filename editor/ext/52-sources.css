@@ -1,4 +1,4 @@
-/* Sources tab (52-sources.js) on the start page. Brand tokens only, logical properties (mirrors from dir), Thmanyah through the tokens. */
+/* Sources tab (52-sources.js) on the start page. Brand tokens only, logical properties (mirrors from dir), NJ-Font through the tokens. */
 .bw-start .src-switch { margin-block-start: var(--bw-space-2); }
 .bw-start[data-src-view="sources"] :is([data-st-chips], [data-st-gal], .st-lede, .st-search, .st-back) { display: none !important; }
 .bw-start .src { display: grid; gap: var(--bw-space-4); }

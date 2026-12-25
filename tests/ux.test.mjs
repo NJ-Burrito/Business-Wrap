@@ -2,7 +2,7 @@
 // segmented toggles with a spring thumb (A3), the sticky selection mode (A4), hover/focus explainers (A5) and the
 // page view modes (A6); 0.13 (WP1): the toolbar is mounted once and patched in place (R2/A4), explainers remember
 // what was shown or pressed (A3), side panels group and close on an outside press (A7, A8), check-panel jumps (A14),
-// table tools on every table (R5/A25). Headless Chrome, closed at the end. Font-independent: no check reads a Thmanyah glyph.
+// table tools on every table (R5/A25). Headless Chrome, closed at the end. Font-independent: no check reads a NJ-Font glyph.
 //
 //   node tests/ux.test.mjs
 import './_isolate.mjs';
@@ -790,7 +790,7 @@ try {
     check('F2 38: a live banner is retranslated on a UI language switch', words.length >= 2 && words.every((w) => w !== UX.en['ux.jump']) && words.includes(UX.ar['ux.jump']), JSON.stringify(words));
     // the relaunch prompt (12-session.js puts a dialog.bw-resume on the shadow root, outside .shell): the house face and buttons
     const dlg = await sh(page, (R) => { const d = document.createElement('dialog'); d.className = 'bw-resume'; d.innerHTML = '<h2>x</h2><ol class="list"><li>a</li><li>b</li></ol><div class="btns"><button type="button" class="b primary">go</button></div>'; R.appendChild(d); d.showModal(); const cs = getComputedStyle(d); const b = getComputedStyle(d.querySelector('.b.primary')); const out = { font: cs.fontFamily, bg: cs.backgroundColor, btn: b.backgroundColor, row2: getComputedStyle(d.querySelectorAll('li')[1]).backgroundColor }; d.close(); d.remove(); return out; });
-    check('F2 38: the relaunch dialog takes the house face, surface, gold primary button and row shades', /Thmanyah/i.test(dlg.font) && dlg.bg !== 'rgba(0, 0, 0, 0)' && dlg.btn !== 'rgba(0, 0, 0, 0)' && dlg.row2 !== 'rgba(0, 0, 0, 0)', JSON.stringify(dlg));
+    check('F2 38: the relaunch dialog takes the house face, surface, gold primary button and row shades', /\bNJ ?(Sans|Serif)/i.test(dlg.font) && dlg.bg !== 'rgba(0, 0, 0, 0)' && dlg.btn !== 'rgba(0, 0, 0, 0)' && dlg.row2 !== 'rgba(0, 0, 0, 0)', JSON.stringify(dlg));
     // F5 · 4: in dark mode the dialog takes the dark tokens (data-theme like the shell), text ≥ 4.5:1 on its surface and button
     const dk = await sh(page, (R) => { const d = document.createElement('dialog'); d.className = 'bw-resume'; d.dataset.theme = 'dark'; d.innerHTML = '<h2>x</h2><p>y</p><div class="btns"><button type="button" class="b primary">go</button><button type="button" class="b">no</button></div>'; R.appendChild(d); d.showModal(); const cs = getComputedStyle(d); const p = getComputedStyle(d.querySelector('.b.primary')); const b = getComputedStyle(d.querySelector('.b:not(.primary)')); const out = { bg: cs.backgroundColor, ink: cs.color, pbg: p.backgroundColor, pink: p.color, bink: b.color }; d.close(); d.remove(); return out; });
     check('F5 4: the relaunch dialog in dark mode: a dark surface, text and buttons ≥ 4.5:1', lum(dk.bg) < 0.2 && ratio(dk.ink, dk.bg) >= 4.5 && ratio(dk.pink, dk.pbg) >= 4.5 && ratio(dk.bink, dk.bg) >= 4.5, JSON.stringify(dk));

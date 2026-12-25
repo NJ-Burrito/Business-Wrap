@@ -14,7 +14,7 @@ The editor ships with this skill, ready to open: **`assets/editor/business-wrap.
 | A dedicated editor for your documents | `node engine/build-editor.mjs <doc.json or folder> --out out/<name>.editor.html` (reads your configured font folder) |
 | Rebuild the shipped file after changing `editor/` or `engine/` | `npm run skill-html` (`npm test` fails while it is stale) |
 
-Fonts: the shipped file names the Thmanyah fonts installed in the OS (`local()`), never a path or font bytes; without them it falls back to a system face until you install them (`fonts/README.md`).
+Fonts: the shipped file embeds the bundled NJ-Font woff2 files as data URIs, never a machine path, so it looks the same whether or not they are installed (`fonts/README.md`).
 
 ## Document types / أنواع الوثائق (0.18.0, `bible/14-document-types.md`)
 Business-Wrap ships **17 document types**, each a designed starter document in both languages: `blank`, `srs`, `brd`, `frs`, `rtm`, `process-flow`, `test-plan`, `test-cases`, `defect-report`, `user-manual`, `uat-signoff`, `release-notes`, `tor`, `change-request`, `minutes`, `business-case`, `tot`. Every type exports PDF and DOCX in Arabic and English and keeps the ribbon, diagrams, profile, watermark and Explain.

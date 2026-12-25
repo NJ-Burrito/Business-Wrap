@@ -15,7 +15,13 @@ from docx.opc.constants import RELATIONSHIP_TYPE as RT
 
 HEX = re.compile(r'^#[0-9a-fA-F]{6}$')
 HREF = re.compile(r'^(https?://|mailto:)[^\s"\'<>]+$', re.I)
-FONT_FAMILIES = ('Thmanyah Serif Text', 'Thmanyah Serif Display', 'Thmanyah Sans')
+FONT_FAMILIES = ('NJ Serif Text', 'NJ Serif Display', 'NJ Sans')
+
+
+def nj_font(name):
+    """Documents saved before NJ-Font name the old faces (engine/render.mjs njFonts)."""
+    return re.sub(r'thmanyah[\s_-]*(serif[\s_-]*display|serif[\s_-]*text|sans)',
+                  lambda m: 'NJ ' + ('Serif Display' if 'display' in m[1].lower() else 'Serif Text' if 'text' in m[1].lower() else 'Sans'), name, flags=re.I)
 PAPER = {'A3': (297, 420), 'A4': (210, 297), 'A5': (148, 210), 'B5': (176, 250), 'Letter': (215.9, 279.4), 'Legal': (215.9, 355.6), 'Tabloid': (279.4, 431.8)}
 CONTROL_KEYS = ('documentId', 'title', 'preparedBy', 'documentType', 'classification', 'owner', 'issuedOn', 'version', 'status', 'reviewCycle')
 
@@ -54,7 +60,7 @@ def _rpr_mark(run, marks):
             for tag in ('w:sz', 'w:szCs'):
                 e = OxmlElement(tag); e.set(qn('w:val'), str(int(round(v * 2)))); rPr.append(e)
         elif m[2] == 'font' and re.sub(r'[^\w\s.-]', '', str(v or '')).strip():
-            fam = re.sub(r'[^\w\s.-]', '', str(v)).strip()
+            fam = nj_font(re.sub(r'[^\w\s.-]', '', str(v)).strip())
             rf = rPr.find(qn('w:rFonts'))
             if rf is None:
                 rf = OxmlElement('w:rFonts'); rPr.append(rf)

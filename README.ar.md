@@ -194,13 +194,13 @@ claude plugin marketplace add NJ-Burrito/Business-Wrap && claude plugin install 
 
 ## 🔤 الخطوط
 
-🎯 الوثائق تستخدم عائلات ثمانية. **خط Cairo ممنوع**، ولا يستخدم حتى بديلا احتياطيا.
+🎯 الوثائق تستخدم خطوط NJ. **خط Cairo ممنوع**، ولا يستخدم حتى بديلا احتياطيا.
 
 🏠 **نسختك أنت لها الأولوية:** `BW_FONT_DIR`، ثم `.local/config.json`، ثم مجلد خطوط النظام.
 
 🎁 **لا نسخة على هذا الجهاز؟** تستخدم نسخة احتياطية مضمنة في `fonts/nj-fonts/`، فيطبع PDF صحيحا من أول مرة.
 
-⚖️ المجلد `fonts/nj-fonts/` تحت رخصة ثمانية، **لا** رخصة MIT. التفاصيل في [fonts/README.ar.md](fonts/README.ar.md).
+⚖️ المجلد `fonts/nj-fonts/` تحت رخصة SIL Open Font License 1.1، **لا** رخصة MIT. التفاصيل في [fonts/README.ar.md](fonts/README.ar.md).
 
 ## 🔒 هل هو آمن؟
 
@@ -265,7 +265,7 @@ claude plugin marketplace add NJ-Burrito/Business-Wrap && claude plugin install 
 <details>
 <summary>🔤 أي الخطوط أستخدم؟</summary>
 
-ثمانية افتراضيا: نسختك أنت لها الأولوية، ونسخة احتياطية مضمنة (تحت رخصة ثمانية لا MIT) تطبع PDF صحيحا من أول مرة. ويمكن أي خط على جهازك أو ملف ترفعه، وترخيصه مسؤوليتك.
+خطوط NJ افتراضيا: مضمنة مع الأداة (تحت رخصة OFL لا MIT)، فيطبع PDF صحيحا من أول مرة. ويمكن أي خط على جهازك أو ملف ترفعه، وترخيصه مسؤوليتك.
 
 </details>
 
@@ -595,7 +595,7 @@ git config core.hooksPath .githooks
 | `samples/event-permit/` | الخدمة النموذجية المجهلة، بالعربية والإنجليزية |
 | `tests/` | فحص لكل مجال، ويشغلها كلها `npm test` |
 | `design/`، `palette/`، `typography/` | حزم التصميم ورموز DTCG مع فحوصها |
-| `fonts/` | قائمة الخطوط والنسخة الاحتياطية المضمنة من ثمانية (`fonts/nj-fonts/`، بترخيصها الخاص) |
+| `fonts/` | قائمة الخطوط وخطوط NJ المضمنة (`fonts/nj-fonts/`، برخصة OFL-1.1) |
 | `security/` | الفحص الذي يبقي محتوى العملاء والأسرار خارج المستودع |
 | `docs/` | الدليل والبنية والقرارات وخارطة الطريق والخصوصية والمسرد |
 
@@ -611,7 +611,7 @@ git config core.hooksPath .githooks
 ## 🌐 المزيد من NJ
 👤 من نادر الزغول (NJ-Burrito): [الموقع الشخصي](https://nj-burrito.github.io/) · [لينكدإن](https://www.linkedin.com/in/nader-alzghoul) · [GitHub](https://github.com/NJ-Burrito) <!-- bw-allow:bw-denylist (author credit, SEO brief seo1104) -->
 
-[الموقع الشخصي](https://nj-burrito.github.io/) · [NJ-Kit](https://nj-burrito.github.io/NJ-Kit/) · [QA-Wrap](https://nj-burrito.github.io/QA-Wrap/) · [Profile-Wrap](https://nj-burrito.github.io/Profile-Wrap/) · [NJ-Whip](https://nj-burrito.github.io/NJ-Whip/ar/) · [NJ-Flush](https://nj-burrito.github.io/NJ-Flush/) (منظف ذاكرة ويندوز مجاني) · [NJ-Sort](https://nj-burrito.github.io/NJ-Sort/) (يثبت أيقونات سطح المكتب في أماكنها) · [NJ-Wallpaper](https://nj-burrito.github.io/NJ-Wallpaper/) (خلفية حية خفيفة لويندوز) · [Open Camera](https://nj-burrito.github.io/Open-Camera/) (مؤثرات كاميرا الويب على ويندوز) · [NJ-Font](https://nj-burrito.github.io/NJ-Font/) (خطوط مجانية للعربية واللاتينية) · [Story-Wrap](https://nj-burrito.github.io/story-wrap/ar/) · [GitHub](https://github.com/NJ-Burrito)
+[الموقع الشخصي](https://nj-burrito.github.io/) · [NJ-Kit](https://nj-burrito.github.io/NJ-Kit/) · [QA-Wrap](https://nj-burrito.github.io/QA-Wrap/) · [Profile-Wrap](https://nj-burrito.github.io/Profile-Wrap/) · [NJ-Whip](https://nj-burrito.github.io/NJ-Whip/ar/) · [NJ-Flush](https://nj-burrito.github.io/NJ-Flush/) (منظف ذاكرة ويندوز مجاني) · [NJ-Sort](https://nj-burrito.github.io/NJ-Sort/) (يثبت أيقونات سطح المكتب في أماكنها) · [NJ-Wallpaper](https://nj-burrito.github.io/NJ-Wallpaper/) (خلفية حية خفيفة لويندوز) · [NJ-Camera](https://nj-burrito.github.io/NJ-Camera/) (مؤثرات كاميرا الويب على ويندوز) · [NJ-Font](https://nj-burrito.github.io/NJ-Font/) (خطوط مجانية للعربية واللاتينية) · [Story-Wrap](https://nj-burrito.github.io/story-wrap/ar/) · [GitHub](https://github.com/NJ-Burrito)
 
 ⚖️ [MIT](LICENSE) · [NOTICE.md](NOTICE.md) (الخطوط) · [fonts/README.ar.md](fonts/README.ar.md)
 

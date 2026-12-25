@@ -1,7 +1,7 @@
 """Business-Wrap icons for every file type of the save and download tree, and the launcher (0.17.0, owner notes N15 and N16).
 
 Source of truth: assets/icons/types.json. Art: the brand v3 "Cover" badge of brand/v3/tools/build_file_icons.py (navy page, gold folded
-corner, a label tab in the type's own colour with white Thmanyah Sans Bold outlines), imported, not copied. Every kind gets TWO drawings:
+corner, a label tab in the type's own colour with white NJ Sans Bold outlines), imported, not copied. Every kind gets TWO drawings:
 the full badge (32 px and up) and a hand-tuned small one (16 and 24 px: no text lines, a tab across the whole page), each rasterised
 from the vector at 1024 px and reduced to every size, so no size is an enlarged one. Output (this folder):
   <kind>.svg  <kind>-small.svg  <kind>.ico (16, 24, 32, 48, 64, 128, 256 as PNG frames)  <kind>-256.png

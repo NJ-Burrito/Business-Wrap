@@ -102,10 +102,10 @@ DISPLAY_FONT = os.environ.get('BW_DISPLAY_FONT', '')  # a chosen heading family 
 def faces(body: str) -> dict[str, str]:
     if DISPLAY_FONT:
         return {'body': body, 'display': DISPLAY_FONT, 'subhead': body, 'cover': DISPLAY_FONT}
-    if 'serif text' not in body:
+    if 'serif text' not in body.lower():
         return {'body': body, 'display': body, 'subhead': body, 'cover': body}
-    display = body.replace('serif text', 'serif display')
-    return {'body': body, 'display': display, 'subhead': f'{body} Med', 'cover': f'{display} Black'}
+    display = re.sub('(?i)serif text', 'Serif Display', body)
+    return {'body': body, 'display': display, 'subhead': f'{body} Medium', 'cover': display}  # the family stops at Bold: cover runs are bold
 
 def _set_style_cs_font(style, font: str, size_pt: int | None=None) -> None:
     rPr = style.element.get_or_add_rPr()
@@ -453,7 +453,7 @@ def build_cover(document, control: dict, roles: dict, font: str, logos: list[Pat
     rule_short_p.add_run().font.size = Pt(1)
     title_p = main_cell.add_paragraph(style='Title')
     set_para_bidi(title_p)
-    add_script_runs(title_p, service_name, F['cover'], bold=False)
+    add_script_runs(title_p, service_name, F['cover'], bold=True)
     subtitle_p = main_cell.add_paragraph()
     set_para_bidi(subtitle_p)
     subtitle_p.paragraph_format.space_before = Pt(9)

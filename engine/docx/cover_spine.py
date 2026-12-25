@@ -138,7 +138,7 @@ def build_spine(document, control: dict, roles: dict, font: str, logos, cv: dict
     _tight(p, 48.6)
     if code:
         before = len(p.runs)
-        _b.add_script_runs(p, code, F['cover'], bold=False)
+        _b.add_script_runs(p, code, F['cover'], bold=True)
         for r in p.runs[before:]:
             r.font.size = Pt(48.6)
             r.font.color.rgb = theme_mod.rgb(roles['navy'])
@@ -161,7 +161,7 @@ def build_spine(document, control: dict, roles: dict, font: str, logos, cv: dict
     cell = span('title')
     p = cell.paragraphs[0]
     _tight(p, round(theme_mod.SIZES['title'] * 1.3, 1))
-    _b.add_script_runs(p, service_name, F['cover'], bold=False)
+    _b.add_script_runs(p, service_name, F['cover'], bold=True)
     for r in p.runs:
         r.font.size = Pt(theme_mod.SIZES['title'])
         r.font.color.rgb = theme_mod.rgb(roles['ink'])
@@ -257,7 +257,7 @@ def build_report(document, control: dict, roles: dict, font: str, logos, cv: dic
     service_name = control.get('coverTitle') or (parts[1] if len(parts) > 1 else full_title)
     tp = cell.add_paragraph()
     _tight(tp, round(theme_mod.SIZES['title'] * 1.3, 1), after=4)
-    _b.add_script_runs(tp, service_name, F['cover'], bold=False)
+    _b.add_script_runs(tp, service_name, F['cover'], bold=True)
     _runs_style(tp, theme_mod.SIZES['title'], roles.get('paper', '#ffffff'), theme_mod)
     sp = cell.add_paragraph()
     _tight(sp, round(theme_mod.SIZES['table'] * 1.5, 1), after=34)

@@ -31,6 +31,6 @@
 |---|---|---|
 | 🏠 | [README](../README.md) | what Business-Wrap is, install, commands |
 | 📘 | [Bible](../bible/README.md) | the pipeline, document standard, gates and contracts in depth |
-| 🔤 | [Fonts](../fonts/README.md) | the bundled Thmanyah fallback and how to use your own copy |
+| 🔤 | [Fonts](../fonts/README.md) | the bundled NJ-Font and how to use your own copy |
 | 🤝 | [Contributing](../CONTRIBUTING.md) | branches, checks and commit rules |
 | 📝 | [Changelog](../CHANGELOG.md) | what each release changed |

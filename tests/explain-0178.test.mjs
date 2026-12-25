@@ -1,7 +1,7 @@
 // (O6): the Explain panel in the current theme with motion. Light and dark (dim) x AR (rtl) and EN (ltr), Calm off and on.
 //  - motion is present with Calm off (card parts animate, hover/focus transitions run) and absent with Calm on; the OS reduced-motion setting is NOT consulted
 //  - every text of the panel is >= 4.5:1 against what it sits on (composited from the real computed colours, light and dark)
-//  - AR is mirrored (dock and card rtl, the swap slides the other way); Thmanyah only
+//  - AR is mirrored (dock and card rtl, the swap slides the other way); NJ-Font only
 //  - one screenshot per mode in out/qa-0.17.8/explain/ (BW_QA_DIR overrides the folder)
 // Headless Chrome, temp profile via launchOptions, closed in finally.   PYTHONUTF8=1 node tests/explain-0178.test.mjs
 import './_isolate.mjs';
@@ -25,7 +25,7 @@ const { check, results } = S;
 
 const css = fs.readFileSync(path.join(REPO, 'editor', 'ext', '37-explain.css'), 'utf8');
 check('37-explain.css has no OS prefers-reduced-motion query (only Calm stops motion)', !/prefers-reduced-motion/.test(css));
-check('37-explain.css names no font but Thmanyah and no hard-coded Cairo', !/cairo/i.test(css) && !/font-family:\s*['"]?(?!var|Thmanyah)/.test(css.replace(/font-family:\s*var\([^;]*;/g, '').replace(/'Thmanyah Sans'[^;]*;/g, '')));
+check('37-explain.css names no font but NJ-Font and no hard-coded Cairo', !/cairo/i.test(css) && !/font-family:\s*['"]?(?!var|NJ )/.test(css.replace(/font-family:\s*var\([^;]*;/g, '').replace(/'NJ Sans'[^;]*;/g, '')));
 check('the Calm rule of 37-explain.css exists', /\.shell\[data-calm="1"\] \.xpl-dock/.test(css));
 
 const browser = await launchChrome();
@@ -98,7 +98,7 @@ try {
         const low = Object.entries(cr).filter(([, v]) => v == null || v < 4.5);
         check(`${mode}: all panel texts >= 4.5:1 (${Object.entries(cr).map(([k, v]) => `${k.replace('.xpl ', '')}=${v}`).join(' ')})`, low.length === 0, JSON.stringify(low));
         const ffs = await sh(page, (r) => [...r.querySelectorAll('.xpl-dock :is(.xd-w, .xt b, kbd, p, .xm)')].map((e) => getComputedStyle(e).fontFamily));
-        check(`${mode}: every panel text uses Thmanyah`, ffs.length >= 4 && ffs.every((f) => /Thmanyah/.test(f)), ffs.join(' | '));
+        check(`${mode}: every panel text uses NJ-Font`, ffs.length >= 4 && ffs.every((f) => /\bNJ /.test(f)), ffs.join(' | '));
         check(`${mode}: the card is ${ui === 'ar' ? 'rtl' : 'ltr'}`, await sh(page, (r, u) => r.querySelector('.xpl').dir === (u === 'ar' ? 'rtl' : 'ltr'), ui));
         // swap on the neighbour: AR slides the other way
         const ok2 = await showCard(page, '.ribbon .rb-panel [data-a="redo"]', 'redo');

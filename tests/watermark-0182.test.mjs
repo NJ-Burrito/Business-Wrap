@@ -28,7 +28,7 @@ let failed = 0;
 const check = (name, ok, detail = '') => { const line = `${ok ? 'PASS' : 'FAIL'}  watermark-0182: ${name}${detail && !ok ? '  — ' + detail : ''}`; results.push(line); console.log(line); if (!ok) failed += 1; };
 
 const bundle = path.join(tmp, 'business-wrap.html');
-buildEditor({ inputs: [path.join(REPO, 'samples', 'blank'), path.join(REPO, 'samples', 'event-permit')], out: bundle, set: 'business-wrap', localFonts: true, watermarkDir: path.join(REPO, 'editor', 'brand', 'watermark'), ui: 'ar', docTypes: true });
+buildEditor({ inputs: [path.join(REPO, 'samples', 'blank'), path.join(REPO, 'samples', 'event-permit')], out: bundle, set: 'business-wrap', bundledFonts: true, watermarkDir: path.join(REPO, 'editor', 'brand', 'watermark'), ui: 'ar', docTypes: true });
 check('the bundle carries the mark images and the registry', /id="bw-watermark-data"/.test(fs.readFileSync(bundle, 'utf8')) && /id="bw-doctypes"/.test(fs.readFileSync(bundle, 'utf8')));
 
 const browser = await chromium.launch({ ...launchOptions(), args: [...(launchOptions().args || []), '--bw-session=bw-1109'] });

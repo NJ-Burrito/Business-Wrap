@@ -2,7 +2,7 @@
 // Printers and printing are mocked (no real printer is ever used here): Windows and lp listings, refresh, the command
 // built for every option, injection refused. Then the exports (engine files and in-browser files), the file:// fallback,
 // every menu fully visible with a label on every item (1366 / 1920, AR / EN), palette ⊆ toolbar, View switches,
-// axe 0 serious. Headless Chrome, closed at the end; no check reads a Thmanyah glyph (HAVE_FONTS-independent).
+// axe 0 serious. Headless Chrome, closed at the end; no check reads a NJ-Font glyph (HAVE_FONTS-independent).
 //
 //   node tests/print.test.mjs        (BW_SHOTS=<folder> also writes the viewport screenshots there)
 import './_isolate.mjs';

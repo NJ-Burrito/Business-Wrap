@@ -7,7 +7,7 @@ startCommand:
     properties:
       fontDir:
         type: string
-        description: "Optional. Folder with your own TrueType font cuts (sets BW_FONT_DIR); the bundled Thmanyah fallback is used when no other copy is found."
+        description: "Optional. Folder with your own TrueType font cuts (sets BW_FONT_DIR); the bundled NJ-Font is used when it is not set."
     required: []
   commandFunction: |-
     (config) => ({

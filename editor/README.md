@@ -35,7 +35,7 @@ through `npm run serve`, it exports in one click.
 
 | key | env | what |
 |---|---|---|
-| `fontDir` | `BW_FONT_DIR` | folder holding the Thmanyah cuts (searched recursively) |
+| `fontDir` | `BW_FONT_DIR` | folder holding the your NJ-Font copies (searched recursively) |
 | `watermarkDir` | `BW_WATERMARK_DIR` | the tool's own watermark images (svg/png), UI only |
 | `chrome` | `BW_CHROME` | Chromium-based browser executable (Google Chrome first) |
 | `poppler` | `BW_POPPLER` | poppler `bin` folder, for the test's pdftotext/pdffonts |

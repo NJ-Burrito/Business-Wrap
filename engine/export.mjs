@@ -248,7 +248,7 @@ async function chromium() {
   return (await loadPlaywright()).chromium;
 }
 
-/** 0.15.0 (F5): a diagram model → PNG through the same headless Chrome the PDF uses (no new dependency), Thmanyah embedded.
+/** 0.15.0 (F5): a diagram model → PNG through the same headless Chrome the PDF uses (no new dependency), house faces embedded.
  *  scale = device pixel ratio (2 = 2x). Returns {png, width, height, legibility}. */
 export async function renderDiagramPng(model, { theme, locale = 'ar', scale = 2, pngPath, browser: shared, frameMm } = {}) {
   const th = designTheme(theme || loadTheme(), {});
@@ -468,7 +468,7 @@ export function exportDocx(doc, { locale, theme, docxPath, embedFonts = true }) 
   fs.writeFileSync(docJson, JSON.stringify(normaliseNumbers(structuredClone(withResolvedDiagrams(doc, designTheme(theme, doc), locale)))) /* 0.15.0 (F4): the same positional numbers the PDF prints */, 'utf8');
   fs.writeFileSync(themeJson, JSON.stringify(designTheme(theme, doc)), 'utf8');
   fs.mkdirSync(path.dirname(docxPath), { recursive: true });
-  // the house pair keeps the builder's own Thmanyah naming; any other choice names the families as chosen
+  // the house pair keeps the builder's own NJ naming; any other choice names the families as chosen
   const fontArgs = plan.custom ? ['--font', plan.text] : [];
   const r = spawnSync('uv', ['run', '--no-project', '--with', 'python-docx', '--with', 'lxml', 'python', path.join(HERE, 'docx', 'build_docx.py'), docJson, docxPath, '--workdir', work, ...fontArgs], {
     encoding: 'utf8',

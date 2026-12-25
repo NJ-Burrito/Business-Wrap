@@ -36,12 +36,13 @@ SELF = {"security/gitleaks.toml", "security/check.py", "security/denylist.sha256
 # Paths whose binary images may carry metadata or size by design. Add the editor watermark here
 # once it is placed under editor/ (never a document logo slot).
 ALLOW_BINARY = [re.compile(p) for p in [r"^editor/brand/watermark/nj-avatar-[a-z]+\.webp$"]]
-# The one path where font binaries may live: the owner's bundled Thmanyah fallback (owner decision, 2026-10-28).
+# Where font binaries may live: the bundled NJ-Font files (OFL-1.1) and the two site web fonts.
 # The bw-font-binary rule (extension and magic bytes) still fires on every other path, tree and history.
-# Plus exactly three web fonts for the public site (owner decision D2-A, 2026-10-28; the licence covers self-hosting on
-# the owner's sites, recorded 2026-10-18): Thmanyah Sans 400 and 700, Serif Display 700.
-ALLOW_FONT = re.compile(r"^fonts/nj-fonts/thmanyah/thmanyah(sans|seriftext|serifdisplay)/(otf|ttf|woff2)/[A-Za-z0-9-]+\.(otf|ttf|woff2)$"
-                        r"|^site/assets/fonts/thmanyah-(sans-400|sans-700|serif-display-700)\.woff2$")
+ALLOW_FONT = re.compile(r"^fonts/nj-fonts/NJ(Sans|SerifText|SerifDisplay)-(Light|Regular|Medium|Bold|Black|Variable)\.(ttf|woff2)$"
+                        r"|^site/assets/fonts/nj-(sans|serif-display)\.woff2$")
+# Paths the repo shipped before NJ-Font: accepted in git history only, never in the tree.
+PAST_FONT = re.compile(r"^fonts/nj-fonts/thmanyah/thmanyah(sans|seriftext|serifdisplay)/(otf|ttf|woff2)/[A-Za-z0-9-]+\.(otf|ttf|woff2)$"
+                       r"|^site/assets/fonts/thmanyah-(sans-400|sans-700|serif-display-700)\.woff2$")
 FONT_MAGIC = (b"OTTO", b"\x00\x01\x00\x00", b"wOFF", b"wOF2", b"ttcf", b"true")
 # Local learning (engine/learning) keeps the user's journal in .local/learning: it must never be committed.
 LEARNING = re.compile(r"(^|/)\.local/learning/|(^|/)journal(\.\d+)?\.jsonl$")
@@ -153,7 +154,7 @@ def scan_blob(path: str, data: bytes, place: str, rules, gallow, deny, longest, 
     if any(g.search(path) for g in gallow):
         return
     binary_ok = any(a.search(path) for a in ALLOW_BINARY)
-    font_ok = bool(ALLOW_FONT.search(path))
+    font_ok = bool(ALLOW_FONT.search(path) or (place.startswith("history:") and PAST_FONT.search(path)))
     for rule in rules:
         if rule["path"] is not None and rule["regex"] is None and rule["path"].search(path):
             if rule["id"] == "bw-font-binary" and font_ok:
@@ -274,12 +275,11 @@ def selftest() -> int:
         ok = bool(LEARNING.search(p))
         print(f"{'ok ' if ok else 'XX '} bw-learning-journal {p}")
         bad += not ok
-    for p, want in (("fonts/nj-fonts/thmanyah/thmanyahsans/woff2/thmanyahsans-Bold.woff2", True),
-                    ("fonts/nj-fonts/thmanyah/thmanyahseriftext/ttf/thmanyahseriftext-Regular.ttf", True),
-                    ("site/assets/fonts/thmanyah-sans-400.woff2", True), ("site/assets/fonts/thmanyah-serif-display-700.woff2", True),
-                    ("site/assets/fonts/thmanyah-sans-500.woff2", False), ("site/assets/fonts/other.woff2", False),
-                    ("site/assets/thmanyah-sans-400.woff2", False), ("x/site/assets/fonts/thmanyah-sans-700.woff2", False),
-                    ("fonts/custom/x.ttf", False), ("fonts/nj-fonts/other/x.ttf", False), ("assets/thmanyahsans-Bold.otf", False)):
+    for p, want in (("fonts/nj-fonts/NJSans-Variable.woff2", True), ("fonts/nj-fonts/NJSerifText-Regular.ttf", True),
+                    ("site/assets/fonts/nj-sans.woff2", True), ("site/assets/fonts/nj-serif-display.woff2", True),
+                    ("site/assets/fonts/other.woff2", False), ("site/assets/nj-sans.woff2", False), ("x/site/assets/fonts/nj-sans.woff2", False),
+                    ("fonts/custom/x.ttf", False), ("fonts/nj-fonts/other/x.ttf", False), ("assets/NJSans-Bold.ttf", False),
+                    ("fonts/nj-fonts/thmanyah/thmanyahsans/woff2/thmanyahsans-Bold.woff2", False)):
         ok = bool(ALLOW_FONT.search(p)) == want
         print(f"{'ok ' if ok else 'XX '} bw-font-binary allow={want} {p}")
         bad += not ok

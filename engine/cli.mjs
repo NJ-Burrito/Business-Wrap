@@ -39,6 +39,7 @@ import { systemFonts } from './fonts.mjs';
 import { registeredServers } from './server-registry.mjs';
 import { harvestModel, harvestCrawl } from './harvest/cli.mjs';
 import { harvestSources, MODEL_EXT, TEXT_EXT } from './harvest/sources.mjs';
+import { njFonts } from './render.mjs';
 import { STATE_DIR, healStaleHosts, healWorkspace, healFont, readHealLog } from './heal/index.mjs';
 import { alive, killTree, waitFor, DEFAULT_PORT } from './host-lifecycle.mjs';
 import { GATES } from './heal/gates.mjs';
@@ -278,12 +279,12 @@ export async function exportDoc({ document, locale, out, edits, docx = true }) {
   const pre = GATES.document(doc);
   if (pre.verdict === 'FAIL') return { locale: ed, gates: [pre] };
   const th = loadTheme();
-  // a chosen face that is not on this machine (and not uploaded into the document) falls back to Thmanyah: HEALED
+  // a chosen face that is not on this machine (and not uploaded into the document) falls back to the house face: HEALED
   const steps = [pre];
   const chosen = Object.entries(doc.design?.fonts || {}).filter(([r, f]) => ['text', 'display'].includes(r) && f && !(doc.design.fontFaces || []).some((x) => x.family === f));
   if (chosen.length) {
     const have = new Set([...fontsFor(th).used.map((c) => c.family), ...systemFonts().map((f) => f.family)]);
-    for (const [role, fam] of chosen) { const h = healFont(fam, (x) => have.has(x)); if (h.healed) { doc.design.fonts[role] = h.family; steps.push({ stage: 'fonts', verdict: 'HEALED', problems: [], from: fam, to: h.family }); } }
+    for (const [role, fam] of chosen) { const h = healFont(njFonts(fam), (x) => have.has(x)); if (h.healed) { doc.design.fonts[role] = h.family; steps.push({ stage: 'fonts', verdict: 'HEALED', problems: [], from: fam, to: h.family }); } }
   }
   // no --out: the save folder, Documents\<title>\Exports\<date> <title> - <language>.pdf|docx
   const dir = out ? path.resolve(out) : null;

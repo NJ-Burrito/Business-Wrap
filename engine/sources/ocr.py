@@ -62,7 +62,7 @@ def rows_from(items):
 
 
 def selftest():
-    # digit loss: the sample line measured on a Thmanyah screenshot
+    # digit loss: the sample line measured on a screenshot
     low, lost = is_low(0.90, 'رقم الطلب-41 بتاريخ/1/', '13/11/2026 0451-2026', 0.92)
     assert low and lost
     assert is_low(0.96, 'حفظ كمسودة', 'guaS', 0.39) == (False, False)              # a garbled English pass is not believed

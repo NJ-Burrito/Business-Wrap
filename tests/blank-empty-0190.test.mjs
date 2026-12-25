@@ -140,7 +140,7 @@ try {
 
   // ───────── 4. the editor, real headless Chrome ─────────
   const bundle = path.join(tmp, 'business-wrap.html');
-  buildEditor({ inputs: [path.join(REPO, 'samples', 'blank'), path.join(REPO, 'samples', 'event-permit')], out: bundle, set: 'business-wrap', localFonts: true, watermarkDir: path.join(REPO, 'editor', 'brand', 'watermark'), ui: 'ar', docTypes: true });
+  buildEditor({ inputs: [path.join(REPO, 'samples', 'blank'), path.join(REPO, 'samples', 'event-permit')], out: bundle, set: 'business-wrap', bundledFonts: true, watermarkDir: path.join(REPO, 'editor', 'brand', 'watermark'), ui: 'ar', docTypes: true });
   const D = 'dialog.bw-start';
   for (const ui of ['en', 'ar']) {
     for (const want of ['en', 'ar']) {

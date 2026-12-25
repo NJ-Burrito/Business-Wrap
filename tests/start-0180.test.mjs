@@ -102,7 +102,7 @@ try {
     await page.evaluate(() => document.body.insertAdjacentHTML('beforeend', '<div id="bw-watermark" style="position:fixed;left:16px;bottom:16px;width:40px;height:40px;z-index:41">NJ</div>'));
     check(`${L}: the NJ mark stays visible while the start page is open (0.18.2: it was hidden; the page leaves it a bottom-start safe area instead)`, await page.evaluate(() => getComputedStyle(document.getElementById('bw-watermark')).visibility !== 'hidden'));
     check(`${L}: no visible tashkeel in the start page strings`, !/[ً-ْ]/.test(fs.readFileSync(path.join(REPO, 'editor', 'ext', '50-start.i18n.json'), 'utf8')));
-    check(`${L}: the Thmanyah faces are what shows (no other family in the computed fonts)`, await page.evaluate(() => { const d = document.getElementById('bw-ui-host').shadowRoot.querySelector('dialog.bw-start'); return [...d.querySelectorAll('h1, .st-nm, .st-chip, .st-lede')].every((e) => /Thmanyah/i.test(getComputedStyle(e).fontFamily.split(',')[0]) && !/cairo/i.test(getComputedStyle(e).fontFamily)); }));
+    check(`${L}: the NJ-Font faces are what shows (no other family in the computed fonts)`, await page.evaluate(() => { const d = document.getElementById('bw-ui-host').shadowRoot.querySelector('dialog.bw-start'); return [...d.querySelectorAll('h1, .st-nm, .st-chip, .st-lede')].every((e) => /\bNJ ?(Sans|Serif)/i.test(getComputedStyle(e).fontFamily.split(',')[0]) && !/cairo/i.test(getComputedStyle(e).fontFamily)); }));
 
     // categories, search, empty state
     const cats = await page.locator(`${D} .st-chip`).evaluateAll((l) => l.map((b) => ({ id: b.dataset.stC, checked: b.getAttribute('aria-checked'), label: b.getAttribute('aria-label') })));

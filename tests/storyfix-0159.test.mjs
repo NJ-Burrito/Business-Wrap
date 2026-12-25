@@ -297,7 +297,7 @@ try {
       check(`H1/M6 ${l}: every header row keeps with its first row (keepNext on its paragraphs), so a label and header never end a page alone`, dict.length >= 2 && dict.every((t) => /<w:keepNext\/>/.test(t.split('</w:tr>')[0])), String(dict.length));
       // the contents list the story sections (the heading is not printed, the contents are the way to find them)
       check(`H1 ${l}: the contents table lists every story section`, stories.every((s) => stripTags(xml).includes(s.title)));
-      // the Word font line: no theme font (Calibri, Cambria Math) is left behind the Thmanyah styles
+      // the Word font line: no theme font (Calibri, Cambria Math) is left behind the NJ-Font styles
       const parts = docxParts(dx, /^word\/(styles|settings)\.xml$/);
       const st = parts['word/styles.xml'], se = parts['word/settings.xml'];
       check(`H1 ${l}: Word fonts: no style, default or equation font names a theme face (Calibri, Cambria Math, Arial)`, !/Theme="/.test(st.match(/<w:docDefaults>[\s\S]*?<\/w:docDefaults>/)[0]) && !/w:rFonts[^>]*(Calibri|Cambria|Arial)/.test(st) && !/Cambria Math/.test(se), (st.match(/<w:docDefaults>[\s\S]*?<\/w:docDefaults>/) || [''])[0].slice(0, 200));

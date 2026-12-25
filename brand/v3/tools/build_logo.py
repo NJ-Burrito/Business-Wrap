@@ -3,8 +3,8 @@ the app icon and the favicon SVG.
 
     uv run --no-project --with fonttools --with uharfbuzz python brand/v3/tools/build_logo.py [--fonts <dir>]
 
-Fonts: Thmanyah Serif Display 700 (thmanyahserifdisplay-Bold.otf), looked up in --fonts, BW_FONT_DIR,
-fonts/nj-fonts/thmanyah/thmanyahserifdisplay/otf in the repo, then the OS user font folder.
+Fonts: NJ Serif Display 700 (NJSerifDisplay-Bold.ttf), looked up in --fonts, BW_FONT_DIR,
+fonts/nj-fonts in the repo, then the OS user font folder.
 The text is converted to outlines: no font file and no font name is needed to show the logo.
 Every colour is a ramp step of palette/tokens.json (the SRS palette), or currentColor in the mono files.
 """
@@ -112,8 +112,8 @@ class Face:
 
 
 def font_path(arg: str | None) -> Path:
-    name = "thmanyahserifdisplay-Bold.otf"
-    for c in (arg, os.environ.get("BW_FONT_DIR"), REPO / "fonts/nj-fonts/thmanyah/thmanyahserifdisplay/otf",
+    name = "NJSerifDisplay-Bold.ttf"
+    for c in (arg, os.environ.get("BW_FONT_DIR"), REPO / "fonts/nj-fonts",
               os.path.join(os.environ.get("LOCALAPPDATA", ""), "Microsoft/Windows/Fonts")):
         if c and (Path(c) / name).exists():
             return Path(c) / name

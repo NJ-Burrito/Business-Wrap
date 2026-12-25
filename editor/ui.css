@@ -133,7 +133,7 @@ button { font: inherit; color: inherit; }
 @keyframes drawer-in { from { opacity: 0; transform: translateY(-8px); clip-path: inset(-80px -80px 100% -80px round 20px); } to { opacity: 1; transform: none; clip-path: inset(-80px -80px -80px -80px round 20px); } }
 @keyframes drawer-out { from { opacity: 1; transform: none; clip-path: inset(-80px -80px -80px -80px round 20px); } to { opacity: 0; transform: translateY(-8px); clip-path: inset(-80px -80px 100% -80px round 20px); } }
 .drawer header { display: flex; justify-content: space-between; align-items: center; gap: 8px; position: sticky; top: -14px; background: var(--panel); padding-block: 4px 8px; z-index: 1; }
-.drawer h2 { font: 800 17px/1.2 'Thmanyah Sans', system-ui, sans-serif; margin: 0; color: var(--navy); }
+.drawer h2 { font: 800 17px/1.2 'NJ Sans', system-ui, sans-serif; margin: 0; color: var(--navy); }
 .drawer h3 { font-size: 13px; margin: 18px 0 6px; color: var(--panel-soft); }
 .drawer .b { color: var(--panel-ink); background: var(--wash-2); }
 .drawer .b:hover:not(:disabled) { background: var(--wash); }
@@ -211,7 +211,7 @@ ins { background: var(--bw-success-wash); color: var(--bw-on-success-wash); text
 .shell[dir="rtl"] .palette { transform: translateX(50%); }
 @keyframes pal-in { from { opacity: 0; scale: .96; filter: blur(4px); } to { opacity: 1; scale: 1; filter: none; } }
 .pin { display: flex; align-items: center; gap: 10px; padding: 14px 18px; border-bottom: 1px solid var(--panel-line); color: var(--navy); }
-.pin input { flex: 1; font: 600 17px/1.3 'Thmanyah Sans', system-ui, sans-serif; border: 0; outline: 0; background: transparent; color: var(--panel-ink); }
+.pin input { flex: 1; font: 600 17px/1.3 'NJ Sans', system-ui, sans-serif; border: 0; outline: 0; background: transparent; color: var(--panel-ink); }
 .pin input::placeholder { color: var(--panel-soft); }
 #cmdlist { list-style: none; margin: 0; padding: 6px 8px 10px; max-height: 52vh; overflow: auto; }
 #cmdlist .gh { font-size: 12px; color: var(--panel-soft); padding: 10px 10px 4px; }
@@ -221,7 +221,7 @@ ins { background: var(--bw-success-wash); color: var(--bw-on-success-wash); text
 #cmdlist [role="option"]:active { background: var(--wash-2); }
 .shell[data-theme="dark"] #cmdlist [role="option"]:is(:hover, [aria-selected="true"]) { color: var(--bw-ink); }
 #cmdlist .w { flex: 1; }
-kbd { font: 600 11.5px/1 'Thmanyah Sans', system-ui, sans-serif; padding: 4px 7px; border-radius: 7px; background: var(--wash-2); border: 1px solid var(--panel-line); color: var(--panel-soft); direction: ltr; }
+kbd { font: 600 11.5px/1 'NJ Sans', system-ui, sans-serif; padding: 4px 7px; border-radius: 7px; background: var(--wash-2); border: 1px solid var(--panel-line); color: var(--panel-soft); direction: ltr; }
 .empty { padding: 18px; color: var(--panel-soft); }
 
 /* toasts: rise with a spring, leave quicker */
@@ -352,7 +352,7 @@ kbd { font: 600 11.5px/1 'Thmanyah Sans', system-ui, sans-serif; padding: 4px 7p
 
 /* the relaunch prompt in the house design: the UI face, the panel surface, rows and the house buttons */
 dialog.bw-resume[open] { font: 500 14px/1.45 var(--bw-font-ui); color: var(--panel-ink); background: var(--panel); border: 1px solid var(--panel-line); border-radius: var(--r-island, 16px); box-shadow: var(--bw-shadow-2); padding: 22px 24px; }
-dialog.bw-resume[open] h2 { font: 800 18px/1.25 var(--bw-font-display, var(--bw-font-ui)); color: var(--navy); margin: 0 0 8px; }
+dialog.bw-resume[open] h2 { font: 700 18px/1.25 var(--bw-font-display, var(--bw-font-ui)); color: var(--navy); margin: 0 0 8px; }
 dialog.bw-resume[open] .list { list-style: none; padding: 0; margin: 12px 0; border: 1px solid var(--panel-line); border-radius: 10px; overflow: auto; }
 dialog.bw-resume[open] .list > li { padding: 6px 10px; }
 dialog.bw-resume[open] .list > li:nth-child(even) { background: var(--wash-2); }
@@ -363,7 +363,7 @@ dialog::backdrop { background: var(--scrim); backdrop-filter: var(--scrim-blur);
 /* themed scrollbars on the glass menus and the panels: no white strip beside a menu */
 .island, .pop, .ctx, .menu, [popover], .drawer, dialog, .drawer .list { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, currentColor 35%, transparent) transparent; }
 
-/* UIP-10: code and numbers in the house face (Thmanyah sans, tabular figures), never the browser's monospace */
+/* UIP-10: code and numbers in the house face (NJ Sans, tabular figures), never the browser's monospace */
 .shell :is(code, samp, kbd, pre, textarea), dialog :is(code, samp, kbd, pre, textarea), .bw-modal :is(code, samp, pre, textarea) { font-family: var(--bw-font-ui); font-variant-numeric: tabular-nums; }
 
 /* UIP-14: a panel group header reads like a Design group header (display face, navy, small step), and the nested guide uses the same chevron, not the browser's triangle */

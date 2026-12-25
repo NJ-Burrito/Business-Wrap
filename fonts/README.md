@@ -2,63 +2,50 @@
 
 ## ⚡ In 10 seconds
 
-🎯 Documents use the Thmanyah families. **Cairo is banned**, also as a fallback.
+🎯 Documents use NJ-Font. **Cairo is banned**, also as a fallback.
 
-🏠 **Your own copy wins:** `BW_FONT_DIR`, then `.local/config.json`, then the system font folder.
+🎁 **Nothing to install.** The files are bundled in `fonts/nj-fonts/` and used on every machine.
 
-🎁 **No copy on this machine?** The bundled fallback in `fonts/nj-fonts/` is used, so a fresh install prints right.
+⚖️ NJ-Font is under the **SIL Open Font License 1.1**, not MIT: `fonts/nj-fonts/OFL-NJ-Font.txt`.
 
-⚖️ `fonts/nj-fonts/` is the owner's licensed Thmanyah copy, under the **Thmanyah licence, not MIT**.
-
-**Jump to:** [🔤 Families](#-families) · [🏠 Use your own copy](#-use-your-own-copy) · [🎁 The bundled fallback](#-the-bundled-fallback) · [📜 Licence](#-licence) · [📤 Upload slot](#-upload-slot)
+**Jump to:** [🔤 Families](#-families) · [🎁 Bundled files](#-bundled-files) · [🏠 Use your own copy](#-use-your-own-copy) · [🕰️ Older documents](#-older-documents) · [📜 Licence](#-licence) · [📤 Upload slot](#-upload-slot)
 
 ## 🔤 Families
 
 | Family | Role | Used for | Weights |
 |---|---|---|---|
-| Thmanyah Serif Text | text | body, tables, dictionaries, story cards | 400 body · 500 subheads · 700 table heads |
-| Thmanyah Serif Display | display | cover title, headings, chapter chips, spine code | 700 headings · 900 cover title only |
-| Thmanyah Sans | ui | editor interface only, never in a document | 400 / 700 |
+| NJ Serif Text | text | body, tables, dictionaries, story cards | 400 body · 500 subheads · 700 table heads |
+| NJ Serif Display | display | cover title, headings, chapter chips, spine code | 700 headings and cover title |
+| NJ Sans | ui | editor interface only, never in a document | 400 / 700 / 800 |
 
 300 (Light) is used only where a design already uses it.
 
-## 🏠 Use your own copy
+## 🎁 Bundled files
 
-1️⃣ Get the Thmanyah family from its publisher under its licence.
+📁 `fonts/nj-fonts/`: static TrueType cuts for PDF and DOCX, and one variable `woff2` per family for the editor and the site.
 
-2️⃣ Put it in one folder with `thmanyahseriftext/`, `thmanyahserifdisplay/`, `thmanyahsans/`, each holding `otf/` and `woff2/`.
-
-3️⃣ Point Business-Wrap at it (PowerShell, current user):
-`[Environment]::SetEnvironmentVariable('BW_FONT_DIR', '<your font folder>', 'User')`
-or put `{"fontDir": "<your font folder>"}` in the gitignored `.local/config.json`.
-
-4️⃣ Convert Serif Text and Serif Display to TrueType into `<family>/ttf/`, keeping the originals:
-`uv run --with fonttools --with cu2qu python otf-to-ttf.py <family>/otf/*.otf`
+🔐 `security/check.py` and `security/gitleaks.toml` allow font binaries only there and in the two files under `site/assets/fonts/`. Any font file anywhere else fails the gate.
 
 <details>
 <summary>🖨️ Why TrueType for print</summary>
 
-Chrome's PDF backend (Skia) prints CFF outlines (`.otf`, `.woff2`) as Type 3 glyph procedures with no font name. A font-coverage audit then cannot see a fallback face that drew a glyph, which is how silent substitution ships. TrueType (glyf) outlines embed as real, named fonts. The manifest searches `ttf/` first. Source: `docs/research/01-print-fidelity.md`.
+Chrome's PDF backend (Skia) prints CFF outlines (`.otf`) as Type 3 glyph procedures with no font name. A font-coverage audit then cannot see a fallback face that drew a glyph, which is how silent substitution ships. TrueType (glyf) outlines embed as real, named fonts. The manifest picks `.ttf` first. Source: `docs/research/01-print-fidelity.md`.
 
 </details>
 
-## 🎁 The bundled fallback
+## 🏠 Use your own copy
 
-📁 `fonts/nj-fonts/thmanyah/<family>/<otf|ttf|woff2>/`: Serif Text and Serif Display in otf, ttf and woff2; Sans in otf and woff2.
+Only needed to print from another build of NJ-Font. Put files with the same names (for example `NJSerifText-Regular.ttf`) in a folder and point Business-Wrap at it (PowerShell, current user):
+`[Environment]::SetEnvironmentVariable('BW_FONT_DIR', '<your font folder>', 'User')`
+or put `{"fontDir": "<your font folder>"}` in the gitignored `.local/config.json`.
 
-🔚 It is the **last** entry of `fontDirs` in `manifest.json` (its `ttf/` folders first). `${BW_ROOT}` there means the repo or plugin root.
+## 🕰️ Older documents
 
-🔐 `security/check.py` and `security/gitleaks.toml` allow font binaries at exactly that path. Any font file anywhere else still fails the gate, in the tree and in history.
+Documents and design packs that name the previous default families (Sans, Serif Text, Serif Display) open and export in the NJ family of the same role. The stored file is not rewritten. A face you uploaded into a document keeps its own name.
 
 ## 📜 Licence
 
-📄 The code is MIT (`LICENSE`). The font files are not: each keeps its publisher's licence.
-
-✅ Allowed: using the fonts and embedding them in documents you create (subset in a PDF, embedded in a DOCX).
-
-🚫 Not allowed: modifying the files, or redistributing them outside what the licence permits.
-
-🧾 `fonts/nj-fonts/` is shipped by the owner under his licence for Thmanyah. Your own fonts never enter the repo: `.gitignore` blocks `*.otf *.ttf *.ttc *.woff *.woff2 *.eot` everywhere else.
+📄 The code is MIT (`LICENSE`). The font files are under the SIL Open Font License 1.1; keep `OFL-NJ-Font.txt` beside any copy. Fonts you add yourself keep their own publisher's licence.
 
 *Summary, not legal advice.*
 

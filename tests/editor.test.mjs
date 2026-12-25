@@ -6,7 +6,7 @@
 // (edit text, duplicate a block, delete a row, drag a block) → Save (edits JSON)
 // → validate the edits file → a fresh load imports it → same DOM. Then the PDF
 // from the edited state: text with poppler pdftotext -enc UTF-8, fonts with
-// pdffonts (Thmanyah, no Type 3, no Cairo, no Segoe/Arial fallback).
+// pdffonts (NJ-Font, no Type 3, no Cairo, no Segoe/Arial fallback).
 // Plus: paste sanitising + CSP (#1), autosave recovery (#2), import with a
 // conflict (#8), the tool watermark in the UI and never in any output, Save-HTML
 // round trip, and a 60-page timing.
@@ -43,7 +43,7 @@ const run = (cmd, args, opts = {}) => {
   const r = spawnSync(cmd, args, { encoding: 'utf8', ...opts });
   return { ok: r.status === 0, out: r.stdout || '', err: r.stderr || String(r.error || '') };
 };
-// Thmanyah ships as a fallback in fonts/nj-fonts: a runner without any copy skips the face-specific checks.
+// NJ-Font ships as a fallback in fonts/nj-fonts: a runner without any copy skips the face-specific checks.
 const THEME0 = loadTheme();
 const FACES = fontsFor(THEME0).used.filter((c) => c.format === 'truetype').map((c) => c.family);
 const HAVE_FONTS = [THEME0.fonts.text, THEME0.fonts.display].every((f) => FACES.includes(f));
@@ -52,7 +52,7 @@ function skip(name, why) {
   results.push(`SKIP  ${name}  — ${why}`);
   skips.push(name);
 }
-const fontCheck = (name, ok, detail = '') => (HAVE_FONTS ? check(name, ok, detail) : skip(name, 'Thmanyah TTF not found (fonts/nj-fonts missing and none installed)'));
+const fontCheck = (name, ok, detail = '') => (HAVE_FONTS ? check(name, ok, detail) : skip(name, 'NJ-Font TTF not found (fonts/nj-fonts missing and none installed)'));
 function check(name, ok, detail = '') {
   results.push(`${ok ? 'PASS' : 'FAIL'}  ${name}${detail ? '  — ' + detail : ''}`);
   if (!ok) failed += 1;
@@ -279,7 +279,7 @@ try {
     check(`${ed}: column deleted (header + every row)`, removed.slice(0, -1).every((n) => n === 3) && removed.at(-1) !== '…', JSON.stringify(removed));
 
     // design pack import: a token applies; a hostile token and a script logo are refused
-    const pack = { kind: 'bw-design-pack', version: 1, vars: { primary: '#7a1f5c', ink: 'red;}</style><script>window.__pwned=3</script>' }, logos: { start: 'javascript:alert(1)' }, fonts: { text: 'Thmanyah Serif Text', display: 'Thmanyah Serif Display' } };
+    const pack = { kind: 'bw-design-pack', version: 1, vars: { primary: '#7a1f5c', ink: 'red;}</style><script>window.__pwned=3</script>' }, logos: { start: 'javascript:alert(1)' }, fonts: { text: 'NJ Serif Text', display: 'NJ Serif Display' } };
     const packFile = path.join(OUT, `pack.${ed}.json`);
     fs.writeFileSync(packFile, JSON.stringify(pack));
     await act(fresh, 'theme');
@@ -339,13 +339,13 @@ try {
     // Fallback faces (CI: DejaVu/Noto, partly Type 3) lose the shadda and come back from poppler
     // with the lam-alef ligature reversed ('لالختبار' for 'للاختبار', 'األسماء' for 'الأسماء'), so the
     // whole typed sentence is compared without lam and alef.
-    // Thmanyah, where installed, takes the strict branch above.
+    // NJ-Font, where installed, takes the strict branch above.
     const squash = (x) => x.normalize('NFKC')
       .replace(/[\s\u200e\u200f\u202a-\u202e\u2066-\u2069\u064b-\u0652]/g, '')
       .replace(/[لاأإآ]/g, ''); // lam and alef dropped: the reversed ligature cannot be told apart
     if (HAVE_FONTS) check(`${ed}: PDF carries the edited text (words whole)`, txt.replace(/\s+/g, ' ').includes(want));
     else check(`${ed}: PDF carries the edited text (fallback face: spacing, marks, lam/alef ignored)`, squash(txt).includes(squash(TYPED[ed])), squash(txt).includes(squash(TYPED[ed])) ? '' : JSON.stringify(txt.slice(0, 160)));
-    fontCheck(`${ed}: PDF fonts are Thmanyah`, /thmanyah/i.test(fonts));
+    fontCheck(`${ed}: PDF fonts are NJ-Font`, /\bNJ ?(Sans|Serif)/i.test(fonts));
     fontCheck(`${ed}: PDF has no Type 3`, !/Type 3/.test(fonts));
     fontCheck(`${ed}: PDF has no Cairo / Segoe / Arial fallback`, !/cairo|segoe|arial|times|tahoma/i.test(fonts));
     const imgs = run(...py(['-c', 'import pymupdf,sys\nfor f in sys.argv[1:]:\n d=pymupdf.open(f); print(sum(len(p.get_images()) for p in d), d.page_count)', pdf, editorPdf], ['pymupdf'])).out.trim().split(/\r?\n/).map((l) => l.trim());
@@ -681,6 +681,6 @@ try {
 
 console.log(results.join('\n'));
 const ran = results.length - skips.length;
-console.log(`\n${failed ? 'FAILED' : 'ALL PASS'}: ${ran - failed}/${ran}${skips.length ? ` (${skips.length} skipped: ${HAVE_FONTS ? '' : 'no Thmanyah fonts'})` : ''}`);
+console.log(`\n${failed ? 'FAILED' : 'ALL PASS'}: ${ran - failed}/${ran}${skips.length ? ` (${skips.length} skipped: ${HAVE_FONTS ? '' : 'no NJ-Font fonts'})` : ''}`);
 fs.writeFileSync(path.join(OUT, 'results.txt'), results.join('\n') + '\n');
 process.exit(failed ? 1 : 0);

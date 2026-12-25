@@ -1,6 +1,6 @@
 // A12 manager report: performance over a chosen period, from the bwlog v1 logs only (one fact, one list).
 // PDF through headless Chrome: cover, KPI tiles, three inline-SVG charts (active hours per week, edits per document,
-// document status), a per-person table and a story-telling summary written by templates (no AI). Thmanyah only, TrueType.
+// document status), a per-person table and a story-telling summary written by templates (no AI). NJ-Font only, TrueType.
 import fs from 'node:fs';
 import path from 'node:path';
 import { BWLOG1 } from './ledger-v1.mjs';
@@ -163,14 +163,14 @@ export function reportHtml(d, { lang = 'ar', fontCss = '' } = {}) {
   const rows = d.people.map((p) => `<tr><td>${esc((p.name || '—') + aka(p))}</td><td>${p.docs}</td><td>${hrs(p.activeMs)}</td><td>${p.sessions}</td><td>${p.saves}</td><td>${p.exports}</td><td>${p.signs}</td><td>+${p.added} / −${p.removed}</td></tr>`).join('');
   return `<!doctype html><html lang="${lang}" dir="${rtl ? 'rtl' : 'ltr'}"><head><meta charset="utf-8"><title>${esc(L.title)}</title><style>${fontCss}
 @page { size: A4; margin: 16mm 15mm; }
-body { font-family: 'Thmanyah Serif Text', serif; color: #1b1b1b; font-size: 10.5pt; line-height: 1.6; margin: 0; }
-h1, h2 { font-family: 'Thmanyah Serif Display', serif; font-weight: 700; color: #12355b; margin: 0 0 6pt; }
-h1 { font-size: 26pt; font-weight: 900; } h2 { font-size: 14pt; margin-top: 14pt; }
+body { font-family: 'NJ Serif Text', serif; color: #1b1b1b; font-size: 10.5pt; line-height: 1.6; margin: 0; }
+h1, h2 { font-family: 'NJ Serif Display', serif; font-weight: 700; color: #12355b; margin: 0 0 6pt; }
+h1 { font-size: 26pt; font-weight: 700; } h2 { font-size: 14pt; margin-top: 14pt; }
 .cover { border-bottom: 2pt solid #12355b; padding-bottom: 10pt; margin-bottom: 12pt; }
 .tiles { display: flex; gap: 8pt; flex-wrap: wrap; }
 .tile { flex: 1 1 0; border: 0.8pt solid #c8d3df; border-radius: 6pt; padding: 6pt 8pt; }
-.tile b { display: block; font-family: 'Thmanyah Serif Display', serif; font-size: 18pt; color: #12355b; }
-.chart { font-family: 'Thmanyah Serif Text', serif; font-size: 11px; max-width: 100%; height: auto; }
+.tile b { display: block; font-family: 'NJ Serif Display', serif; font-size: 18pt; color: #12355b; }
+.chart { font-family: 'NJ Serif Text', serif; font-size: 11px; max-width: 100%; height: auto; }
 table { border-collapse: collapse; width: 100%; } th, td { border: 0.6pt solid #c8d3df; padding: 3pt 5pt; text-align: start; }
 th { background: #eef3f8; font-weight: 700; } .src { color: #555; font-size: 9pt; margin-top: 12pt; }
 section { break-inside: avoid; }

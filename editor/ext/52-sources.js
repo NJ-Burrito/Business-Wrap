@@ -178,7 +178,7 @@ ${st.jobs.length ? `<ul class="src-jobs">${st.jobs.map(card).join('')}</ul>` : `
   function onChange(e) { const f = e.target.closest?.('[data-src-file]'); if (f) { upload([...f.files]); f.value = ''; } }
 
   /* ── the meeting guide: what makes a recording readable. A cue card on screen (steps light up in turn), and the same card
-   *    as a printable Arabic + English one-pager (its own window, the editor's Thmanyah faces copied in, then the print dialog). ── */
+   *    as a printable Arabic + English one-pager (its own window, the editor's NJ faces copied in, then the print dialog). ── */
   const STEPS = ['before', 'open', 'intro', 'during', 'summary', 'close'];
   const GL = (l) => (k) => I18N.ui[l]?.[k] ?? I18N.ui.en[k] ?? k;
   const stepsHtml = (tt, dir) => `<ol class="src-g-steps" dir="${dir}">${STEPS.map((k, i) => `<li style="--i:${i}"><b>${esc(tt(`src.g.${k}T`))}</b><span>${esc(tt(`src.g.${k}`))}</span></li>`).join('')}</ol>`;
@@ -199,10 +199,10 @@ ${st.jobs.length ? `<ul class="src-jobs">${st.jobs.map(card).join('')}</ul>` : `
     const w = window.open('', '_blank', 'width=900,height=1100');
     if (!w) { toast(t('src.failed', { r: 'pop-up blocked' }), 'warn'); return; }
     w.document.write(`<!doctype html><meta charset="utf-8"><title>Business-Wrap · ${esc(t('src.guide'))}</title><style>${faces.join(' ')}
-@page{size:A4;margin:14mm}body{margin:0;font:400 11pt/1.5 'Thmanyah Sans','Thmanyah Serif Text',sans-serif;color:#14213d}
+@page{size:A4;margin:14mm}body{margin:0;font:400 11pt/1.5 'NJ Sans','NJ Serif Text',sans-serif;color:#14213d}
 section{break-inside:avoid;padding:6mm 0;border-block-end:2px solid #e9b949}section:last-child{border:0}
-section[lang=ar]{font-family:'Thmanyah Serif Text','Thmanyah Sans',serif}
-h1{margin:0 0 2mm;font:700 18pt/1.2 'Thmanyah Serif Display','Thmanyah Serif Text',serif;color:#14213d}
+section[lang=ar]{font-family:'NJ Serif Text','NJ Sans',serif}
+h1{margin:0 0 2mm;font:700 18pt/1.2 'NJ Serif Display','NJ Serif Text',serif;color:#14213d}
 p{margin:0 0 3mm;color:#4a5568}ol{margin:0;padding-inline-start:7mm;display:grid;gap:2.5mm}b{display:block;color:#14213d}span{color:#2d3748}
 </style>${card('ar')}${card('en')}`);
     w.document.close();

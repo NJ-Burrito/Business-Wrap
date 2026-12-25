@@ -54,7 +54,7 @@ The editor ships ready to open: **`assets/editor/business-wrap.html`**. To launc
 2. Union merges, never select-one; one fact computed once before anything reads it.
 3. Edits go through `edits.json`; never hand-edit the document JSON.
 4. AR and EN editions are one unit: a structural change made in one is made in the other.
-5. Thmanyah fonts only (Cairo banned), printed from TrueType; binaries never committed.
+5. NJ-Font only (Cairo banned), printed from TrueType; the only committed binaries are the bundled NJ-Font files.
 6. Logo slots ship empty; the tool watermark stays in the editor UI and never reaches an output.
 7. Zero client content in the repo; run `security/check.py` before every commit and push.
 8. Judge Arabic PDF text with poppler `pdftotext -enc UTF-8`; an empty read is a tool suspicion.

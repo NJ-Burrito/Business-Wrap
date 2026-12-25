@@ -10,6 +10,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follo
 
 ## [Unreleased]
 
+### Changed / تغيير
+- NJ-Font (OFL-1.1) is now the house face and is bundled, the editor included; documents, design packs and saved files that name the previous families open and export in NJ-Font. Open Camera is linked as NJ-Camera. / صارت خطوط NJ (رخصة OFL-1.1) خط الأداة وتشحن معها، بما في ذلك المحرر؛ والوثائق وحزم التصميم والملفات المحفوظة التي تسمي العائلات السابقة تفتح وتُصدَّر بخطوط NJ. وصار رابط Open Camera باسم NJ-Camera.
+
 ## [0.27.1] - 2026-12-22
 
 ### ⚡ In 10 seconds / في عشر ثوان
