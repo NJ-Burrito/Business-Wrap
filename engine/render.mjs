@@ -2503,6 +2503,8 @@ export function folioOf(doc, locale) {
   const phys = it.align === 'center' ? 'center' : (it.align === 'start') === rtl ? 'right' : 'left';
   return { side: phys, format: it.value === 'n/N' ? 'n/N' : 'n', part: it.part };
 }
+/** Letter-spacing for a producer name; never for Arabic, whose words then extract split from the PDF. */
+const tracked = (s) => (/\p{Script=Arabic}/u.test(String(s || '')) ? '' : 'letter-spacing:.08em;');
 function itemSpan(it, doc, o, roles, logos, edit) {
   const ci = edit ? ` data-ci="${it.part}:${it.i}"${it.scope && it.scope !== 'all' ? ` data-scope="${attr(it.scope)}"` : ''}` : '';
   if (it.kind === 'logo') {
@@ -2511,7 +2513,7 @@ function itemSpan(it, doc, o, roles, logos, edit) {
   }
   if (it.kind === 'page') return `<span style="font-weight:700;display:inline-block;min-width:8mm;"${ci}${edit ? ' data-bw-page' : ''}>${edit ? (it.value === 'n/N' ? '1 / 1' : '1') : ''}</span>`;
   const text = chromeItemText(it, doc, o);
-  const look = it.value === 'confidentiality' ? `color:${roles.signal};font-weight:700;` : it.value === 'producer' ? `font-weight:700;${/\p{Script=Arabic}/u.test(text) ? '' : 'letter-spacing:.08em;'}` : it.style?.bold ? 'font-weight:700;' : '';
+  const look = it.value === 'confidentiality' ? `color:${roles.signal};font-weight:700;` : it.value === 'producer' ? `font-weight:700;${tracked(text)}` : it.style?.bold ? 'font-weight:700;' : '';
   const ptr = edit && it.kind === 'text' ? ` data-p="/chrome/${it.part}/items/${it.i}/value"` : '';
   return `<span style="${look}"${ci}${ptr}>${esc(text)}</span>`;
 }
@@ -2558,7 +2560,7 @@ export function chromeTemplates(doc, oIn, seg) {
   );
   const footer = wrap(
     `<span style="color:${roles.signal};font-weight:700;">${esc(confidentialText(doc, o.theme, o.labels, o.locale))}</span>` +
-      `<span style="font-weight:700;letter-spacing:.08em;">${esc(o.theme.brand?.producer || '')}</span>` +
+      `<span style="font-weight:700;${tracked(o.theme.brand?.producer)}">${esc(o.theme.brand?.producer || '')}</span>` +
       '<span style="font-weight:700;"></span>'
   );
   return { header, footer };
