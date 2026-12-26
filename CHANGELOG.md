@@ -107,13 +107,13 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follo
 ## [0.26.0] - 2026-11-30
 
 ### ⚡ In 10 seconds / في عشر ثوان
-- «Font» on the text and table-cell format bars is now grouped: Thmanyah fonts, outside fonts added to this document (with «+ Add an outside font…», ttf / otf / woff), and this computer's fonts, which show only when asked for, so the list stays short.
+- «Font» on the text and table-cell format bars is now grouped: former house fonts, outside fonts added to this document (with «+ Add an outside font…», ttf / otf / woff), and this computer's fonts, which show only when asked for, so the list stays short.
 - MCP: the skills extension now declares `directoryRead` and answers `resources/directory/read` for `skill://business-wrap` and its folders.
 - SRS document type: a one-page «Review notes form» (`reviewForm` in the document JSON) as page 2, after the cover and before the document control. A reviewer writes page, section, note and type (edit, add, delete) on 12 numbered rows; a tinted column is left for the company's response. It is part of the page model in the HTML editor, the PDF and the DOCX, uses the theme's own colour roles, is editable in place at `/reviewForm/...` and is switched off with `layout.hide` holding `review` (Design panel, parts list).
 
 <div dir="rtl">
 
-- «نوع الخط» في شريطي تنسيق النص والخلايا صار مقسّمًا: خطوط ثمانية، وخطوط خارجية مضافة إلى هذه الوثيقة (مع «+ إضافة خط خارجي…»)، وخطوط هذا الجهاز عند طلبها فقط، فتبقى القائمة قصيرة.
+- «نوع الخط» في شريطي تنسيق النص والخلايا صار مقسّمًا: خطوط الهوية السابقة، وخطوط خارجية مضافة إلى هذه الوثيقة (مع «+ إضافة خط خارجي…»)، وخطوط هذا الجهاز عند طلبها فقط، فتبقى القائمة قصيرة.
 - MCP: امتداد المهارات يعلن `directoryRead` ويجيب `resources/directory/read`.
 - نوع وثيقة SRS: صفحة «نموذج ملاحظات المراجعة» (المفتاح `reviewForm` في JSON الوثيقة) هي الصفحة الثانية بعد الغلاف وقبل ضبط الوثيقة. يكتب المراجع الصفحة والقسم والملاحظة والنوع (تعديل، إضافة، حذف) في 12 صفاً مرقماً، ويبقى عمود ملون لرد الشركة. تظهر في المحرر وفي PDF وفي DOCX، وتستعمل ألوان القالب نفسها، وتُحرَّر في موضعها، وتُخفى بإضافة `review` إلى `layout.hide`.
 
@@ -155,7 +155,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follo
 
 ### Fixed
 - Command palette (Ctrl+K): a click in the search box no longer hands focus back to the page on mouse release (the ribbon's selection restore now skips text fields).
-- Format bar and table cells «الخط»: the list is project + uploaded + machine fonts, not only the three Thmanyah faces; the renderer and the DOCX writer accept any font mark.
+- Format bar and table cells «الخط»: the list is project + uploaded + machine fonts, not only the three former house faces; the renderer and the DOCX writer accept any font mark.
 
 ## [0.24.0] - 2026-11-20
 
@@ -867,7 +867,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follo
 - 📁 **Exports, harvests and imports without `--out`** go to the document's own folder (`Exports\`, `Sources\`); the MCP tools' `out_dir` is optional with the same default. / التصدير والحصاد والاستيراد دون `--out` تذهب إلى مجلد الوثيقة نفسها (`Exports\` و`Sources\`)؛ والوسيط `out_dir` في أدوات MCP اختياري بالقيمة الافتراضية نفسها.
 - 🔒 **Content security policy**: `connect-src` is now `'self' file: http://127.0.0.1:*`, loopback only, so a page opened from disk can ask whether your own server answers. No other origin is allowed. / سياسة أمان المحتوى: صار `connect-src` يساوي `'self' file: http://127.0.0.1:*`، أي العنوان المحلي فقط، ليتمكن الملف المفتوح من القرص من سؤال خادمك عن حاله. ولا يُسمح بأي أصل آخر.
 - 🌐 **The English update popup** reads left to right with English labels. / نافذة التحديث الإنجليزية تُقرأ من اليسار إلى اليمين بعناوين إنجليزية.
-- 🔤 **Code fields** use Thmanyah Sans with tabular numbers. / حقول الشيفرة تستخدم خط ثمانية سانس بأرقام جدولية.
+- 🔤 **Code fields** use the former Sans with tabular numbers. / حقول الشيفرة تستخدم خط Sans السابق بأرقام جدولية.
 - 🧮 **Formulas**: a bare range such as `=A1:B2` outside a function gives #ERR; an empty reference (`=Z99`) stays 0, as in Excel. / الصيغ: النطاق المجرد مثل `=A1:B2` خارج دالة يعطي #ERR؛ والمرجع الفارغ (`=Z99`) يبقى 0 كما في Excel.
 - 📝 **The 0.13.2 format-bar line** no longer lists a highlight tool: there is none. / سطر شريط التنسيق في 0.13.2 لم يعد يذكر أداة تمييز، فلا توجد أداة كهذه.
 
@@ -1005,7 +1005,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follo
 - 🔔 **Toasts** at the bottom: about 2.5 s, a click dismisses them. / الرسائل في الأسفل: نحو ثانيتين ونصف، والنقر يغلقها.
 - ↕️ **Move up / down** crosses into the next or previous section, moves a paragraph, a row or a whole section, and the selection follows. / النقل للأعلى والأسفل يعبر إلى القسم المجاور، وينقل فقرة أو صفًّا أو قسمًا كاملًا، والتحديد يتبعه.
 - ✏️ **Everything editable**: TOC entries (delete hides the entry, the section stays), the document-control table and revisions get the table tools. / كل شيء قابل للتعديل: مدخلات جدول المحتويات (الحذف يخفي المدخل ويبقى القسم)، وجدول ضبط الوثيقة والمراجعات لها أدوات الجدول.
-- 🔤 **Thmanyah only** in the editor chrome: the last monospace fallbacks (version badge, commands, update details) now use Thmanyah Sans. / خطوط ثمانية وحدها في واجهة المحرر: آخر الخطوط الاحتياطية أحادية المسافة صارت Thmanyah Sans.
+- 🔤 **House font only** in the editor chrome: the last monospace fallbacks (version badge, commands, update details) now use the former Sans. / خطوط الهوية وحدها في واجهة المحرر: آخر الخطوط الاحتياطية أحادية المسافة صارت خط Sans السابق.
 - ⚖️ **Licence MIT everywhere it is stated**, the About card included, which also states the history's honest limit. / رخصة MIT في كل موضع تُذكر فيه، ومنها بطاقة «حول» التي تذكر أيضًا حد السجل بصدق.
 
 ### Fixed / أصلح
@@ -1060,16 +1060,16 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follo
 - 🛡️ NOTICE, a security policy pair and issue forms. / ملف NOTICE، وسياسة أمان بلغتين، ونماذج للبلاغات.
 
 ### Added / أضيف
-- 🎨 **Brand v3** in `brand/v3/`: tokens (`tokens-v3.css`, light and dark JSON, every contrast pair passes `palette/check.py`), the logo set (mark, EN and AR lockups and wordmarks outlined from Thmanyah Serif Display, an animated mark that stays still under reduced motion), favicons, social cards (`og.png`, `og-ar.png`), 22 redrawn icons, and a brand guide pair (`BRAND.md`, `BRAND.ar.md`). / الهوية الثالثة في `brand/v3/`: الرموز، ومجموعة الشعار، والأيقونات المفضلة، وصور المشاركة، و22 أيقونة معاد رسمها، ودليل الهوية بلغتين.
+- 🎨 **Brand v3** in `brand/v3/`: tokens (`tokens-v3.css`, light and dark JSON, every contrast pair passes `palette/check.py`), the logo set (mark, EN and AR lockups and wordmarks outlined from the former Serif Display, an animated mark that stays still under reduced motion), favicons, social cards (`og.png`, `og-ar.png`), 22 redrawn icons, and a brand guide pair (`BRAND.md`, `BRAND.ar.md`). / الهوية الثالثة في `brand/v3/`: الرموز، ومجموعة الشعار، والأيقونات المفضلة، وصور المشاركة، و22 أيقونة معاد رسمها، ودليل الهوية بلغتين.
 - 🌐 **Arabic website** at `/ar/`, built from the same page sources as the English one, with its own canonical link, language links both ways and an Arabic social image; a 404 page. / موقع عربي على `/ar/` من مصادر الصفحات نفسها، مع رابط أساسي خاص وروابط اللغة في الاتجاهين وصورة مشاركة عربية؛ وصفحة 404.
 - 🎞️ **Motion**: one motion system for the site, the editor and the animations; `hero.gif` and `hero-ar.gif` (9 s loops), `hero.mp4`, `github-banner.gif` (6 s), a logo loop. Reduced motion stops every animation. / نظام حركة واحد للموقع والمحرر والرسوم المتحركة، وحلقات الواجهة واللافتة والشعار؛ وتقليل الحركة يوقف كل حركة.
-- ⚖️ **`NOTICE.md`** (the Thmanyah font terms, EN and AR) and **`SECURITY.md` / `SECURITY.ar.md`** (report privately; only the latest release gets fixes). / ملف NOTICE لشروط خطوط ثمانية، وسياسة الأمان بلغتين.
+- ⚖️ **`NOTICE.md`** (the former house font terms, EN and AR) and **`SECURITY.md` / `SECURITY.ar.md`** (report privately; only the latest release gets fixes). / ملف NOTICE لشروط خطوط الهوية السابقة، وسياسة الأمان بلغتين.
 - 📝 **Issue forms** (bug, feature; blank issues off) and a pull request template. / نماذج البلاغات (خلل، ميزة) وقالب طلب الدمج.
 - 📚 **Docs front page** (`docs/README.md` pair). The MCP README pair now lists all 12 tools. / صفحة أولى للوثائق، وصفحة MCP تذكر الأدوات الـ12 كلها.
 
 ### Changed / تغير
 - 🖌️ **Editor chrome on brand v3 tokens**: no hard-coded colour left (a test guards it), new panel motion, calm mode and reduced motion leave nothing running. PDF and DOCX colours are unchanged: documents never read the brand tokens. / واجهة المحرر على رموز الهوية الثالثة، مع اختبار يمنع الألوان الثابتة؛ وألوان PDF وDOCX لم تتغير.
-- 🔤 **Site fonts self-hosted**: three Thmanyah woff2 files ship with the site. / خطوط الموقع مستضافة معه: ثلاثة ملفات woff2 من ثمانية.
+- 🔤 **Site fonts self-hosted**: three former house woff2 files ship with the site. / خطوط الموقع مستضافة معه: ثلاثة ملفات woff2 من خطوط الهوية السابقة.
 - 🔢 **The site takes its version from `package.json`**, and `update/version-sync.mjs` fails when a page or its structured data says another one. / الموقع يأخذ رقم الإصدار من `package.json`، وأداة مزامنة الإصدار تفشل إن ذكرت صفحة رقما آخر.
 - 📖 **README pair** rewritten for brand v3: new badges, sections on safety, questions and help. / إعادة كتابة ملفي README على الهوية الثالثة: شارات جديدة، وأقسام للأمان والأسئلة والمساعدة.
 - 🚀 **Release notes** open with an "In 10 seconds" list, and their MCP line is `npx -y -p business-wrap@latest business-wrap-mcp`. / ملاحظات الإصدار تبدأ بقائمة «في عشر ثوان»، وسطر MCP فيها يستخدم `business-wrap@latest`.
@@ -1093,20 +1093,20 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follo
 **In 10 seconds / في عشر ثوانٍ**
 - ⚖️ MIT licence; the repo is public. / رخصة MIT، والمستودع عام.
 - 🔌 The Claude Code plugin's MCP server now starts on a fresh machine. / خادم MCP في الإضافة يعمل الآن على جهاز جديد.
-- 🔤 Thmanyah ships as a fallback, so PDFs print with the right fonts out of the box. / خطوط ثمانية مضمنة احتياطيًا، فتطبع ملفات PDF بالخط الصحيح مباشرة.
+- 🔤 The former house font ships as a fallback, so PDFs print with the right fonts out of the box. / خطوط الهوية السابقة مضمنة احتياطيًا، فتطبع ملفات PDF بالخط الصحيح مباشرة.
 - 📖 README pair rewritten for visitors. / إعادة كتابة ملفي README للزوار.
 - 🐍 Fresh machine needs only Node, uv and Chrome or Edge: no pip installs. / الجهاز الجديد يحتاج Node وuv وChrome أو Edge فقط، دون pip.
 - ▶️ `npm run serve` is the way in: it builds the sample the first time; open the editor through it. / `npm run serve` هو المدخل: يبني المثال في المرة الأولى، وافتح المحرر عبره.
 
 ### Added / أضيف
-- 🔤 **Bundled fallback fonts** in `fonts/nj-fonts/thmanyah/` (Serif Text, Serif Display: otf, ttf, woff2; Sans: otf, woff2). Used only when no other copy is found: `BW_FONT_DIR`, `.local/config.json` and the system font folder still win. These files are under the Thmanyah licence, not MIT. / خطوط احتياطية مضمنة في `fonts/nj-fonts/thmanyah/`، تُستخدم فقط إن لم توجد نسخة أخرى؛ ومجلد المستخدم وإعداداته وخطوط النظام لها الأولوية. هذه الملفات تحت رخصة ثمانية، لا MIT.
+- 🔤 **Bundled fallback fonts** in `fonts/nj-fonts/<former font>/` (Serif Text, Serif Display: otf, ttf, woff2; Sans: otf, woff2). Used only when no other copy is found: `BW_FONT_DIR`, `.local/config.json` and the system font folder still win. These files are under the former house licence, not MIT. / خطوط احتياطية مضمنة في `fonts/nj-fonts/<former font>/`، تُستخدم فقط إن لم توجد نسخة أخرى؛ ومجلد المستخدم وإعداداته وخطوط النظام لها الأولوية. هذه الملفات تحت رخصة ثمانية، لا MIT.
 - ⚖️ **MIT licence** (`LICENSE`) and licence fields in the package, plugin and marketplace. / رخصة MIT وحقول الرخصة في الحزمة والإضافة والسوق.
 
 ### Changed / تغيّر
 - 📖 **README pair rewritten** for the public repo: an answer in 10 seconds, prerequisites with check commands, jump links, long detail folded. The same pass on the CONTRIBUTING, fonts, MCP and guide pairs; private-repo wording removed from the docs. / إعادة كتابة ملفي README للمستودع العام: الجواب في عشر ثوانٍ، والمتطلبات مع أوامر التحقق، وروابط القفز، والتفاصيل الطويلة مطوية. والمعالجة نفسها لأزواج المساهمة والخطوط وMCP والدليل، وحذف صياغات المستودع الخاص من الوثائق.
 - 🐍 **Python steps run through uv** with the packages each step needs (`engine/py.mjs`: pymupdf for PDF finishing and thumbnails, python-docx and lxml for DOCX). Without uv, plain `python` runs and one message names the missing tool. / خطوات Python تعمل عبر uv مع حزم كل خطوة؛ ودون uv يعمل `python` العادي مع رسالة واحدة توضح الناقص.
 - 🔓 **Updater for the public repo**: no token, no sign-in, the `gh` login is no longer read; an optional read-only token only lifts GitHub's rate limit. Downloads are checked hop by hop; the update notice names `/plugin marketplace update`. `release.yml` actions pinned by SHA. / المحدّث للمستودع العام: دون رمز ولا تسجيل دخول، وتحقق من كل قفزة في التنزيل، والإشعار يذكر `/plugin marketplace update`.
-- 🔐 `security/check.py` and `security/gitleaks.toml` allow font binaries at exactly one path, `fonts/nj-fonts/thmanyah/<family>/<otf|ttf|woff2>/`; the rule still fails everywhere else, in the tree and in history. / بوابة الأمان تسمح بملفات الخط في مسار واحد فقط، وتبقى القاعدة سارية في كل مكان آخر.
+- 🔐 `security/check.py` and `security/gitleaks.toml` allow font binaries at exactly one path, `fonts/nj-fonts/<former font>/`; the rule still fails everywhere else, in the tree and in history. / بوابة الأمان تسمح بملفات الخط في مسار واحد فقط، وتبقى القاعدة سارية في كل مكان آخر.
 - 🧩 `fonts/manifest.json` gains `${BW_ROOT}` (the repo or plugin root) and lists `fonts/nj-fonts` last. / ملف الخطوط يضيف `${BW_ROOT}` ويضع `fonts/nj-fonts` في آخر القائمة.
 
 ### Fixed / أصلح
@@ -1114,7 +1114,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follo
 - 🔌 **Plugin MCP launch**: `business-wrap` is not on npm, so `npx -p business-wrap@0.11.0` failed on a fresh machine. From 0.11.1 the package is published to npm (no longer `private`), and the plugin and Smithery run `npx -y -p business-wrap@0.11.1 business-wrap-mcp`. Without npm, `npx -y -p github:NJ-Burrito/Business-Wrap#v0.11.1 business-wrap-mcp` installs from the release tag. `update/version-sync.mjs` keeps either pinned ref in step with `package.json`. The package ships what the server, the editor build, export and the updater need (engine, editor, mcp, update, templates, design theme, palette, typography, fonts, samples). / إصلاح تشغيل خادم MCP في الإضافة: الحزمة تُنشر الآن على npm ويشغّلها الأمر `npx -y -p business-wrap@0.11.1 business-wrap-mcp`، ومن دون npm يعمل التثبيت من وسم الإصدار على GitHub، وأداة مزامنة الإصدار تتحقق من الرقم.
 
 ### Migration notes / ملاحظات الترحيل
-- Nothing to do. A machine with its own Thmanyah copy keeps using it. / لا شيء مطلوب؛ الجهاز الذي لديه نسخته من ثمانية يبقى عليها.
+- Nothing to do. A machine with its own former house copy keeps using it. / لا شيء مطلوب؛ الجهاز الذي لديه نسخته من خطوط الهوية السابقة يبقى عليها.
 
 ## [0.11.0] - 2026-10-28
 
@@ -1156,7 +1156,7 @@ The editor's shell, reworked from the owner's field notes, and any font as real 
 ### Added / أضيف
 - **Hover explainers** (A5): rest on any tool, picker or Design-panel control for about 700 ms, or reach it with the keyboard, and a card shows its name, shortcut, one sentence and a looping illustration of what it does. Arabic and English (`editor/ux-i18n.json`, 145 tools and controls); the next tool's card shows at once; Esc, leaving, pressing or scrolling hides it; reduced motion shows a still frame. / بطاقات شارحة عند التوقف على أي أداة.
 - **Page views** (A6): View → Pages: Continuous, Single (one page at a time), Book (the cover alone, then two pages side by side in the edition's reading direction). Page Up/Down, the arrow keys, the wheel and a page pill turn pages; editing works in every view; remembered per browser; print, PDF, DOCX and the edits file never see it. / عرض الصفحات: متصل، صفحة، كتاب.
-- **Any font** (B1): the font picker lists the project's fonts, this computer's installed fonts (Local Font Access, asked once; A→Z, searchable, with a preview) and fonts you upload (TTF, OTF, WOFF); Thmanyah stays the default; the choice is saved in the document and reaches the PDF and the DOCX. / منتقي الخطوط: خطوط المشروع والجهاز والمرفوعة.
+- **Any font** (B1): the font picker lists the project's fonts, this computer's installed fonts (Local Font Access, asked once; A→Z, searchable, with a preview) and fonts you upload (TTF, OTF, WOFF); the former house font stays the default; the choice is saved in the document and reaches the PDF and the DOCX. / منتقي الخطوط: خطوط المشروع والجهاز والمرفوعة.
 - **Slider + number + unit** (B3) for every size and spacing: decimals allowed, letters refused, a unit picker (pt, px, mm, cm, %, em where they make sense) that converts the value so the size stays; colours as a swatch plus a hex code. / منزلق ورقم ووحدة.
 
 ### Changed / تغيّر
@@ -1371,7 +1371,7 @@ From the first field test (one live service, clean room, the skill only: partial
 ## [0.2.0] — 2026-10-27
 
 ### Fixed / أصلح
-- CI: the editor test crashed on the runner because `uv` was missing (a `spawnSync` returned no output), and the Thmanyah-only checks cannot pass where the licensed fonts are not installed. Tools never throw now; face-specific checks print `SKIP` with the reason; CI installs uv, poppler, an Arabic fallback face and the Python libraries. / التكامل المستمر: تعطل الاختبار لغياب `uv`، وفحوص خط ثمانية لا تنجح حيث لا تثبت الخطوط؛ أصبحت تُتخطى بسطر SKIP مع السبب.
+- CI: the editor test crashed on the runner because `uv` was missing (a `spawnSync` returned no output), and the house-font-only checks cannot pass where the licensed fonts are not installed. Tools never throw now; face-specific checks print `SKIP` with the reason; CI installs uv, poppler, an Arabic fallback face and the Python libraries. / التكامل المستمر: تعطل الاختبار لغياب `uv`، وفحوص خط الهوية السابق لا تنجح حيث لا تثبت الخطوط؛ أصبحت تُتخطى بسطر SKIP مع السبب.
 - DOCX: a chapter holding a figure is set on landscape sheets with its heading; section headings carry their numbers; one-section chapters print no section heading — as the PDF does. / DOCX: الفصل الذي فيه شكل على صفحات أفقية مع عنوانه، وأرقام الأقسام كما في PDF.
 - `palette/check.py --help` prints the usage instead of running the gate. / خيار المساعدة في فحص الألوان.
 

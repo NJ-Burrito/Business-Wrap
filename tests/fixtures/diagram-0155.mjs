@@ -897,7 +897,7 @@ export const DIAGRAM = (() => {
       const pitch = 28;
       const width = maxX - minX - 2 * G.margin;
       // the key's own measure: textW() is generous on purpose for boxes; a one-line key wants the set width
-      // (Thmanyah measured: Arabic ≈ 0.8 of the estimate, Latin ≈ 0.9), so the house sample keeps one row
+      // (the former house font measured: Arabic ≈ 0.8 of the estimate, Latin ≈ 0.9), so the house sample keeps one row
       const keyW = (s) => textW(s, FS.key) * (arabic(s) ? 0.82 : 0.92);
       const need = (gap) => items.reduce((sum, it) => sum + chipW + 7 + keyW(it.text) + gap, 0) - gap;
       // one row whenever it fits: the gap between entries shrinks (22 → 10) before a second row is opened
