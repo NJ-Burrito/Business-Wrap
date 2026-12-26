@@ -1203,7 +1203,7 @@ table.control td{font-weight:700;border-bottom:1px solid var(--rule);padding:2mm
 .cover-body{flex:1;padding:0 16mm 30mm;display:flex;flex-direction:column;justify-content:center}
 .kicker{font-size:var(--t-table);font-weight:700;color:var(--accent);margin-bottom:5mm;letter-spacing:.10em}
 /* Arabic is never tracked: spaced-out NJ letters extract from the PDF as split words */
-:lang(ar) .kicker{letter-spacing:0}
+:lang(ar) .kicker,:lang(ar) .cover .subtitle{letter-spacing:0}
 .rule-short{width:30mm;height:3px;background:var(--accent-rule);margin-bottom:7mm}
 .cover h1{color:var(--ink)}
 .cover .subtitle{font-size:var(--t-table);font-weight:400;color:var(--muted);margin-top:6mm;letter-spacing:.01em}
@@ -2511,7 +2511,7 @@ function itemSpan(it, doc, o, roles, logos, edit) {
   }
   if (it.kind === 'page') return `<span style="font-weight:700;display:inline-block;min-width:8mm;"${ci}${edit ? ' data-bw-page' : ''}>${edit ? (it.value === 'n/N' ? '1 / 1' : '1') : ''}</span>`;
   const text = chromeItemText(it, doc, o);
-  const look = it.value === 'confidentiality' ? `color:${roles.signal};font-weight:700;` : it.value === 'producer' ? 'font-weight:700;letter-spacing:.08em;' : it.style?.bold ? 'font-weight:700;' : '';
+  const look = it.value === 'confidentiality' ? `color:${roles.signal};font-weight:700;` : it.value === 'producer' ? `font-weight:700;${/\p{Script=Arabic}/u.test(text) ? '' : 'letter-spacing:.08em;'}` : it.style?.bold ? 'font-weight:700;' : '';
   const ptr = edit && it.kind === 'text' ? ` data-p="/chrome/${it.part}/items/${it.i}/value"` : '';
   return `<span style="${look}"${ci}${ptr}>${esc(text)}</span>`;
 }

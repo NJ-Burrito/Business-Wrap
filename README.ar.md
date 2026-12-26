@@ -310,7 +310,7 @@ claude plugin marketplace add NJ-Burrito/Business-Wrap && claude plugin install 
 <div dir="ltr">
 
 ```
-claude mcp add business-wrap -- npx -y -p github:NJ-Burrito/Business-Wrap#v0.27.1 business-wrap-mcp
+claude mcp add business-wrap -- npx -y -p github:NJ-Burrito/Business-Wrap#v0.28.0 business-wrap-mcp
 ```
 
 </div>
