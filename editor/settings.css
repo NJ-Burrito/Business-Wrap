@@ -9,7 +9,7 @@
 .set > .card.set-c { padding: 14px 16px 16px; border-radius: 16px; background: var(--bw-surface, var(--panel)); box-shadow: 0 0 0 1px var(--panel-line), var(--bw-shadow-1, none);
   transition: box-shadow var(--bw-dur-base, .2s) var(--e-out, ease-out), transform var(--bw-dur-base, .2s) var(--e-out, ease-out); }
 .set > .card.set-c:hover { box-shadow: 0 0 0 1px var(--bw-rule-strong, var(--panel-line)), var(--bw-shadow-2, none); }
-.set .card h3.set-h { display: flex; align-items: center; gap: 10px; margin: 0; font: 800 15px/1.3 'Thmanyah Sans', system-ui, sans-serif; color: var(--navy); }
+.set .card h3.set-h { display: flex; align-items: center; gap: 10px; margin: 0; font: 800 15px/1.3 'NJ Sans', system-ui, sans-serif; color: var(--navy); }
 .shell[data-theme="dark"] .set .card h3.set-h { color: var(--bw-ink); }
 .set-h .i { display: inline-grid; place-items: center; flex: none; inline-size: 30px; block-size: 30px; border-radius: 50%; background: var(--wash); color: var(--gold-deep); transition: transform .34s var(--e-spring, cubic-bezier(.34, 1.56, .64, 1)); }
 .shell[data-theme="dark"] .set-h .i { color: var(--gold); }
@@ -20,7 +20,7 @@
 .set-logo { inline-size: 44px; block-size: 44px; flex: none; display: grid; place-items: center; border-radius: 12px; background: var(--deep); padding: 6px; }
 .set-logo svg { inline-size: 100%; block-size: 100%; }
 .set-id p { margin: 0; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
-.set-name { font: 800 18px/1.2 'Thmanyah Sans', system-ui, sans-serif; color: var(--navy); }
+.set-name { font: 800 18px/1.2 'NJ Sans', system-ui, sans-serif; color: var(--navy); }
 .set-ver { font: 700 12px/1 var(--bw-font-ui); padding: 4px 8px; border-radius: 999px; background: var(--wash); color: var(--panel-ink); }
 .set-dl { display: grid; grid-template-columns: minmax(96px, max-content) 1fr; gap: 6px 14px; margin: 0; }
 .set-dl dt { color: var(--panel-soft); font-weight: 600; }

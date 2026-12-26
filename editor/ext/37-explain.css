@@ -1,5 +1,5 @@
 /* the Explain panel (.xpl-dock, explainers.js) in the current theme: brand tokens only (--bw-*), navy glass, a gold accent, the dim dark set
- * of 45-dark-dim.css (it follows the tokens, nothing here is a colour of its own), Thmanyah only. Loads after ux.css (ext/*.css come last), so it refines
+ * of 45-dark-dim.css (it follows the tokens, nothing here is a colour of its own), NJ-Font only. Loads after ux.css (ext/*.css come last), so it refines
  * that file's panel without touching it. Layout and words are unchanged; AR (rtl) and EN (ltr) use logical properties and mirror together.
  *
  * Motion (transitions-dev tokens: ease-out for arrivals, spring for small pops, 120-320 ms, distances 6-10 px, stagger 45 ms):
@@ -17,7 +17,7 @@
   -webkit-backdrop-filter: blur(14px) saturate(1.15); backdrop-filter: blur(14px) saturate(1.15);
   border-radius: 18px;
   box-shadow: var(--bw-shadow-3), 0 0 0 1px color-mix(in srgb, var(--bw-line) 80%, var(--bw-primary) 20%), inset 0 1px 0 color-mix(in srgb, var(--bw-on-glass, #fff) 10%, transparent);
-  font-family: var(--bw-font-ui, 'Thmanyah Sans', system-ui, sans-serif);
+  font-family: var(--bw-font-ui, 'NJ Sans', system-ui, sans-serif);
   transition: transform .26s var(--xe-out), opacity .2s var(--xe-io), box-shadow .24s var(--xe-out);
 }
 .xpl-dock[data-open="0"] { background: var(--bw-surface); -webkit-backdrop-filter: none; backdrop-filter: none; }
@@ -50,7 +50,7 @@
 .xpl-dock .xpl p { color: var(--bw-ink-muted); max-block-size: 7.75em; transition: max-block-size .3s var(--xe-out); }
 .xpl-dock .xpl p.open { max-block-size: var(--xh, 40em); }
 .xpl-dock .xpl p.open.closing { max-block-size: 7.75em; }
-.xpl .xm { all: unset; box-sizing: border-box; margin-block-start: 6px; padding: 3px 8px; border-radius: 8px; cursor: pointer; font: 800 12.5px/1.3 var(--bw-font-ui, 'Thmanyah Sans', system-ui, sans-serif); color: var(--bw-accent-strong, var(--bw-primary)); background: color-mix(in srgb, var(--xe-gold) 12%, transparent); transition: background-color .16s var(--xe-out), transform .2s var(--xe-out); }
+.xpl .xm { all: unset; box-sizing: border-box; margin-block-start: 6px; padding: 3px 8px; border-radius: 8px; cursor: pointer; font: 800 12.5px/1.3 var(--bw-font-ui, 'NJ Sans', system-ui, sans-serif); color: var(--bw-accent-strong, var(--bw-primary)); background: color-mix(in srgb, var(--xe-gold) 12%, transparent); transition: background-color .16s var(--xe-out), transform .2s var(--xe-out); }
 .xpl .xm[hidden] { display: none; }
 .xpl .xm:hover { background: color-mix(in srgb, var(--xe-gold) 24%, transparent); transform: translateY(-1px); }
 .xpl .xm:active { transform: scale(.96); }

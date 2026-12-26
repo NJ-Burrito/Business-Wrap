@@ -36,9 +36,9 @@ const ASSETS = {
   'assets/og.png': ['brand/v3/social/og.png'],
   'assets/og-ar.png': ['brand/v3/social/og-ar.png'],
   'assets/social-card.png': ['brand/v3/social/social-card.png'],
-  'assets/fonts/thmanyah-sans-400.woff2': ['fonts/nj-fonts/thmanyah/thmanyahsans/woff2/thmanyahsans-Regular.woff2'],
-  'assets/fonts/thmanyah-sans-700.woff2': ['fonts/nj-fonts/thmanyah/thmanyahsans/woff2/thmanyahsans-Bold.woff2'],
-  'assets/fonts/thmanyah-serif-display-700.woff2': ['fonts/nj-fonts/thmanyah/thmanyahserifdisplay/woff2/thmanyahserifdisplay-Bold.woff2'],
+  'assets/fonts/nj-sans.woff2': ['fonts/nj-fonts/NJSans-Variable.woff2'],
+  'assets/fonts/nj-serif-display.woff2': ['fonts/nj-fonts/NJSerifDisplay-Variable.woff2'],
+  'assets/fonts/OFL-NJ-Font.txt': ['fonts/nj-fonts/OFL-NJ-Font.txt'],
 };
 const ICON_DIRS = ['brand/v3/icons'];
 const MARK = ['brand/v3/logo/mark.svg'];
@@ -150,8 +150,8 @@ ${alt}<meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme: l
 ${ld ? `<script type="application/ld+json">${ld}</script>\n` : ''}<link rel="icon" href="${pre}assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="${pre}assets/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="${pre}assets/apple-touch-icon.png">
-<link rel="preload" href="${pre}assets/fonts/thmanyah-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="${pre}assets/fonts/thmanyah-serif-display-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${pre}assets/fonts/nj-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${pre}assets/fonts/nj-serif-display.woff2" as="font" type="font/woff2" crossorigin>
 <script src="${pre}assets/boot.js"></script>
 <link rel="stylesheet" href="${pre}assets/tokens.css">
 <link rel="stylesheet" href="${pre}assets/icons.css">
@@ -161,7 +161,7 @@ ${ld ? `<script type="application/ld+json">${ld}</script>\n` : ''}<link rel="ico
 <script src="${pre}assets/nj-signature.js" defer></script>`;
 }
 
-// The wordmark is live text in Thmanyah Serif Display beside the inlined cover mark (the mark builds on load, c.3).
+// The wordmark is live text in NJ Serif Display beside the inlined cover mark (the mark builds on load, c.3).
 function brandLink(lang, home, cls = '') {
   const word = lang === 'ar' ? 'بزنس <span class="wm-rule">راب</span>' : 'Business-<span class="wm-rule">Wrap</span>';
   return `<a class="brand${cls}" href="${home}" aria-label="${T[lang].home}">${mark('is-build')}<span class="wordmark" aria-hidden="true">${word}</span></a>`;
@@ -198,16 +198,16 @@ function header(page, lang, pre, twin) {
 
 const FAMILY = [
   ['https://nj-burrito.github.io/', 'https://nj-burrito.github.io/', 'Portfolio', 'work, posts and contact', 'الموقع الشخصي', 'الأعمال والمنشورات والتواصل'],
-  ['https://nj-burrito.github.io/NJ-Kit/', 'https://nj-burrito.github.io/NJ-Kit/', 'NJ-Kit', 'a free working method for Claude Code', 'NJ-Kit', 'منهج عمل مجاني لـ Claude Code'],
+  ['https://nj-burrito.github.io/NJ-Kit/', 'https://nj-burrito.github.io/NJ-Kit/', 'NJ-Kit', 'a working method in 63 skills', 'NJ-Kit', 'منهج عمل في 63 مهارة'],
   ['https://nj-burrito.github.io/QA-Wrap/', 'https://nj-burrito.github.io/QA-Wrap/', 'QA-Wrap', 'test the page, get the bug report', 'QA-Wrap', 'اختبر الصفحة، وخذ تقرير الخلل جاهزا'],
   ['https://nj-burrito.github.io/Profile-Wrap/', 'https://nj-burrito.github.io/Profile-Wrap/', 'Profile-Wrap', 'your LinkedIn on autopilot, you stay the boss', 'Profile-Wrap', 'لينكدإن على الطيار الآلي، وأنت صاحب القرار'],
-  ['https://nj-burrito.github.io/NJ-Whip/', 'https://nj-burrito.github.io/NJ-Whip/ar/', 'NJ-Whip', 'an on-screen whip that steers Claude Code', 'NJ-Whip', 'سوط على الشاشة يوجه Claude Code'],
+  ['https://nj-burrito.github.io/NJ-Whip/', 'https://nj-burrito.github.io/NJ-Whip/ar/', 'NJ-Whip', 'an on-screen whip for Windows', 'NJ-Whip', 'سوط على الشاشة لويندوز'],
   ['https://nj-burrito.github.io/NJ-Flush/', 'https://nj-burrito.github.io/NJ-Flush/', 'NJ-Flush', 'free Windows RAM with one double-click', 'NJ-Flush', 'حرر ذاكرة ويندوز بنقرة مزدوجة'],
   ['https://nj-burrito.github.io/NJ-Sort/', 'https://nj-burrito.github.io/NJ-Sort/', 'NJ-Sort', 'keeps your Windows desktop icons where you put them', 'NJ-Sort', 'يبقي أيقونات سطح مكتب ويندوز حيث وضعتها'],
   ['https://nj-burrito.github.io/NJ-Wallpaper/', 'https://nj-burrito.github.io/NJ-Wallpaper/', 'NJ-Wallpaper', 'a light live wallpaper for Windows', 'NJ-Wallpaper', 'خلفية حية خفيفة لويندوز'],
-  ['https://nj-burrito.github.io/Open-Camera/', 'https://nj-burrito.github.io/Open-Camera/', 'Open Camera', 'webcam effects for Windows', 'Open Camera', 'مؤثرات كاميرا الويب على ويندوز'],
+  ['https://nj-burrito.github.io/NJ-Camera/', 'https://nj-burrito.github.io/NJ-Camera/', 'NJ-Camera', 'webcam effects for Windows', 'NJ-Camera', 'مؤثرات كاميرا الويب على ويندوز'],
   ['https://nj-burrito.github.io/NJ-Font/', 'https://nj-burrito.github.io/NJ-Font/', 'NJ-Font', 'four free font families for Arabic and Latin', 'NJ-Font', 'أربع عائلات خطوط مجانية للعربية واللاتينية'],
-  ['https://nj-burrito.github.io/story-wrap/', 'https://nj-burrito.github.io/story-wrap/ar/', 'Story-Wrap', 'the series <bdi lang="ar" dir="rtl">«مكتب المفقودات»</bdi>', 'Story-Wrap', 'سلسلة «مكتب المفقودات»'],
+  ['https://nj-burrito.github.io/story-wrap/', 'https://nj-burrito.github.io/story-wrap/ar/', 'Story-Wrap', 'Arabic animated story reels', 'Story-Wrap', 'مقاطع قصصية عربية متحركة'],
 ];
 
 function family(lang) {
@@ -232,7 +232,7 @@ function footer(lang, pre) {
   <div class="wrap">
     <div class="foot-brand">${mark('is-dark')}<p><strong>${T[lang].name}</strong><span>${ar ? 'أدلة تدخل. وثيقة واحدة بلغتين.' : 'Evidence in. One document, two languages.'}</span></p></div>
     <nav class="foot-row" aria-label="${ar ? 'صفحات الموقع' : 'Site pages'}">${legal}</nav>
-    <nav class="foot-row foot-family" aria-label="${ar ? 'العائلة والروابط' : 'Family and links'}"><a href="https://nj-burrito.github.io/">${ar ? 'الموقع الشخصي' : 'Portfolio'}</a><a href="https://nj-burrito.github.io/NJ-Kit/">NJ-Kit</a><a href="https://nj-burrito.github.io/QA-Wrap/">QA-Wrap</a><a href="https://nj-burrito.github.io/Profile-Wrap/">Profile-Wrap</a><a href="${ar ? 'https://nj-burrito.github.io/NJ-Whip/ar/' : 'https://nj-burrito.github.io/NJ-Whip/'}">NJ-Whip</a><a href="https://nj-burrito.github.io/NJ-Flush/">NJ-Flush</a><a href="https://nj-burrito.github.io/NJ-Sort/">NJ-Sort</a><a href="https://nj-burrito.github.io/NJ-Wallpaper/">NJ-Wallpaper</a><a href="https://nj-burrito.github.io/Open-Camera/">Open Camera</a><a href="https://nj-burrito.github.io/NJ-Font/">NJ-Font</a><a href="${story}">Story-Wrap</a><a href="https://github.com/NJ-Burrito">GitHub</a><a href="https://www.linkedin.com/in/nader-alzghoul">LinkedIn</a><a href="${REPO}">${ar ? 'المصدر' : 'Source'}</a><a href="https://nj-burrito.github.io/#contact">${ar ? 'تواصل' : 'Contact'}</a></nav><!-- bw-allow:bw-denylist (Lead approved 2026-10-28: Nader's own profile link on his own tool site) -->
+    <nav class="foot-row foot-family" aria-label="${ar ? 'العائلة والروابط' : 'Family and links'}"><a href="https://nj-burrito.github.io/">${ar ? 'الموقع الشخصي' : 'Portfolio'}</a><a href="https://nj-burrito.github.io/NJ-Kit/">NJ-Kit</a><a href="https://nj-burrito.github.io/QA-Wrap/">QA-Wrap</a><a href="https://nj-burrito.github.io/Profile-Wrap/">Profile-Wrap</a><a href="${ar ? 'https://nj-burrito.github.io/NJ-Whip/ar/' : 'https://nj-burrito.github.io/NJ-Whip/'}">NJ-Whip</a><a href="https://nj-burrito.github.io/NJ-Flush/">NJ-Flush</a><a href="https://nj-burrito.github.io/NJ-Sort/">NJ-Sort</a><a href="https://nj-burrito.github.io/NJ-Wallpaper/">NJ-Wallpaper</a><a href="https://nj-burrito.github.io/NJ-Camera/">NJ-Camera</a><a href="https://nj-burrito.github.io/NJ-Font/">NJ-Font</a><a href="${story}">Story-Wrap</a><a href="https://github.com/NJ-Burrito">GitHub</a><a href="https://www.linkedin.com/in/nader-alzghoul">LinkedIn</a><a href="${REPO}">${ar ? 'المصدر' : 'Source'}</a><a href="https://nj-burrito.github.io/#contact">${ar ? 'تواصل' : 'Contact'}</a></nav><!-- bw-allow:bw-denylist (Lead approved 2026-10-28: Nader's own profile link on his own tool site) -->
     <nj-signature></nj-signature>
     <p class="fine">${ar ? `من <a href="https://nj-burrito.github.io/">${AUTHOR_AR}</a> (NJ-Burrito)` : `By <a href="https://nj-burrito.github.io/">${AUTHOR}</a> (NJ-Burrito)`}</p>
     <p class="fine">${ar ? `بزنس راب، ويكتب أيضا Business-Wrap أو Business Wrap أو business-wrap، من صنع ${AUTHOR_AR} (<span lang="en" dir="ltr">${AUTHOR}</span>)، واسمه على GitHub هو NJ-Burrito (NJ Burrito، NJ).` : `Business-Wrap, also written Business Wrap or business-wrap, is made by ${AUTHOR} (<span lang="ar" dir="rtl">${AUTHOR_AR}</span>), known on GitHub as NJ-Burrito (NJ Burrito, NJ).`}</p>

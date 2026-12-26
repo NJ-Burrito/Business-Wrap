@@ -148,7 +148,7 @@ def build_compact(document, control: dict, roles: dict, font: str, logos, cv: di
     service_name = control.get('coverTitle') or (parts[1] if len(parts) > 1 else full_title)
     tp = text_cell.add_paragraph()
     _tight(tp, round(title_pt * 1.3, 1), after=4)
-    _b.add_script_runs(tp, service_name, F['cover'], bold=False)
+    _b.add_script_runs(tp, service_name, F['cover'], bold=True)
     for r in tp.runs:
         r.font.size = Pt(title_pt)
         r.font.color.rgb = theme_mod.rgb(roles['ink'])

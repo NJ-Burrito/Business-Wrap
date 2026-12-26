@@ -7,14 +7,14 @@
 🔌 أمر واحد (الإصدار 0.22.0 من وسم GitHub، فسجل npm ما زال على 0.12.0؛ أو إضافة Claude Code، أو نسخة محلية أدناه):
 
 ```bash
-claude mcp add business-wrap -- npx -y -p github:NJ-Burrito/Business-Wrap#v0.27.1 business-wrap-mcp
+claude mcp add business-wrap -- npx -y -p github:NJ-Burrito/Business-Wrap#v0.28.0 business-wrap-mcp
 ```
 
 ✅ يحتاج Node 20 فأحدث وuv، وGoogle Chrome (أو متصفحاً آخر مبنياً على Chromium) لملف PDF.
 
 🔒 محلي فقط: لا منفذ شبكة، ويقرأ ويكتب المسارات التي تعطيه إياها فقط.
 
-🔤 الخطوط تعمل من أول مرة (نسخة ثمانية الاحتياطية المضمنة)، و`BW_FONT_DIR` له الأولوية.
+🔤 الخطوط تعمل من أول مرة (خطوط NJ مضمنة)، و`BW_FONT_DIR` له الأولوية.
 
 **انتقل إلى:** [🧰 الأدوات](#-الأدوات) · [▶️ التشغيل](#️-التشغيل) · [🧪 الاختبار](#-الاختبار)
 
@@ -68,7 +68,7 @@ claude mcp add business-wrap -- npx -y -p github:NJ-Burrito/Business-Wrap#v0.27.
 ## ▶️ التشغيل
 
 ```bash
-claude mcp add business-wrap -- npx -y -p github:NJ-Burrito/Business-Wrap#v0.27.1 business-wrap-mcp
+claude mcp add business-wrap -- npx -y -p github:NJ-Burrito/Business-Wrap#v0.28.0 business-wrap-mcp
 # أو من نسخة محلية (دون npm ci: حزمة MCP مضمّنة في mcp/vendor/sdk.mjs):
 node mcp/cli.mjs
 ```

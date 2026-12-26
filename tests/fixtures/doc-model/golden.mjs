@@ -1,6 +1,7 @@
 // Back-compat golden (WP2, 0.13.0): sha256 of the print HTML (no font CSS) and of the Chrome header/footer
 // templates for every sample with no new field, as 0.12.0 rendered them. `node tests/fixtures/doc-model/golden.mjs --write`
-// rewrites golden.json (only ever from the 0.12.0 tree); without it, prints the current hashes.
+// rewrites golden.json (only ever from the 0.12.0 tree, or when a proven diff
+// is intended: 2026-12-26, the house family became NJ-Font and the cover title weight 900 became 700 and the Arabic kicker, subtitle and producer name stopped being tracked, nothing else); without it, prints the current hashes.
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';

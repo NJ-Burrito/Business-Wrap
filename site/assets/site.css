@@ -1,11 +1,10 @@
 /* Business-Wrap site. Brand v3 "Cover & Rule": tokens.css (copied from brand/v3 by tools/site/build.mjs) holds every
    colour, size and duration; this file uses var(--bw-*) only, never a colour literal.
    The site is a document: a fixed navy spine with a gold cap on the start edge, chapters numbered in gold, navy
-   headings on a navy heading rule, and one gold rule (The Rule) under the phrase that matters. Thmanyah only. */
+   headings on a navy heading rule, and one gold rule (The Rule) under the phrase that matters. NJ-Font only. */
 
-@font-face { font-family: "Thmanyah Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/thmanyah-sans-400.woff2") format("woff2"); }
-@font-face { font-family: "Thmanyah Sans"; font-style: normal; font-weight: 700; font-display: swap; src: url("fonts/thmanyah-sans-700.woff2") format("woff2"); }
-@font-face { font-family: "Thmanyah Serif Display"; font-style: normal; font-weight: 700; font-display: swap; src: url("fonts/thmanyah-serif-display-700.woff2") format("woff2"); }
+@font-face { font-family: "NJ Sans"; font-style: normal; font-weight: 200 900; font-display: swap; src: url("fonts/nj-sans.woff2") format("woff2"); }
+@font-face { font-family: "NJ Serif Display"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("fonts/nj-serif-display.woff2") format("woff2"); }
 
 :root { --mast-h: 64px; --jump-h: 60px; --rule-h: 3px; }
 

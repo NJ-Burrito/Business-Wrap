@@ -39,7 +39,7 @@ const p = parseVersion(CUR);
 const NEWER = `${p[0]}.${p[1] + 1}.0`;
 const sha = (b) => crypto.createHash('sha256').update(b).digest('hex');
 
-/* ── A27 (0.13.0): every licence statement says MIT — no closed-licence wording outside fonts/ (Thmanyah keeps its own) ── */
+/* ── A27 (0.13.0): every licence statement says MIT — no closed-licence wording outside fonts/ (NJ-Font keeps its own) ── */
 {
   const bad = new RegExp(['UN' + 'LICENSED', 'Propri' + 'etary', 'All rights ' + 'reserved'].join('|'), 'i');
   const skip = new Set(['node_modules', 'fonts', 'out', '.git', 'profiles', '.local']);

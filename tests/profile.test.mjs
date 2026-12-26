@@ -2,7 +2,7 @@
 // name is used by the log), the recording notice and the off switch are there; metrics come from the provenance log
 // (a scripted session of 10 edits over a faked 3 minutes = 10 edits, 3 min active); the manager report (Settings →
 // Performance report → served POST /api/report) is a PDF with the person's name, 3 SVG charts, a template-written
-// story, Thmanyah only and no Type 3 fonts.
+// story, NJ-Font only and no Type 3 fonts.
 //
 //   node tests/profile.test.mjs
 import './_isolate.mjs';
@@ -170,7 +170,7 @@ try {
   const fonts = spawnSync(tool('pdffonts'), [pdf], { encoding: 'utf8' }).stdout || '';
   check('report PDF names the people and tells the story', txt.includes('Mark') && txt.includes('Alaa') && /خلال/.test(txt) && /عمل/.test(txt), txt.slice(0, 300));
   const faces = fonts.split('\n').slice(2).filter(Boolean);
-  check('report PDF fonts: Thmanyah only, TrueType, no Type 3', faces.length > 0 && faces.every((l) => /thmanyah/i.test(l) && /TrueType/.test(l)) && !/Type 3/.test(fonts), fonts);
+  check('report PDF fonts: NJ-Font only, TrueType, no Type 3', faces.length > 0 && faces.every((l) => /\bNJ ?(Sans|Serif)/i.test(l) && /TrueType/.test(l)) && !/Type 3/.test(fonts), fonts);
   await ctx3.close();
   // H3: the profile reaches the host at once (.local + HISTORY) and comes back on a fresh origin, also after the .local
   // copy is gone (an update into a new install folder): the first-launch card is not shown again

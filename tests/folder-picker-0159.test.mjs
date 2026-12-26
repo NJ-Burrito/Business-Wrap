@@ -163,7 +163,7 @@ try {
   const txt = await panel.evaluate((e) => e.textContent);
   check('no emoji in the panel; icons are inline Lucide SVG', !/\p{Extended_Pictographic}/u.test(txt) && (await val('svg.ic').count()) >= 5);
   const fam = await val('h2').evaluate((e) => getComputedStyle(e).fontFamily);
-  check('the panel uses the editor\'s typeface (Thmanyah first, never Cairo)', /thmanyah/i.test(fam) && !/cairo/i.test(fam), fam);
+  check('the panel uses the editor\'s typeface (NJ-Font first, never Cairo)', /\bNJ ?(Sans|Serif)/i.test(fam) && !/cairo/i.test(fam), fam);
   check('focus is inside the panel on open (keyboard works at once)', await panel.evaluate((e) => e.matches(':focus-within')));
   // type a path
   await val('#bw-fp-path').fill(AREA);

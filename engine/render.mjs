@@ -48,11 +48,15 @@ export function withLabels(base, ...over) {
   }
   return out;
 }
+/** Documents and design packs saved before NJ-Font name the old faces: read them as the NJ ones (names, stems and CSS stacks). */
+export const njFonts = (s) => String(s).replace(/thmanyah[\s_-]*(serif[\s_-]*display|serif[\s_-]*text|sans)/gi, (_, k) => `NJ ${/display/i.test(k) ? 'Serif Display' : /text/i.test(k) ? 'Serif Text' : 'Sans'}`);
 /** The design pack with this document's own design on top (doc.design: vars, sizes, fonts, css). */
 export function designTheme(theme, doc) {
   const d = doc?.design;
-  if (!d) return theme;
-  return { ...theme, vars: { ...theme.vars, ...(d.vars || {}) }, sizes: { ...(theme.sizes || {}), ...(d.sizes || {}) }, fonts: { ...theme.fonts, ...(d.fonts || {}) } };
+  const uploaded = new Set((d?.fontFaces || []).map((f) => f.family)); // a face the user uploaded keeps its own name
+  const fonts = Object.fromEntries(Object.entries({ ...theme.fonts, ...(d?.fonts || {}) }).map(([k, v]) => [k, typeof v === 'string' && !uploaded.has(v) ? njFonts(v) : v]));
+  if (!d) return { ...theme, fonts };
+  return { ...theme, vars: { ...theme.vars, ...(d.vars || {}) }, sizes: { ...(theme.sizes || {}), ...(d.sizes || {}) }, fonts };
 }
 const STYLE_PROPS = ['color', 'background-color', 'font-family', 'font-size', 'font-weight', 'line-height', 'letter-spacing', 'text-align', 'padding', 'margin', 'border', 'border-color', 'border-width', 'border-style', 'border-radius'];
 const SAFE_VALUE = /^[#a-zA-Z0-9(),.\s%'-]+$/;
@@ -60,7 +64,7 @@ const SAFE_VALUE = /^[#a-zA-Z0-9(),.\s%'-]+$/;
 export function styleDecls(style) {
   return Object.entries(style || {})
     .filter(([k, v]) => STYLE_PROPS.includes(k) && SAFE_VALUE.test(String(v)) && !/url|expression|javascript/i.test(String(v))) // leaf-ok: a style value, not text
-    .map(([k, v]) => `${k}:${v} !important`).join(';');
+    .map(([k, v]) => `${k}:${k === 'font-family' ? njFonts(v) : v} !important`).join(';');
 }
 /** Advanced CSS: no @import, no url() except data images, no expressions, scripts, bindings, escapes or closing tags. */
 export function sanitizeCss(css) {
@@ -182,9 +186,9 @@ export const SAFE_IMG = /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/;
 const HEX = /^#[0-9a-fA-F]{6}$/;
 const HREF = /^(https?:\/\/|mailto:)[^\s"'<>]+$/i;
 const PT = (v) => (Number.isFinite(+v) && +v >= 5 && +v <= 72 ? +v : null);
-const safeFamilyName = (f) => String(f || '').replace(/[^\p{L}\p{N}\s._-]/gu, '').trim();
+const safeFamilyName = (f) => njFonts(f || '').replace(/[^\p{L}\p{N}\s._-]/gu, '').trim();
 /** The house families (the default faces). A font mark may name any family: project, uploaded or machine font. */
-export const FONT_FAMILIES = ['Thmanyah Serif Text', 'Thmanyah Serif Display', 'Thmanyah Sans'];
+export const FONT_FAMILIES = ['NJ Serif Text', 'NJ Serif Display', 'NJ Sans'];
 const MARK_ORDER = ['link', 'span', 'b', 'i', 'u', 's', 'code'];
 function markOpen(type, ms) {
   if (type === 'link') { const m = ms.find((x) => x[2] === 'link' && HREF.test(String(x[3] || ''))); return m ? [`<a href="${attr(m[3])}" class="bw-link">`, '</a>'] : null; }
@@ -917,7 +921,7 @@ ${dense}`;
 .cover[data-cover=spine] .cover-rule{position:absolute;top:56mm;${px};margin:0;height:.75pt;background:var(--rule)}
 .cover[data-cover=spine] .lockup:empty+.cover-rule{display:none}
 .cover[data-cover=spine] .cover-body{display:contents}
-.cover[data-cover=spine] .type-code{position:absolute;top:91mm;inset-inline-start:34mm;font-family:${display},system-ui,sans-serif;font-weight:900;font-size:17.14mm;line-height:1;letter-spacing:.07em;color:var(--primary)}
+.cover[data-cover=spine] .type-code{position:absolute;top:91mm;inset-inline-start:34mm;font-family:${display},system-ui,sans-serif;font-weight:700;font-size:17.14mm;line-height:1;letter-spacing:.07em;color:var(--primary)}
 .cover[data-cover=spine] .kicker{position:absolute;top:119.5mm;inset-inline-start:34mm;margin:0;font-size:var(--t-meta);color:var(--accent)}
 .cover[data-cover=spine] .rule-short{position:absolute;top:134.5mm;inset-inline-start:34mm;width:20mm;height:.75pt;margin:0}
 .cover[data-cover=spine] .cover-title{position:absolute;top:141mm;${px}}
@@ -1151,7 +1155,7 @@ ${vars}
 body{font-family:${text},system-ui,sans-serif;
   color:var(--ink);margin:0;line-height:var(--line,1.8);font-size:var(--t-body);font-kerning:none}
 h1,h2,h3,h4,h5,h2 .num,.kicker,.spine .id,caption.story-head{font-family:${display},${text},system-ui,sans-serif}
-.cover h1{font-weight:900}
+.cover h1{font-weight:700}
 svg text{font-family:${text},system-ui,sans-serif}
 h1{font-size:var(--t-title);font-weight:700;line-height:1.3;margin:0}
 h2{font-size:var(--t-h1);font-weight:700;margin:0 0 7mm;color:var(--primary);break-before:auto;
@@ -1198,6 +1202,8 @@ table.control td{font-weight:700;border-bottom:1px solid var(--rule);padding:2mm
 .cover-rule{margin:10mm 16mm 0;height:1px;background:var(--rule-strong)}
 .cover-body{flex:1;padding:0 16mm 30mm;display:flex;flex-direction:column;justify-content:center}
 .kicker{font-size:var(--t-table);font-weight:700;color:var(--accent);margin-bottom:5mm;letter-spacing:.10em}
+/* Arabic is never tracked: spaced-out NJ letters extract from the PDF as split words */
+:lang(ar) .kicker,:lang(ar) .cover .subtitle{letter-spacing:0}
 .rule-short{width:30mm;height:3px;background:var(--accent-rule);margin-bottom:7mm}
 .cover h1{color:var(--ink)}
 .cover .subtitle{font-size:var(--t-table);font-weight:400;color:var(--muted);margin-top:6mm;letter-spacing:.01em}
@@ -2497,6 +2503,8 @@ export function folioOf(doc, locale) {
   const phys = it.align === 'center' ? 'center' : (it.align === 'start') === rtl ? 'right' : 'left';
   return { side: phys, format: it.value === 'n/N' ? 'n/N' : 'n', part: it.part };
 }
+/** Letter-spacing for a producer name; never for Arabic, whose words then extract split from the PDF. */
+const tracked = (s) => (/\p{Script=Arabic}/u.test(String(s || '')) ? '' : 'letter-spacing:.08em;');
 function itemSpan(it, doc, o, roles, logos, edit) {
   const ci = edit ? ` data-ci="${it.part}:${it.i}"${it.scope && it.scope !== 'all' ? ` data-scope="${attr(it.scope)}"` : ''}` : '';
   if (it.kind === 'logo') {
@@ -2505,7 +2513,7 @@ function itemSpan(it, doc, o, roles, logos, edit) {
   }
   if (it.kind === 'page') return `<span style="font-weight:700;display:inline-block;min-width:8mm;"${ci}${edit ? ' data-bw-page' : ''}>${edit ? (it.value === 'n/N' ? '1 / 1' : '1') : ''}</span>`;
   const text = chromeItemText(it, doc, o);
-  const look = it.value === 'confidentiality' ? `color:${roles.signal};font-weight:700;` : it.value === 'producer' ? 'font-weight:700;letter-spacing:.08em;' : it.style?.bold ? 'font-weight:700;' : '';
+  const look = it.value === 'confidentiality' ? `color:${roles.signal};font-weight:700;` : it.value === 'producer' ? `font-weight:700;${tracked(text)}` : it.style?.bold ? 'font-weight:700;' : '';
   const ptr = edit && it.kind === 'text' ? ` data-p="/chrome/${it.part}/items/${it.i}/value"` : '';
   return `<span style="${look}"${ci}${ptr}>${esc(text)}</span>`;
 }
@@ -2552,7 +2560,7 @@ export function chromeTemplates(doc, oIn, seg) {
   );
   const footer = wrap(
     `<span style="color:${roles.signal};font-weight:700;">${esc(confidentialText(doc, o.theme, o.labels, o.locale))}</span>` +
-      `<span style="font-weight:700;letter-spacing:.08em;">${esc(o.theme.brand?.producer || '')}</span>` +
+      `<span style="font-weight:700;${tracked(o.theme.brand?.producer)}">${esc(o.theme.brand?.producer || '')}</span>` +
       '<span style="font-weight:700;"></span>'
   );
   return { header, footer };

@@ -558,7 +558,7 @@ async function saveHtml(embedFonts) {
   const only = editionsOf(cur().doc)?.length === 1 ? editionsOf(cur().doc)[0] : null; // 0.15.3: a single-edition document saves without its empty edition
   for (const [ed, e] of Object.entries(M[S.svc]))
     if (!only || ed === only || ed === S.ed) editions[ed] = { ...s.editions[ed], name: e.name, raw: e.raw, hash: e.hash, ops: e.ops, status: e.status, stale: [...e.stale], comments: e.comments, versions: e.versions }; // ...first: an edition attribute this build does not know travels on (engine/format.mjs)
-  let fontCss = DATA.fontCss;
+  let fontCss = DATA.fontCss || document.getElementById('bw-fonts').textContent.trim();
   if (embedFonts) fontCss = await inlineFonts(fontCss);
   else fontCss = fontCss.replace(/url\(\/font\/([^)]+)\)/g, (m, enc) => `url(${decodeURIComponent(enc)})`); // not embedded: back to the file:// paths, never a dead server-relative one
   const data = { ...DATA, setId: `${DATA.setId}:${S.svc}`, services: [{ id: s.id, editions }], theme: S.theme, fontCss, uiLang: S.ui };

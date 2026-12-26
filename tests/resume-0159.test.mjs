@@ -188,7 +188,7 @@ try {
   await P.key('Tab', 'Tab', 9);
   check('R5: Tab moves on inside the dialog', (await q(P, "d.contains(document.getElementById('bw-ui-host').shadowRoot.activeElement) && document.getElementById('bw-ui-host').shadowRoot.activeElement !== d.querySelector('.q')")) === true);
   const font = await q(P, "({ d: getComputedStyle(d).fontFamily, b: getComputedStyle(document.body).fontFamily })");
-  check('R5: the dialog uses the page font (Thmanyah where the page does)', font.d === font.b || /thmanyah/i.test(font.d), JSON.stringify(font));
+  check('R5: the dialog uses the page font (NJ-Font where the page does)', font.d === font.b || /\bNJ ?(Sans|Serif)/i.test(font.d), JSON.stringify(font));
   const nBefore = (await lastNow()).tabs?.length;
   await P.key('Escape', 'Escape', 27);
   const closed = await until(async () => (await P.ev("!document.getElementById('bw-ui-host').shadowRoot.querySelector('dialog.bw-resume[open]')")) === true, 5000);

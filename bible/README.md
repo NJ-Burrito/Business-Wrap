@@ -22,7 +22,7 @@
 ## House rules (non-negotiable)
 1. **Zero client content in this repo.** No organisation names, logos, service names, hostnames, credentials, ID numbers, emails, phone numbers or harvested data. `security/check.py` enforces it on the tree and the whole history.
 2. **Bilingual.** Every document is produced in an Arabic edition (RTL) and an English edition (LTR) from one document JSON; the pair is the unit, so a fix to one side updates the other. Arabic visible text never carries tashkeel.
-3. **Fonts:** Thmanyah only (Serif Text for text, Serif Display for headings and cover). Cairo is banned, also as a fallback. Binaries are never committed (`fonts/README.md`).
+3. **Fonts:** NJ-Font only (Serif Text for text, Serif Display for headings and cover). Cairo is banned, also as a fallback. The only committed binaries are the bundled NJ-Font files (`fonts/README.md`).
 4. **Logos:** document logo slots ship empty for the user. The tool's own watermark appears only in the editor interface and never in any output (PDF, DOCX, print, edits JSON, theme pack, Save-HTML export).
 5. **Evidence, not memory.** Each section has one named source; a missing source prints a stated gap or an open question, never an invented value.
 6. **Edit through the contract.** Human edits go into the edits JSON and are replayed on the document JSON; the document JSON is never hand-edited.

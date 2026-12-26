@@ -2,7 +2,7 @@
 
 Idea (owner, 2026-10-30): a file-page icon with a solid label tab across its left edge carrying the type in bold
 capitals. Ours is built from the brand v3 "Cover" mark: a navy page with a gold folded corner, the paper text line
-and the gold rule; the tab is a solid colour (PDF red, DOCX blue, HTML black) with white Thmanyah Sans Bold outlines.
+and the gold rule; the tab is a solid colour (PDF red, DOCX blue, HTML black) with white NJ Sans Bold outlines.
 The tab sits on the page's left edge in every edition (EN and AR): it stays fixed, because a mirrored tab would
 cover the folded corner's side and the label would no longer read first in either direction (decision, recorded).
 
@@ -44,12 +44,12 @@ def contrast(a: str, b: str) -> float:
 
 
 def font_path() -> Path:
-    name = "thmanyahsans-Bold.otf"
-    for c in (os.environ.get("BW_FONT_DIR"), REPO / "fonts/nj-fonts/thmanyah/thmanyahsans/otf",
+    name = "NJSans-Bold.ttf"
+    for c in (os.environ.get("BW_FONT_DIR"), REPO / "fonts/nj-fonts",
               os.path.join(os.environ.get("LOCALAPPDATA", ""), "Microsoft/Windows/Fonts")):
         if c and (Path(c) / name).exists():
             return Path(c) / name
-    raise SystemExit(f"FAILED: no {name}; set BW_FONT_DIR (the git-ignored Thmanyah files under fonts/nj-fonts)")
+    raise SystemExit(f"FAILED: no {name}; set BW_FONT_DIR (the NJ-Font files are under fonts/nj-fonts)")
 
 
 PAGE = "M16 4H40L54 18V56Q54 60 50 60H16Q12 60 12 56V8Q12 4 16 4Z"

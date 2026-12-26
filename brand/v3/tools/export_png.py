@@ -3,7 +3,7 @@ Every PNG is drawn at 2x or more and downscaled; Pillow writes no metadata chunk
 
     uv run --no-project --with playwright --with pillow python brand/v3/tools/export_png.py
 
-Run build_logo.py first (it writes the tile masters into tools/_tiles/). The social cards need the local Thmanyah
+Run build_logo.py first (it writes the tile masters into tools/_tiles/). The social cards need the NJ-Font
 files under fonts/nj-fonts (git-ignored); the script stops when a face did not load, so a fallback font never ships.
 """
 from __future__ import annotations
@@ -42,7 +42,7 @@ CARDS = {
                        alt="بزنس راب", foot=FOOT_AR, hooks=f'<p class="hook" lang="ar">{HOOK_AR}</p>'),
 }
 SOCIAL_OUT = {"card.html": "social-card.png", "og.html": "og.png", "og-ar.html": "og-ar.png"}
-FACES = ['700 64px "Thmanyah Serif Display"', '500 28px "Thmanyah Sans"']
+FACES = ['700 64px "NJ Serif Display"', '500 28px "NJ Sans"']
 
 
 def tile_page(svg: str) -> Path:
@@ -85,7 +85,7 @@ def main():
                 missing = [f for f in FACES if not pg.evaluate("f => document.fonts.check(f)", f)]
                 loaded = pg.evaluate("[...document.fonts].filter(f => f.status === 'loaded').length")
                 if missing or loaded < 2:
-                    raise SystemExit(f"FAILED: Thmanyah not loaded for {name}: {missing} (loaded {loaded})")
+                    raise SystemExit(f"FAILED: NJ-Font not loaded for {name}: {missing} (loaded {loaded})")
                 clean_png(pg.screenshot(), SOC / SOCIAL_OUT[name], (kw["w"], kw["h"]))
                 pg.close()
         finally:

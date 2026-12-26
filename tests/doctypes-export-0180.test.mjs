@@ -1,7 +1,7 @@
 // 0.18.0 (document studio) · lane L8, export gate: every registry type x ar/en is exported for real, as a PDF (engine/export.mjs exportPdf, headless Chrome)
 // and as a DOCX (exportDocx, python-docx), and the files are read back with other tools:
 //   PDF   pdftotext -enc UTF-8 holds the cover title, the first and the last chapter heading in the edition's script; no Type 3 font and no family but
-//         Thmanyah (pdffonts); pdfinfo: the landscape types (registry layout.page.orientation) are landscape on every page, the others start portrait
+//         NJ-Font (pdffonts); pdfinfo: the landscape types (registry layout.page.orientation) are landscape on every page, the others start portrait
 //   DOCX  a real zip with word/document.xml; every chapter heading and the cover title are in the text; the landscape types are landscape on every
 //         section; no colour outside the document's palette (the design vars of the composed document) and no Cairo
 // 0.19.0: an `empty` type (the Blank document) has no cover, no heading and no text, so its checks are: a real PDF (one portrait page, no letters, no fonts), a real DOCX (palette only);
@@ -143,7 +143,7 @@ try {
         const arLetters = (txt.match(ARABIC) || []).length;
         if (!empty) check(`${tag}: PDF is in ${ed === 'ar' ? 'Arabic' : 'English'} (${arLetters} Arabic of ${letters} letters)`, letters > 200 && (ed === 'ar' ? arLetters / letters > 0.4 : arLetters / letters < 0.02), `${arLetters}/${letters}`);
         const fonts = run('pdffonts', [base + '.pdf']).stdout.split(/\r?\n/).slice(2).filter(Boolean).map((l) => ({ name: l.split(/\s{2,}/)[0].replace(/^[A-Z]{6}\+/, ''), type: (l.match(/\s(Type 3|Type 1C?|CID TrueType|CID Type 0C?|TrueType|OpenType|CID OpenType)\s/) || [])[1] || '?' }));
-        check(`${tag}: PDF fonts (${fonts.length}): no Type 3, only Thmanyah`, (empty || fonts.length > 0) && fonts.every((f) => f.type !== 'Type 3' && /^thmanyah/i.test(f.name)), JSON.stringify(fonts.filter((f) => f.type === 'Type 3' || !/^thmanyah/i.test(f.name))));
+        check(`${tag}: PDF fonts (${fonts.length}): no Type 3, only NJ-Font`, (empty || fonts.length > 0) && fonts.every((f) => f.type !== 'Type 3' && /^([A-Z]{6}\+)?NJ ?(Sans|Serif)/i.test(f.name)), JSON.stringify(fonts.filter((f) => f.type === 'Type 3' || !/^([A-Z]{6}\+)?NJ ?(Sans|Serif)/i.test(f.name))));
         const info = run('pdfinfo', ['-f', '1', '-l', '500', base + '.pdf']).stdout;
         const sizes = [...info.matchAll(/Page\s+(\d+)\s+size:\s+([\d.]+) x ([\d.]+) pts/g)].map((m) => [+m[1], +m[2], +m[3]]);
         const pages = +(info.match(/Pages:\s+(\d+)/)?.[1] || 0);

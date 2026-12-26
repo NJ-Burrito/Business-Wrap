@@ -180,7 +180,7 @@ try {
     const plain = exportDocx(enM, { locale: 'en', theme: loadTheme(), docxPath: path.join(OUT, 'plain.en.docx'), embedFonts: false }).docx;
     const n = spawnSync(...py(['-c', 'import zipfile,sys;print(sum(1 for n in zipfile.ZipFile(sys.argv[1]).namelist() if n.startswith("word/fonts/")))', plain], []), { encoding: 'utf8' }).stdout.trim();
     check('DOCX: the toggle turns embedding off', n === '0', n);
-  } else lines.push('SKIP  DOCX font embedding (no TrueType Thmanyah cuts on this machine)');
+  } else lines.push('SKIP  DOCX font embedding (no TrueType NJ-Font cuts on this machine)');
   // the embedding itself, on any TrueType font: the obfuscated part round-trips to the font bytes
   const probe = spawnSync(...py([path.join(REPO, 'engine', 'docx', 'embed_fonts.py'), '--selftest'], []), { encoding: 'utf8', env: { ...process.env, PYTHONUTF8: '1' } });
   check('DOCX embedding: ODTTF obfuscation round-trips (selftest)', probe.status === 0 && /PASS/.test(probe.stdout), (probe.stdout + probe.stderr).trim().slice(-200));

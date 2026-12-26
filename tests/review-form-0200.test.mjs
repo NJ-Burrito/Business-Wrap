@@ -1,9 +1,9 @@
 // 0.20.0 · the review-notes form: page 2 of the SRS type, after the cover and before the document control (`doc.reviewForm`, one A4 page a reviewer fills by hand).
 //   1. the registry validator accepts the SRS type with the form (both editions, same shape) and refuses a malformed one
 //   2. HTML: the form comes after the cover and before «Document control», carries every approved string, 12 numbered rows, 3 tick boxes per row, the company column,
-//      reads the theme's own tokens (no hard-coded colour), uses «·» and never «←» (Thmanyah has no glyph for it), every string is editable at its /reviewForm pointer
+//      reads the theme's own tokens (no hard-coded colour), uses «·» and never «←» (NJ-Font has no glyph for it), every string is editable at its /reviewForm pointer
 //   3. an edit at a form pointer applies (the edits contract needs no new op); `layout.hide: ['review']` removes the form and its CSS; a type without one prints no byte of it
-//   4. PDF (real Chrome): the form adds exactly one page, page 2 is the form, page 3 the document control, and no Type 3 / non-Thmanyah font is added
+//   4. PDF (real Chrome): the form adds exactly one page, page 2 is the form, page 3 the document control, and no Type 3 / non-NJ-Font font is added
 //   5. DOCX (python-docx): the form is in the file, before the document control, and the hidden form is not
 //   node tests/run.mjs review-form-0200
 import './_isolate.mjs';
@@ -106,7 +106,7 @@ try {
       check(`${ed}: PDF, the 12th row ends above the foot line (${geo.tick} < ${geo.foot} pt)`, geo.tick > 0 && geo.foot > geo.tick, JSON.stringify(geo));
       check(`${ed}: PDF, the form's text is set in the 16 / 12 / 10 pt scale only (${(geo.sizes || []).join(', ')})`, Array.isArray(geo.sizes) && geo.sizes.length > 0 && geo.sizes.every((z) => [16, 12, 10].includes(Math.round(z))), JSON.stringify(geo));
       const fonts = run('pdffonts', [f]).stdout || '';
-      check(`${ed}: PDF, no Type 3 font and no family but Thmanyah`, !/Type 3/.test(fonts) && fonts.split('\n').slice(2).filter(Boolean).every((l) => /Thmanyah/i.test(l)), fonts);
+      check(`${ed}: PDF, no Type 3 font and no family but NJ-Font`, !/Type 3/.test(fonts) && fonts.split('\n').slice(2).filter(Boolean).every((l) => /\bNJ ?(Sans|Serif)/i.test(l)), fonts);
       if (ed === 'ar' || ed === 'en') { const png = path.join(tmp, `${ed}-p2`); run('pdftoppm', ['-r', '80', '-f', '2', '-l', '2', '-png', f, png]); check(`${ed}: PDF, page 2 renders to an image`, fs.readdirSync(tmp).some((n) => n.startsWith(`${ed}-p2`) && n.endsWith('.png'))); }
     }
     const d1 = path.join(tmp, `${ed}.docx`), d2 = path.join(tmp, `${ed}-hidden.docx`);

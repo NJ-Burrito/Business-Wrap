@@ -18,7 +18,7 @@
 
 The brand is the tool's only: it never appears in a document output (PDF, DOCX, print, edits JSON, design pack, Save-HTML export). Documents keep their own design pack.
 
-Rebuild everything (local Thmanyah files needed for the wordmark and the PNGs):
+Rebuild everything (the NJ-Font files in fonts/nj-fonts draw the wordmark and the PNGs):
 
 ```
 python brand/v3/tools/build_tokens_v3.py palette/tokens.json brand/v3

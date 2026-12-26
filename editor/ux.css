@@ -53,8 +53,8 @@
 .xpl-dock svg { display: block; width: 100%; height: auto; }
 .xpl .xb { padding: 10px 16px 14px; }
 .xpl .xt { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.xpl .xt b { font: 800 15px/1.3 'Thmanyah Sans', system-ui, sans-serif; color: var(--navy); }
-.xpl .xt kbd { font: 700 11.5px/1 'Thmanyah Sans', system-ui, sans-serif; padding: 3px 7px; border-radius: 6px; background: var(--wash-2); color: var(--panel-soft); box-shadow: 0 0 0 1px var(--panel-line); white-space: nowrap; direction: ltr; }
+.xpl .xt b { font: 800 15px/1.3 'NJ Sans', system-ui, sans-serif; color: var(--navy); }
+.xpl .xt kbd { font: 700 11.5px/1 'NJ Sans', system-ui, sans-serif; padding: 3px 7px; border-radius: 6px; background: var(--wash-2); color: var(--panel-soft); box-shadow: 0 0 0 1px var(--panel-line); white-space: nowrap; direction: ltr; }
 .xpl p { margin: 6px 0 0; color: var(--panel-soft); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; line-clamp: 5; overflow: hidden; }
 .xpl p.open { -webkit-line-clamp: unset; line-clamp: unset; display: block; }
 .xpl .xm { all: unset; box-sizing: border-box; margin-top: 4px; cursor: pointer; color: var(--bw-accent-strong, var(--bw-primary)); font-weight: 800; font-size: 12.5px; border-radius: 6px; padding: 2px 4px; }
@@ -72,7 +72,7 @@
 .xpl-dock svg .tray { fill: var(--bw-primary); opacity: .85; }
 .xpl-dock svg .track { fill: var(--bw-rule-strong); }
 .xpl-dock svg .knob { fill: var(--bw-accent); }
-.xpl-dock svg .glyph { font: 800 30px 'Thmanyah Sans', system-ui, sans-serif; fill: var(--bw-primary); }
+.xpl-dock svg .glyph { font: 800 30px 'NJ Sans', system-ui, sans-serif; fill: var(--bw-primary); }
 .xpl-dock svg :is(.arc, .wire, .dirarrow, .guide, .cut, .tip, .turn) { fill: none; stroke: var(--bw-accent); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .xpl-dock svg .guide, .xpl-dock svg .cut { stroke-dasharray: 4 3; }
 .xpl-dock svg .lens circle { fill: color-mix(in srgb, var(--bw-surface) 40%, transparent); stroke: var(--bw-primary); stroke-width: 2.4; }
@@ -148,7 +148,7 @@
 .xpl-dock svg .scroll { animation: x-scroll 3s linear infinite; }
 @keyframes x-scroll { from { translate: 0 0; } to { translate: 0 -84px; } }
 
-.xpl-dock svg .fnt { font-family: 'Thmanyah Serif Display', serif; }
+.xpl-dock svg .fnt { font-family: 'NJ Serif Display', serif; }
 .xpl-dock svg .slide { animation: x-slide 2.4s var(--e-move) infinite; }
 @keyframes x-slide { 0%, 15% { translate: 0 0; } 55%, 85% { translate: 52px 0; } 100% { translate: 0 0; } }
 .xpl-dock svg .chip { animation: x-chip 3s steps(1) infinite; fill: var(--bw-primary); }
@@ -247,7 +247,7 @@
 .xpl-dock[hidden] { display: none; }
 .xpl-dock .xd-h { display: flex; align-items: center; gap: 8px; block-size: 48px; padding-inline: 14px 8px; position: sticky; top: 0; z-index: 1; background: var(--panel); box-shadow: 0 1px 0 var(--panel-line); }
 .xpl-dock .xd-h .i { inline-size: 18px; block-size: 18px; display: inline-flex; color: var(--bw-primary); }
-.xpl-dock .xd-w { flex: 1; font: 800 15px/1.2 'Thmanyah Sans', system-ui, sans-serif; color: var(--navy); }
+.xpl-dock .xd-w { flex: 1; font: 800 15px/1.2 'NJ Sans', system-ui, sans-serif; color: var(--navy); }
 .xpl-dock .xd-x { all: unset; box-sizing: border-box; inline-size: 32px; block-size: 32px; display: inline-flex; align-items: center; justify-content: center; border-radius: 10px; cursor: pointer; color: var(--panel-soft); }
 .xpl-dock .xd-x .ic { inline-size: 16px; block-size: 16px; }
 .xpl-dock .xd-x:hover { background: var(--wash-2); color: var(--navy); }

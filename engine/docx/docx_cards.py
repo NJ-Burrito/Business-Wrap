@@ -82,8 +82,8 @@ def label_bar(document, text, font, roles):
     card_paragraph(p, roles, edges=(), start_edge='right' if LOCALE == 'ar' else 'left', fill=False)
     return p
 
-def thmanyah_only(document, font):
-    """Thmanyah only, in Word too: the template's defaults (theme fonts: Calibri, Cambria Math for equations) would draw every space and
+def house_only(document, font):
+    """House faces only, in Word too: the template's defaults (theme fonts: Calibri, Cambria Math for equations) would draw every space and
     paragraph mark that carries no run font in Calibri, Cambria Math or Arial. docDefaults, every style and the equation font name the
     document font instead, so the exported PDF holds no other face (UAT: Word font line)."""
     styles_el = document.styles.element

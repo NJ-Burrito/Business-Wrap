@@ -27,12 +27,12 @@ import theme as theme_mod
 import model_docx as MD
 import cover_design as CD
 import docx_review as RV
-DEFAULT_BODY_FONT = 'thmanyah serif text'
+DEFAULT_BODY_FONT = 'NJ Serif Text'
 HANDLED_KINDS = frozenset({'prose', 'subhead', 'table', 'figure', 'diagram', 'stories', 'gap', 'shots'})
 from docx_text import (ARABIC, LATIN_DIGIT, OPENERS, split_by_script, set_para_bidi, LRI, PDI, RLM, _TRAILING_CLOSERS, _CLOSER_MATE, add_script_runs)
 from docx_tables import (CRITERIA_IND_TWIPS, CRITERIA_HANG_TWIPS, CRITERIA_AFTER_PT, new_criteria_num_id, add_numbered_list_cell, BLANK_CELLS, _keeps_empty, _is_blank, apply_render_table_rules, fit_columns, add_table, keep_header_with_next, GROUPABLE_ROWS, keep_headed_table, KEEP_ROWS, keep_rows_together)
 from docx_figures import (rasterize_svg, open_landscape_section, close_landscape_section, add_figure, REPO_ROOT, add_gap_block, SHOT_RATIOS, SHOT_LABEL, add_shot_frame, add_shots_block)
-from docx_cards import (_PPR_AFTER_BDR, _hex, _font_el, card_paragraph, is_shape_label, card_gap, label_bar, thmanyah_only)
+from docx_cards import (_PPR_AFTER_BDR, _hex, _font_el, card_paragraph, is_shape_label, card_gap, label_bar, house_only)
 from docx_stories import (_TAKEN_STORY_NOS, is_ac_label, add_stories)
 from docx_front import (add_control_front_matter, CONTENTS_TABLE_TAG, contents_rows, add_contents_table, TOC_INSTR, TOC_STYLE_IDS, TOC_ENTRY_PT, TOC_ENTRY_AFTER_PT, add_toc_field, refresh_fields, embed_fonts, theme_logos)
 from docx_overlays import (_OV_SEQ, _ov_image, anchored_picture, _ov_host, place_overlays, anchor_overlays)
@@ -100,7 +100,7 @@ def build(doc_json: Path, out_docx: Path, logo: Path | None, font: str, workdir:
     compact = bool(cv and cv['design'] == 'compact' and 'cover' not in hide)
     one_section = compact or 'cover' in hide  # 0.19.0: no cover page (compact, or a hidden cover): the body starts in the first section, no empty leading page
     theme_mod.apply_style_scale(document, roles, font)
-    thmanyah_only(document, F['body'])
+    house_only(document, F['body'])
     if toc:
         theme_mod.apply_cs_font_to_styles(document, font)
     counters = {'table_block': 0, 'figure': 0, 'stories_block': 0, 'prose_block': 0, 'subhead_block': 0}

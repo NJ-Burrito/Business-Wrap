@@ -268,7 +268,7 @@ try {
     const pdf = path.join(tmp, `s-${l}.pdf`);
     await exportPdf(doc, { locale: l, theme, pdfPath: pdf, browser });
     const ptxt = flat(spawnSync(bin, ['-enc', 'UTF-8', pdf, '-'], { encoding: 'utf8' }).stdout || '');
-    if (l === 'ar' && !HAVE_FONTS) check('ar: PDF text — skipped, the Thmanyah faces are not installed here so pdftotext cannot read Arabic (HTML and DOCX above cover it)', true);
+    if (l === 'ar' && !HAVE_FONTS) check('ar: PDF text — skipped, the NJ-Font faces are not installed here so pdftotext cannot read Arabic (HTML and DOCX above cover it)', true);
     else check(`${l}: PDF text carries the labels, the 2 + 7 columns and the output table`, ptxt.length > 500 && miss(ptxt, want, l === 'ar').length === 0, miss(ptxt, want, l === 'ar').join(' | ') || `len ${ptxt.length}`);
   }
   check('no page errors in the whole run', !errors.length, errors.join(' | '));

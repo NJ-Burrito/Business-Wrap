@@ -81,7 +81,7 @@ try {
     const fonts = spawnSync(tool('pdffonts'), [pdf], { encoding: 'utf8' }).stdout || '';
     const txt = spawnSync(tool('pdftotext'), ['-enc', 'UTF-8', pdf, '-'], { encoding: 'utf8' }).stdout || '';
     const faces = fonts.split('\n').slice(2).filter(Boolean);
-    check('D3 PDF (Arabic): Thmanyah only, TrueType, the people named, no edits word', faces.length > 0 && faces.every((l) => /thmanyah/i.test(l) && /TrueType/.test(l)) && txt.includes('Alaa') && !/تعديل/.test(txt), fonts + txt.slice(0, 200));
+    check('D3 PDF (Arabic): NJ-Font only, TrueType, the people named, no edits word', faces.length > 0 && faces.every((l) => /\bNJ ?(Sans|Serif)/i.test(l) && /TrueType/.test(l)) && txt.includes('Alaa') && !/تعديل/.test(txt), fonts + txt.slice(0, 200));
   }
 
   // ── D1 performance, through the real editor ─────────────────────────────────────────────────────

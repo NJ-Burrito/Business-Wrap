@@ -2,7 +2,7 @@
  * Shown while there is a text range (or a caret) inside an editable leaf. Every tool is ONE op: the leaf is replaced
  * by its rich form ({text, marks, style}, engine/edits.mjs markLeaf / styleLeaf); typing keeps the marks (setText
  * rebases them). The range is remembered as character offsets of the leaf's words, so a toolbar click (which moves
- * the focus) still knows what was selected. Fonts: the Thmanyah families only. */
+ * the focus) still knows what was selected. Fonts: the NJ families only. */
 const W2F = { at: null }; // {path, ed, start, end}
 
 /** The page draws a leaf through polish() (Arabic diacritics, tatweel and stray spaces are dropped), so its DOM text is not the

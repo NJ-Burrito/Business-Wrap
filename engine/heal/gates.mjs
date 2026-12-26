@@ -48,17 +48,18 @@ const popplerTool = (name) => {
   const exe = dir && path.join(dir, process.platform === 'win32' ? `${name}.exe` : name);
   return exe && fs.existsSync(exe) ? exe : name;
 };
-/** render: every font in the PDF is Thmanyah (or a face the document chose), none is Type 3, none is Cairo, no watermark text. */
+/** render: every font in the PDF is NJ-Font (or a face the document chose), none is Type 3, none is Cairo, no watermark text. */
 export function gateRender(pdf, { allow = [] } = {}) {
   const r = spawnSync(popplerTool('pdffonts'), [pdf], { encoding: 'utf8' });
   if (r.error || r.status !== 0) return { stage: 'render', verdict: 'SKIP', problems: [], why: 'pdffonts (poppler) is not available' };
   const rows = r.stdout.split('\n').slice(2).filter((l) => l.trim());
   const p = [];
   for (const l of rows) {
-    const name = l.split(/\s+/)[0].replace(/^[A-Z]{6}\+/, '');
+    // a face name may hold spaces («NJ Serif Display Bold»): it ends where the type column starts
+    const name = l.split(/\s+(?=(?:CID )?(?:TrueType|Type \d))/)[0].replace(/^[A-Z]{6}\+/, '');
     if (/Type 3/.test(l)) p.push(`Type 3 font: ${name}`);
     if (/cairo/i.test(name)) p.push(`Cairo font: ${name}`);
-    if (!/thmanyah/i.test(name) && !allow.some((a) => name.toLowerCase().includes(a.toLowerCase().replace(/\s+/g, '')))) p.push(`not a Thmanyah face: ${name}`);
+    if (!/^([A-Z]{6}\+)?NJ[ -]?(Sans|Serif[ -]?(Text|Display))/i.test(name) && !allow.some((a) => name.toLowerCase().includes(a.toLowerCase().replace(/\s+/g, '')))) p.push(`not an NJ face: ${name}`);
   }
   const t = spawnSync(popplerTool('pdftotext'), ['-enc', 'UTF-8', pdf, '-'], { encoding: 'utf8' });
   if (!t.error && /bw-watermark/i.test(t.stdout || '')) p.push('watermark text found in the PDF');

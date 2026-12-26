@@ -9,8 +9,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { renderDocument, safeSvg } from './render.mjs';
-import { fontFaceCss, localFontCss } from './fonts.mjs';
+import { renderDocument, safeSvg, designTheme, njFonts } from './render.mjs';
+import { fontFaceCss, bundledFontCss } from './fonts.mjs';
 import { i18n, loadTheme, fontsFor, REPO } from './export.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -119,7 +119,7 @@ function editorScript(extDir) {
 ${strip(read(path.join(HERE, 'cells.mjs')))}\n${strip(read(path.join(HERE, 'diagram.mjs')))}\n${strip(read(path.join(HERE, 'render.mjs')))}\n${strip(read(path.join(HERE, 'fontinfo.mjs')))}\n${strip(read(path.join(HERE, 'ledger-v1.mjs')))}\n${strip(read(path.join(HERE, 'bulk.mjs')))}\nconst HV = (() => {\n${hv}\nreturn { parseModel, modelToDocument, processFigure, humanGraph, harvestToDocument, mergeToDocument };\n})();\n${['value-control.js', 'fonts.js', 'design-panel.js', 'editor.js', 'editor-design.js', 'editor-ui.js', 'editor-panels.js', 'editor-overlays.js', 'editor-events.js'].map((f) => read(path.join(REPO, 'editor', f))).join('\n')}\n${['diagram-ui.js', 'diagram-ui-canvas.js', 'diagram-ui-tools.js'].map((f) => read(path.join(REPO, 'editor', f))).join('\n')}\n${['shell-ux.js', 'views.js', 'explainers.js', 'xpl-art.js', 'print-center.js'].map((f) => read(path.join(REPO, 'editor', f))).join('\n')}\n${['update.js', 'settings.js'].map((f) => read(path.join(REPO, 'editor', f))).join('\n')}\n${extFiles(extDir, '.js').map(read).join('\n')}\nboot();\n})();`;
 }
 
-export function buildEditor({ inputs, out, set, themeFile, embedFonts = false, localFonts = false, watermarkDir = DEFAULT_WATERMARK_DIR, ui = 'ar', ops = {}, extDir = EXT_DIR, docTypes = false }) {
+export function buildEditor({ inputs, out, set, themeFile, embedFonts = false, bundledFonts = false, watermarkDir = DEFAULT_WATERMARK_DIR, ui = 'ar', ops = {}, extDir = EXT_DIR, docTypes = false }) {
   const theme = loadTheme(themeFile);
   const services = new Map();
   for (const f of docFiles(inputs)) {
@@ -132,10 +132,10 @@ export function buildEditor({ inputs, out, set, themeFile, embedFonts = false, l
     services.get(id).editions[ed] = { name: doc.control.title.split(/\s*[:—]\s+/).slice(1).join(': ') || doc.control.title, raw, hash: `sha256:${sha256hex(raw)}`, ops: ops[`${id}.${ed}`] || [] };
   }
   if (!services.size) throw new Error('no document JSON found');
-  const local = localFonts ? localFontCss() : null;
-  const { cuts, used } = local ? { cuts: [], used: local.families } : fontsFor(theme);
-  const fontCss = local ? local.css : fontFaceCss(cuts, { embed: embedFonts });
-  const html = editorHtml({ services: [...services.values()], setId: set || [...services.keys()].join('+'), ui, theme, fontCss, fontFamilies: local ? local.families : [...new Set(cuts.map((c) => c.family))], wm: watermarkImages(watermarkDir), extDir, docTypes });
+  const bundled = bundledFonts ? bundledFontCss() : null;
+  const { cuts, used } = bundled ? { cuts: [], used: bundled.families } : fontsFor(theme);
+  const fontCss = bundled ? bundled.css : fontFaceCss(cuts, { embed: embedFonts });
+  const html = editorHtml({ services: [...services.values()], setId: set || [...services.keys()].join('+'), ui, theme, fontCss, fontFamilies: bundled ? bundled.families : [...new Set(cuts.map((c) => c.family))], wm: watermarkImages(watermarkDir), extDir, docTypes, fontsInStyleOnly: !!bundled });
   fs.mkdirSync(path.dirname(out), { recursive: true });
   fs.writeFileSync(out, html, 'utf8');
   return { out, services: [...services.keys()], watermark: watermarkImages(watermarkDir).length, fonts: used.length, bytes: Buffer.byteLength(html) };
@@ -148,12 +148,12 @@ export function aboutInfo() {
   const date = /(\d{4}-\d{2}-\d{2})/.exec(cl.split('\n').find((l) => l.startsWith(`## [${pkg.version}]`)) || '')?.[1] || '';
   return {
     name: 'Business-Wrap', version: pkg.version, date, repo: pkg.homepage, license: 'MIT',
-    credits: ['Thmanyah (ثمانية)', 'Lucide icons (ISC)', 'Playwright', 'Model Context Protocol SDK'],
+    credits: ['NJ-Font (OFL-1.1)', 'Lucide icons (ISC)', 'Playwright', 'Model Context Protocol SDK'],
   };
 }
 
 /** One editor HTML from services already in hand (documents + their stored edits, history and comments). */
-function editorHtml({ services, setId, ui = 'ar', theme, fontCss, fontFamilies, wm = [], extDir = EXT_DIR, carry = {}, docTypes = false }) {
+function editorHtml({ services, setId, ui = 'ar', theme, fontCss, fontFamilies, wm = [], extDir = EXT_DIR, carry = {}, docTypes = false, fontsInStyleOnly = false }) {
   const I = i18n();
   // shell UX strings (0.10.0): ux.*, view.*, explain.* live in their own file and join the UI table here
   const UX = JSON.parse(read(path.join(REPO, 'editor', 'ux-i18n.json')));
@@ -187,7 +187,8 @@ function editorHtml({ services, setId, ui = 'ar', theme, fontCss, fontFamilies, 
     services,
     theme,
     i18n: I,
-    fontCss,
+    // the bundled faces are ~1 MB of base64: they live once, in <style id="bw-fonts">, and the editor reads them from there
+    fontCss: fontsInStyleOnly ? '' : fontCss,
     fontFamilies,
     uiCss: brandCss() + read(path.join(REPO, 'editor', 'ui.css')) + read(path.join(REPO, 'editor', 'design.css')) + read(path.join(REPO, 'editor', 'ux.css')) + read(path.join(REPO, 'editor', 'settings.css')) + read(path.join(REPO, 'editor', 'print-center.css')) + iconCss() + read(path.join(REPO, 'editor', 'chrome.css')) + extFiles(extDir, '.css').map(read).join(''),
     csp,
@@ -221,10 +222,18 @@ export function rewrapEditorHtml(html) { // throws FormatError (file untouched o
   if (!Array.isArray(d.services) || !d.services.length || (d.version === installedNotes().version && d.format === FORMAT)) return html;
   d = migrateData(d).data; // the ordered chain; a newer file or a failing step throws FormatError, nothing is rebuilt
   const base = loadTheme();
-  const theme = d.theme ? { ...base, ...d.theme, vars: { ...base.vars, ...(d.theme.vars || {}) } } : base;
+  const theme = designTheme(d.theme ? { ...base, ...d.theme, vars: { ...base.vars, ...(d.theme.vars || {}) } } : base);
   let wm = [];
   try { const w = /<script type="application\/json" id="bw-watermark-data">([\s\S]*?)<\/script>/.exec(html); if (w) wm = JSON.parse(w[1]); } catch { /* none */ }
   let { fontCss, fontFamilies } = d;
+  if (fontCss === '') fontCss = /<style id="bw-fonts">\n?([\s\S]*?)\n?<\/style>/.exec(html)?.[1] ?? '';
+  // a file saved with the old default faces gets the bundled ones; faces of any other family travel as they are
+  const LEGACY_FACE = /@font-face\s*\{[^}]*thmanyah[^}]*\}\s*/gi;
+  if (typeof fontCss === 'string' && LEGACY_FACE.test(fontCss)) {
+    const b = bundledFontCss();
+    fontCss = `${fontCss.replace(LEGACY_FACE, '')}${b.css}`;
+    fontFamilies = [...new Set([...(fontFamilies || []).map(njFonts), ...b.families])];
+  }
   if (typeof fontCss !== 'string') { const cuts = fontsFor(theme).cuts; fontCss = fontFaceCss(cuts, {}); fontFamilies = [...new Set(cuts.map((c) => c.family))]; }
   // every key this build does not make itself travels as is: the provenance (bwlog mark, prov log, contributors, lock) and
   // anything a later extension adds; a file re-wrapped without them would read as «stripped» (0.13.1 final pass, item 1)

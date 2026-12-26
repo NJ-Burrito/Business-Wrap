@@ -79,8 +79,8 @@ function indexHtml(index) {
 <style>
 :root{color-scheme:light dark;--ink:#16243d;--bg:#fbf8f1;--line:#d9cfb8;--gold:#9a7a2c;--bad:#a33a2a}
 @media (prefers-color-scheme:dark){:root{--ink:#e8ecf4;--bg:#101a2e;--line:#2c3a56;--gold:#d8b45c;--bad:#ff9a85}}
-body{font:16px/1.7 "Thmanyah Sans","Thmanyah Serif Text",sans-serif;color:var(--ink);background:var(--bg);margin:0;padding:2rem 1rem}
-main{max-width:52rem;margin:auto}h1{font:700 1.8rem "Thmanyah Serif Display","Thmanyah Sans",serif;margin:0 0 .25rem}
+body{font:16px/1.7 "NJ Sans","NJ Serif Text",sans-serif;color:var(--ink);background:var(--bg);margin:0;padding:2rem 1rem}
+main{max-width:52rem;margin:auto}h1{font:700 1.8rem "NJ Serif Display","NJ Sans",serif;margin:0 0 .25rem}
 .m{color:var(--gold)}.d{border-top:1px solid var(--line);padding:.75rem 0}.d h2{font-size:1.1rem;margin:.2rem 0}.n{color:var(--gold);font-variant-numeric:tabular-nums}
 .s{font-size:.8rem;font-weight:400;color:var(--gold);margin-inline-start:.5rem}.partial .s,.failed .s{color:var(--bad)}ul{margin:.3rem 0;padding-inline-start:1.2rem}a{color:inherit}.e{color:var(--bad)}
 </style></head><body><main>

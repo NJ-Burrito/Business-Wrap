@@ -191,13 +191,13 @@ Every type opens with a first page built for its purpose. The thumbnail on the s
 
 ## 🔤 Fonts
 
-🎯 Documents use the Thmanyah families. **Cairo is banned**, also as a fallback.
+🎯 Documents use NJ-Font. **Cairo is banned**, also as a fallback.
 
 🏠 **Your own copy wins:** `BW_FONT_DIR`, `.local/config.json`, then the system font folder.
 
 🎁 **No copy on this machine?** A bundled fallback in `fonts/nj-fonts/` is used, so the PDF prints right out of the box.
 
-⚖️ `fonts/nj-fonts/` is under the Thmanyah licence, **not** MIT. Details: [fonts/README.md](fonts/README.md).
+⚖️ `fonts/nj-fonts/` is under the SIL Open Font License 1.1, **not** MIT. Details: [fonts/README.md](fonts/README.md).
 
 ## 🔒 Is it safe?
 
@@ -262,7 +262,7 @@ Not unless you ask twice: `submit: true` in the config and `--yes-file-real-requ
 <details>
 <summary>🔤 Which fonts can I use?</summary>
 
-Thmanyah by default: your own copy wins, and a bundled fallback (under the Thmanyah licence, not MIT) makes the PDF right out of the box. Any font on your computer, or a file you upload, also works; its licence is your responsibility.
+NJ-Font by default: it is bundled (under the OFL, not MIT), so the PDF is right out of the box. Any font on your computer, or a file you upload, also works; its licence is your responsibility.
 
 </details>
 
@@ -298,7 +298,7 @@ Tested on Windows 11 with Node 24 and Chrome. It needs Node 20+, Google Chrome (
 
 🔌 **MCP server only** (any MCP client, stdio, local; 0.22.0 from the GitHub tag; npm still serves 0.12.0):
 ```
-claude mcp add business-wrap -- npx -y -p github:NJ-Burrito/Business-Wrap#v0.27.1 business-wrap-mcp
+claude mcp add business-wrap -- npx -y -p github:NJ-Burrito/Business-Wrap#v0.28.0 business-wrap-mcp
 ```
 
 💻 **From source:** `git clone https://github.com/NJ-Burrito/Business-Wrap`, then the [Start in 3 steps](#-start-in-3-steps).
@@ -563,7 +563,7 @@ git config core.hooksPath .githooks
 | `samples/event-permit/` | the anonymised sample service, AR + EN |
 | `tests/` | one suite per area, all run by `npm test` |
 | `design/`, `palette/`, `typography/` | design packs and DTCG tokens with their gates |
-| `fonts/` | the font manifest and the bundled Thmanyah fallback (`fonts/nj-fonts/`, its own licence) |
+| `fonts/` | the font manifest and the bundled NJ-Font files (`fonts/nj-fonts/`, OFL-1.1) |
 | `security/` | the gate that keeps client content and secrets out |
 | `docs/` | guide, architecture, decisions, roadmap, privacy, glossary |
 
@@ -579,6 +579,6 @@ every edit, save, export, sign, lock and unlock is an entry in a hash-chained, s
 ## 🌐 More from NJ
 👤 By Nader Alzghoul (NJ-Burrito): [Portfolio](https://nj-burrito.github.io/) · [LinkedIn](https://www.linkedin.com/in/nader-alzghoul) · [GitHub](https://github.com/NJ-Burrito) <!-- bw-allow:bw-denylist (author credit, SEO brief seo1104) -->
 
-[Portfolio](https://nj-burrito.github.io/) · [NJ-Kit](https://nj-burrito.github.io/NJ-Kit/) · [QA-Wrap](https://nj-burrito.github.io/QA-Wrap/) · [Profile-Wrap](https://nj-burrito.github.io/Profile-Wrap/) · [NJ-Whip](https://nj-burrito.github.io/NJ-Whip/) · [NJ-Flush](https://nj-burrito.github.io/NJ-Flush/) (free Windows RAM cleaner) · [NJ-Sort](https://nj-burrito.github.io/NJ-Sort/) (keeps Windows desktop icons in place) · [NJ-Wallpaper](https://nj-burrito.github.io/NJ-Wallpaper/) (a light live wallpaper for Windows) · [Open Camera](https://nj-burrito.github.io/Open-Camera/) (webcam effects for Windows) · [NJ-Font](https://nj-burrito.github.io/NJ-Font/) (free Arabic and Latin fonts) · [Story-Wrap](https://nj-burrito.github.io/story-wrap/) · [GitHub](https://github.com/NJ-Burrito)
+[Portfolio](https://nj-burrito.github.io/) · [NJ-Kit](https://nj-burrito.github.io/NJ-Kit/) · [QA-Wrap](https://nj-burrito.github.io/QA-Wrap/) · [Profile-Wrap](https://nj-burrito.github.io/Profile-Wrap/) · [NJ-Whip](https://nj-burrito.github.io/NJ-Whip/) · [NJ-Flush](https://nj-burrito.github.io/NJ-Flush/) (free Windows RAM cleaner) · [NJ-Sort](https://nj-burrito.github.io/NJ-Sort/) (keeps Windows desktop icons in place) · [NJ-Wallpaper](https://nj-burrito.github.io/NJ-Wallpaper/) (a light live wallpaper for Windows) · [NJ-Camera](https://nj-burrito.github.io/NJ-Camera/) (webcam effects for Windows) · [NJ-Font](https://nj-burrito.github.io/NJ-Font/) (free Arabic and Latin fonts) · [Story-Wrap](https://nj-burrito.github.io/story-wrap/) · [GitHub](https://github.com/NJ-Burrito)
 
 ⚖️ [MIT](LICENSE) · [NOTICE.md](NOTICE.md) (fonts) · [fonts/README.md](fonts/README.md)

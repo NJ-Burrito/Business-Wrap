@@ -204,9 +204,9 @@ def main(src, out):
 
     STATIC = """  --bw-glass-alpha: 0.94;
   --bw-hair: rgba(250,250,249,.14);
-  --bw-font-display: "Thmanyah Serif Display", "Thmanyah Serif Text", serif;
-  --bw-font-text: "Thmanyah Serif Text", serif;
-  --bw-font-ui: "Thmanyah Sans", system-ui, sans-serif;
+  --bw-font-display: "NJ Serif Display", "NJ Serif Text", serif;
+  --bw-font-text: "NJ Serif Text", serif;
+  --bw-font-ui: "NJ Sans", system-ui, sans-serif;
   --bw-font-mono: ui-monospace, Consolas, monospace;
   --bw-weight-regular: 400;
   --bw-weight-medium: 500;

@@ -1,5 +1,5 @@
 // Import a DOCX, PDF or HTML as a new document (A2, 0.13.0): text → items → chapters / sections / prose / table blocks.
-// PDF: pdftotext -layout -enc UTF-8 (poppler or xpdf; never pymupdf for Arabic, house rule), the title from pdfinfo.
+// PDF: pdftotext -layout -enc UTF-8 (poppler when installed, else xpdf, which can lose Arabic chapters; never pymupdf for Arabic, house rule), the title from pdfinfo.
 // DOCX: engine/import/docx_items.py through uv (python-docx). HTML: h1–h6 / p / li / table read here.
 // Headings come from Heading styles or tags, or a numbering pattern ("2", "2.1", "٢.١", glued "2.1وصف" as pdftotext gives it).
 // The title is the document's own: its metadata title, its control-table «عنوان الوثيقة» row, its Title paragraph, else its
@@ -14,6 +14,7 @@ import { fileURLToPath } from 'node:url';
 import { py } from '../py.mjs';
 import { pyEnv } from '../platform.mjs';
 import { onShortCopy } from './safe.mjs';
+import { popplerBin } from '../harvest/previous.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const latin = (s) => s.replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x660));
@@ -29,7 +30,7 @@ const TITLE_ROW = /^(عنوان الوثيقة|document title|title)$/i;
 /** pdftotext's UTF-8 text. BW_PDFTOTEXT names the binary. */
 export function pdfText(file) {
   // read through a short ASCII-named temp copy: a long Arabic path under a long temp folder made pdftotext fail with "I/O Error" (0.16.3)
-  const r = onShortCopy(file, (short) => spawnSync(process.env.BW_PDFTOTEXT || 'pdftotext', ['-layout', '-enc', 'UTF-8', short, '-'], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, windowsHide: true }));
+  const r = onShortCopy(file, (short) => spawnSync(process.env.BW_PDFTOTEXT || popplerBin('pdftotext'), ['-layout', '-enc', 'UTF-8', short, '-'], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, windowsHide: true }));
   if (r.status !== 0) throw new Error(`pdftotext failed: ${(r.stderr || r.error?.message || '').slice(0, 200)}`);
   return r.stdout;
 }

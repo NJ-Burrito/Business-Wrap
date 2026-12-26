@@ -1,5 +1,5 @@
 /* Business-Wrap editor — the font picker: a searchable list (type to filter, arrow keys, A→Z) in three
- * sections: the project's fonts (Thmanyah, the default), the fonts installed on this computer (Local Font
+ * sections: the project's fonts (NJ-Font, the default), the fonts installed on this computer (Local Font
  * Access API, asked on a button press) and fonts uploaded into this document (@font-face from a data URI,
  * saved in doc.design.fontFaces). The choice is saved in the document (doc.design.fonts) through an op,
  * so the edits JSON, undo, the PDF and the DOCX all carry it.
@@ -172,7 +172,7 @@ const FONTS = {
     if (FONTS.local || !('queryLocalFonts' in window) || !navigator.permissions) return;
     try { if ((await navigator.permissions.query({ name: 'local-fonts' })).state === 'granted') await FONTS.loadLocal(null, true); } catch { /* the permission name is unknown here: wait for the button */ }
   },
-  /** «نوع الخط» on the format bars: Thmanyah first, then the outside fonts added to this document (with «add»), then this
+  /** «نوع الخط» on the format bars: NJ first, then the outside fonts added to this document (with «add»), then this
    *  computer's fonts only on request, so the list stays short. Resolves to a usable family, or '' when cancelled. */
   async pickRun(current, preview) {
     const ADD = '__bw_font_add__', MACHINE = '__bw_font_machine__';
@@ -181,7 +181,7 @@ const FONTS = {
       const up = FONTS.sort([...new Set(FONTS.uploaded().map((f) => f.family))]).filter((f) => !proj.includes(f));
       const machine = FONTS.local ? FONTS.local.map((x) => x.family).filter((f) => !proj.includes(f) && !up.includes(f)) : null;
       const groups = [
-        { group: t('w2.fontThmanyah'), options: proj },
+        { group: t('w2.fontHouse'), options: proj },
         { group: t('w2.fontOutside'), options: [...up, [ADD, t('w2.fontAdd')]] },
         { group: t('w2.fontMachine'), options: machine || [[MACHINE, t('w2.fontShowMachine')]] },
       ].filter((g) => g.options.length);

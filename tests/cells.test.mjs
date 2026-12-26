@@ -176,7 +176,7 @@ try {
   await run('cellClearFormat');
   b = await blk();
   check('Clear format resets font/size/colour/bold/fill/alignment and keeps the words', b.rows[0][0] === '1' && b.rows[1][1] === '5', JSON.stringify(b.rows[0][0]));
-  await page.evaluate(() => window.BW.EXT.cells.act.mark('color', '#c0392b')); await act('mark', 'size', 18); await act('mark', 'font', 'Thmanyah Sans');
+  await page.evaluate(() => window.BW.EXT.cells.act.mark('color', '#c0392b')); await act('mark', 'size', 18); await act('mark', 'font', 'NJ Sans');
   await run('cellClearValue');
   b = await blk();
   check('Clear value empties the text of the selected cells (and only those)', txt(b.rows[0][0]) === '' && txt(b.rows[1][1]) === '' && txt(b.rows[0][2]) === '3', JSON.stringify(b.rows[0]));

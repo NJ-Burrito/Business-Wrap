@@ -52,6 +52,7 @@ export function resolveFonts(manifest, extraDirs = []) {
   for (const [family, info] of Object.entries(manifest.families)) {
     if ((manifest.banned || []).some((b) => family.toLowerCase().includes(b.toLowerCase()))) continue;
     for (const [weight, label] of Object.entries(manifest.weights)) {
+      if (info.weights && !info.weights.includes(Number(weight))) continue;
       const ttf = pick(`${info.stem}-${label}.ttf`);
       const woff2 = pick(`${info.stem}-${label}.woff2`);
       const file = ttf || woff2;
@@ -77,21 +78,16 @@ export function fontFaceCss(cuts, { embed = false, families } = {}) {
 }
 
 /**
- * @font-face rules that name the installed system fonts only (src: local()), for the editor shipped
- * inside the skill: no path and no font bytes go into that file. Fonts must be installed in the OS
- * (fonts/README.md); a personal editor built with build-editor.mjs reads the configured font folder.
+ * @font-face rules carrying the bundled variable woff2 files as data URIs, for the editor shipped inside the
+ * skill and for re-wrapped old files: no machine path, and nothing depends on what the PC has installed.
  */
-export function localFontCss(manifest = loadManifest()) {
-  const banned = (manifest.banned || []).map((b) => b.toLowerCase());
-  const rules = [];
-  for (const [family, info] of Object.entries(manifest.families)) {
-    if (banned.some((b) => family.toLowerCase().includes(b))) continue;
-    for (const [weight, label] of Object.entries(manifest.weights)) {
-      const full = `${family.toLowerCase().replace(/\s+/g, ' ')} ${label}`;
-      rules.push(`@font-face{font-family:'${family}';font-style:normal;font-weight:${weight};font-display:swap;src:local('${info.stem}-${label}'),local('${full}');}`);
-    }
-  }
-  return { css: rules.join('\n'), families: Object.keys(manifest.families).filter((f) => !banned.some((b) => f.toLowerCase().includes(b))) };
+export function bundledFontCss() {
+  const faces = [['NJ Serif Text', 'NJSerifText', '300 700'], ['NJ Serif Display', 'NJSerifDisplay', '400 700'], ['NJ Sans', 'NJSans', '200 900']];
+  const css = faces.map(([family, stem, range]) => {
+    const b64 = fs.readFileSync(path.join(REPO, 'fonts', 'nj-fonts', `${stem}-Variable.woff2`)).toString('base64');
+    return `@font-face{font-family:'${family}';font-style:normal;font-weight:${range};font-display:swap;src:url(data:font/woff2;base64,${b64}) format('woff2');}`;
+  }).join('\n');
+  return { css, families: faces.map((f) => f[0]) };
 }
 
 /* ── fonts installed on this machine (the editor's «خطوط جهازك»), for the PDF and the DOCX ── */

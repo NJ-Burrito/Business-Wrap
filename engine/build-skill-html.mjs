@@ -1,7 +1,7 @@
 // Builds the editor that ships inside the skill: assets/editor/business-wrap.html.
 // It opens on a blank document (samples/blank), carries the anonymised sample (samples/event-permit),
-// and opens any document JSON through Import. Fonts are named, never embedded and never pathed
-// (src: local(), the installed system fonts), so the file holds no machine path and no font bytes.
+// and opens any document JSON through Import. The bundled NJ-Font woff2 files are embedded
+// as data URIs, so the file holds no machine path and does not depend on installed fonts.
 //
 //   node engine/build-skill-html.mjs           # write it
 //   node engine/build-skill-html.mjs --check   # exit 1 if the shipped file is stale
@@ -18,7 +18,7 @@ export function buildSkillHtml(out = SKILL_HTML) {
     inputs: [path.join(REPO, 'samples', 'blank'), path.join(REPO, 'samples', 'event-permit')],
     out,
     set: 'business-wrap',
-    localFonts: true,
+    bundledFonts: true,
     watermarkDir: path.join(REPO, 'editor', 'brand', 'watermark'),
     ui: 'ar',
     docTypes: true, // the start page's document types ride in <script id="bw-doctypes"> (contract C2), outside bw-data
@@ -38,5 +38,5 @@ if (check) {
   }
   console.log(`PASS  assets/editor/business-wrap.html is current (${(Buffer.byteLength(fresh) / 1024).toFixed(0)} KB, services=${r.services.join(',')})`);
 } else {
-  console.log(`skill-html  ${path.relative(REPO, r.out)}  services=${r.services.join(',')}  fonts=local()  ${(r.bytes / 1024).toFixed(0)} KB`);
+  console.log(`skill-html  ${path.relative(REPO, r.out)}  services=${r.services.join(',')}  fonts=bundled  ${(r.bytes / 1024).toFixed(0)} KB`);
 }

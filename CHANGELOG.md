@@ -10,6 +10,26 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follo
 
 ## [Unreleased]
 
+## [0.28.0] - 2026-12-26
+
+### ⚡ In 10 seconds / في عشر ثوان
+- Documents, the editor and the website now use NJ-Font, our own Arabic and Latin family. Your older documents open in it by themselves.
+- Arabic words without vowel marks copy and search whole from the exported PDF.
+
+<div dir="rtl">
+
+- الوثائق والمحرر والموقع تستخدم الآن خطوط NJ، عائلتنا الخاصة للعربية واللاتينية، ووثائقك السابقة تفتح بها تلقائياً.
+- الكلمات العربية غير المشكولة تُنسخ ويُبحث عنها كاملة في ملف PDF المصدَّر.
+
+</div>
+
+### Changed / تغيير
+- NJ-Font 1.1 (OFL-1.1) is now the house face and is bundled, the editor included; documents, design packs and saved files that name the previous families open and export in NJ-Font. Open Camera is linked as NJ-Camera. / صارت خطوط NJ 1.1 (رخصة OFL-1.1) خط الأداة وتشحن معها، بما في ذلك المحرر؛ والوثائق وحزم التصميم والملفات المحفوظة التي تسمي العائلات السابقة تفتح وتُصدَّر بخطوط NJ. وصار رابط Open Camera باسم NJ-Camera.
+
+### Fixed / إصلاح
+- Importing an Arabic PDF finds all its chapters when another `pdftotext` (such as the one in Git for Windows) comes before poppler. / استيراد ملف PDF عربي يجد فصوله كلها ولو سبق أداةَ poppler على الجهاز برنامجُ `pdftotext` آخر.
+- Arabic on the cover and the producer name in the header are no longer letter-spaced, and three long Arabic tool names in the ribbon are no longer cut off. / لم تعد أحرف العربية متباعدة في الغلاف واسم الجهة المعدّة، ولم تعد ثلاثة أسماء أدوات طويلة مقصوصة في الشريط.
+
 ## [0.27.1] - 2026-12-22
 
 ### ⚡ In 10 seconds / في عشر ثوان

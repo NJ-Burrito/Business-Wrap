@@ -52,7 +52,7 @@
   },
   "$defs": {
     "richLeaf": {
-      "description": "A text leaf with formatting (0.13.0, A26): marks [start, end, type, value?] over text; link = http/https/mailto, color = #rrggbb, font = a Thmanyah family, size = pt. Wherever a string leaf is allowed a rich leaf is too; engine/edits.mjs textOf() reads either.",
+      "description": "A text leaf with formatting (0.13.0, A26): marks [start, end, type, value?] over text; link = http/https/mailto, color = #rrggbb, font = an NJ family, size = pt. Wherever a string leaf is allowed a rich leaf is too; engine/edits.mjs textOf() reads either.",
       "type": "object",
       "required": ["text"],
       "properties": {
@@ -230,7 +230,7 @@
             },
             "fonts": {
               "type": "object",
-              "description": "This document's font choice over the design pack's: a project font (Thmanyah, the default), a font installed on the computer, or a family from fontFaces.",
+              "description": "This document's font choice over the design pack's: a project font (NJ-Font, the default), a font installed on the computer, or a family from fontFaces.",
               "properties": {
                 "text": {
                   "type": "string"

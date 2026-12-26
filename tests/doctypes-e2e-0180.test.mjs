@@ -37,7 +37,7 @@ const other = (l) => (l === 'ar' ? 'en' : 'ar');
 const skillSrc = fs.readFileSync(path.join(REPO, 'engine', 'build-skill-html.mjs'), 'utf8');
 check('engine/build-skill-html.mjs still builds with the registry (docTypes: true) from samples/blank + event-permit', /docTypes:\s*true/.test(skillSrc) && /'blank'/.test(skillSrc) && /'event-permit'/.test(skillSrc));
 const bundle = path.join(tmp, 'business-wrap.html');
-buildEditor({ inputs: [path.join(REPO, 'samples', 'blank'), path.join(REPO, 'samples', 'event-permit')], out: bundle, set: 'business-wrap', localFonts: true, watermarkDir: path.join(REPO, 'editor', 'brand', 'watermark'), ui: 'ar', docTypes: true });
+buildEditor({ inputs: [path.join(REPO, 'samples', 'blank'), path.join(REPO, 'samples', 'event-permit')], out: bundle, set: 'business-wrap', bundledFonts: true, watermarkDir: path.join(REPO, 'editor', 'brand', 'watermark'), ui: 'ar', docTypes: true });
 const html = fs.readFileSync(bundle, 'utf8');
 check('the bundle carries the registry payload (one bw-doctypes script) and the watermark image', (html.match(/<script type="application\/json" id="bw-doctypes">/g) || []).length === 1 && /bw-watermark/.test(html));
 

@@ -1,5 +1,5 @@
 // The editor shipped inside the skill (assets/editor/business-wrap.html):
-// current with the source, no machine path and no font bytes, opens from disk with no
+// current with the source, no machine path, the bundled fonts, opens from disk with no
 // console error on the blank document, offers the sample, and opens a document JSON at run time.
 import './_isolate.mjs';
 import fs from 'node:fs';
@@ -17,7 +17,7 @@ const chk = spawnSync(process.execPath, [path.join(REPO, 'engine', 'build-skill-
 ok('shipped file is current with the source', chk.status === 0, (chk.stdout || chk.stderr).trim());
 const html = fs.readFileSync(HTML, 'utf8');
 ok('no machine path', !/file:\/\/\/|[A-Za-z]:[\\/]+Users[\\/]/i.test(html));
-ok('no font bytes (local() only)', !/data:font\//.test(html) && /src:local\(/.test(html));
+ok('fonts are the bundled NJ files, never an installed one', /data:font\/woff2;base64,/.test(html) && !/src:local\(/.test(html));
 
 const browser = await chromium.launch(launchOptions());
 try {

@@ -5,7 +5,7 @@ from the v3 tokens and the v3 mark, so the media never drift from the brand file
 
 Colours come only from brand/v3/tokens-v3.css (light block for the paper pieces, the band ramp for the navy pieces).
 The mark is inlined from brand/v3/logo/mark-dark.svg (navy pieces) and mark.svg (paper pieces); the wordmark is
-real Thmanyah Serif Display text. Fonts are copied from fonts/nj-fonts (git-ignored copies).
+real NJ Serif Display text. Fonts are copied from fonts/nj-fonts (git-ignored copies).
 Storyboards: DESIGN j.1 (hero), j.2 (banner); motion tokens e.1 at 25 fps (e.6).
 """
 from __future__ import annotations
@@ -18,7 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 V3 = ROOT / "brand" / "v3"
 MOTION = V3 / "motion"
-FONTS = ROOT / "fonts" / "nj-fonts" / "thmanyah"
+FONTS = ROOT / "fonts" / "nj-fonts"
 HF = "0.8.144"
 
 
@@ -51,9 +51,9 @@ def font_face(fam: str, file: str, weight: int) -> str:
 
 
 FACES = {
-    "display": ("Thmanyah Serif Display", "thmanyahserifdisplay", "thmanyahserifdisplay-Bold.woff2", 700),
-    "sans5": ("Thmanyah Sans", "thmanyahsans", "thmanyahsans-Medium.woff2", 500),
-    "sans7": ("Thmanyah Sans", "thmanyahsans", "thmanyahsans-Bold.woff2", 700),
+    "display": ("NJ Serif Display", "NJSerifDisplay-Variable.woff2", 700),
+    "sans5": ("NJ Sans", "NJSans-Variable.woff2", 500),
+    "sans7": ("NJ Sans", "NJSans-Variable.woff2", 700),
 }
 
 
@@ -63,8 +63,8 @@ def project(slug: str, comp_id: str, w: int, h: int, dur: float, title: str, css
     (p / "assets" / "fonts").mkdir(parents=True, exist_ok=True)
     ff = []
     for f in faces:
-        fam, d, file, wt = FACES[f]
-        shutil.copy(FONTS / d / "woff2" / file, p / "assets" / "fonts" / file)
+        fam, file, wt = FACES[f]
+        shutil.copy(FONTS / file, p / "assets" / "fonts" / file)
         ff.append(font_face(fam, file, wt))
     used = sorted(set(re.findall(r"var\(--bw-([a-z0-9-]+)\)", css + body)))
     root = ";".join(f"--bw-{k}:{T[k]}" for k in used if k in T)
@@ -134,8 +134,8 @@ HERO_WORDS = {
 PAGE_WORDS = ("Statuses", "الحالات", "PDF", "DOCX")
 
 HERO_CSS = """
-#stage{position:relative;width:1280px;height:640px;overflow:hidden;background:var(--bw-bg);color:var(--bw-ink);font-family:"Thmanyah Sans",sans-serif}
-.cap-t{position:absolute;left:0;right:0;top:46px;text-align:center;font-family:"Thmanyah Serif Display",serif;font-weight:700;font-size:44px;line-height:1.25;color:var(--bw-ink);white-space:nowrap}
+#stage{position:relative;width:1280px;height:640px;overflow:hidden;background:var(--bw-bg);color:var(--bw-ink);font-family:"NJ Sans",sans-serif}
+.cap-t{position:absolute;left:0;right:0;top:46px;text-align:center;font-family:"NJ Serif Display",serif;font-weight:700;font-size:44px;line-height:1.25;color:var(--bw-ink);white-space:nowrap}
 .cap-t .ph{position:relative;display:inline-block}
 .rl{position:absolute;left:0;right:0;bottom:-2px;height:4px;border-radius:2px;background:var(--bw-accent-rule)}
 .cover{position:absolute;top:196px;width:200px;height:272px;border-radius:4px;background:var(--bw-surface);box-shadow:0 0 0 1px var(--bw-line),var(--bw-shadow-2);overflow:hidden}
@@ -311,7 +311,7 @@ def icon(name: str) -> str:
 
 
 def wordmark() -> str:
-    """WP1's outlined wordmark (Thmanyah Serif Display 700) with its gold rule under «Wrap» (class .rule)."""
+    """WP1's outlined wordmark (NJ Serif Display 700) with its gold rule under «Wrap» (class .rule)."""
     svg = (V3 / "logo" / "wordmark-en-dark.svg").read_text(encoding="utf-8")
     svg = re.sub(r"<title>.*?</title>", "", svg)
     return re.sub(r'\s(width|height)="\d+"', "", svg, count=2)

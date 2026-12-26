@@ -51,7 +51,7 @@ function resumeAfterUpdate(d) {
   const ur = host.attachShadow({ mode: 'open' });
   ur.innerHTML = `<style>
 /* brand v3 roles; the notice renders outside the editor's shadow root, so each role carries its value as the fallback (light here, dark below) */
-:host{all:initial;font:500 14px/1.5 'Thmanyah Sans',system-ui,sans-serif;color:var(--bw-ink,#1b1813);
+:host{all:initial;font:500 14px/1.5 'NJ Sans',system-ui,sans-serif;color:var(--bw-ink,#1b1813);
   --navy:var(--bw-primary,#003c7a);--navy-hover:var(--bw-primary-hover,#002d5c);--on-navy:var(--bw-on-primary,#ffffff);--deep:var(--bw-band,#001e3d);--gold:var(--bw-accent,#be9a41);--gold-deep:var(--bw-accent-strong,#5f4d21);
   --paper:var(--bw-surface,#ffffff);--line:var(--bw-rule-strong,#d5cfc3);--soft:var(--bw-ink-muted,#544c3b);--wash:var(--bw-primary-soft,#e1eaf4);--focus:var(--bw-focus,#005fc2);
   --ok:var(--bw-success,#16644e);--bad:var(--bw-signal,#a81a1f);--e-out:var(--bw-ease-out,cubic-bezier(.22,1,.36,1));--e-move:var(--bw-ease-in-out,cubic-bezier(.65,0,.35,1));--e-spring:var(--bw-ease-spring,cubic-bezier(.34,1.36,.64,1))}
@@ -76,7 +76,7 @@ function resumeAfterUpdate(d) {
 .top{display:flex;gap:14px;align-items:center;padding:18px 20px 12px;border-block-end:1px solid var(--line)}
 .mark{inline-size:44px;block-size:44px;flex:none;border-radius:8px;background:var(--bw-on-glass,#fafaf9);padding:6px;box-sizing:border-box;box-shadow:0 0 0 1px var(--line)}
 .mark svg{inline-size:100%;block-size:100%}
-h2{margin:0;font:700 20px/1.25 'Thmanyah Sans',system-ui,sans-serif;color:var(--navy)}
+h2{margin:0;font:700 20px/1.25 'NJ Sans',system-ui,sans-serif;color:var(--navy)}
 .sub{margin:2px 0 0;color:var(--soft);font-size:13px}
 .body{padding:12px 20px;overflow:auto}
 h3{margin:4px 0 6px;font-size:13px;color:var(--soft)}
@@ -99,7 +99,7 @@ button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .steps li[data-s="done"]{opacity:1}.steps li[data-s="done"] .dot{background:var(--ok);border-color:var(--ok);color:var(--paper);animation:pop 360ms var(--e-spring)}
 .steps li[data-s="failed"]{opacity:1;box-shadow:0 0 0 1px var(--bad) inset}.steps li[data-s="failed"] .dot{background:var(--bad);border-color:var(--bad);color:var(--paper)}
 .msg{margin:10px 0 0;min-block-size:1.4em;font-weight:600}.msg[data-k="err"]{color:var(--bad)}
-.detail{margin:4px 0 0;font:12px/1.4 'Thmanyah Sans',system-ui,sans-serif;color:var(--soft);overflow-wrap:anywhere}
+.detail{margin:4px 0 0;font:12px/1.4 'NJ Sans',system-ui,sans-serif;color:var(--soft);overflow-wrap:anywhere}
 @keyframes spin{to{transform:rotate(1turn)}}@keyframes pop{0%{transform:scale(.6)}100%{transform:scale(1)}}
 :host([data-calm="1"]) *{transition:none!important;animation:none!important}
 </style><div class="card" role="status" aria-live="polite" hidden></div><div class="bar" role="status" aria-live="polite" hidden></div><div class="scrim" hidden><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="upd-h" aria-label="Business-Wrap" tabindex="-1"></div></div>`;

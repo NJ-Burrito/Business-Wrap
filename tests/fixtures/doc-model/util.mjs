@@ -25,7 +25,7 @@ export function pageSizes(pdf) {
 /** Fonts of a PDF: [{name, type, emb}] (pdffonts). */
 export function pdfFonts(pdf) {
   const out = spawnSync(poppler('pdffonts'), [pdf], { encoding: 'utf8' }).stdout.split(/\r?\n/).slice(2).filter(Boolean);
-  return out.map((l) => ({ name: l.split(/\s+/)[0], type: / Type 3 /.test(l) ? 'Type 3' : l.slice(37, 54).trim(), line: l }));
+  return out.map((l) => ({ name: l.split(/\s+(?=(?:CID )?(?:TrueType|Type \d))/)[0], type: / Type 3 /.test(l) ? 'Type 3' : l.slice(37, 54).trim(), line: l }));
 }
 /** A solid RGBA PNG as a data URI (w × h px), alpha 255 except a transparent disc corner when `hole`. */
 export function pngUri(w = 40, h = 40, [r, g, b] = [180, 140, 60]) {

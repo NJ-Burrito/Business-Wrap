@@ -12,13 +12,11 @@ import re
 from pathlib import Path
 
 V3 = Path(__file__).resolve().parent.parent
-FONT = "../../fonts/nj-fonts/thmanyah"  # local, git-ignored; local() first so an installed face wins
+FONT = "../../fonts/nj-fonts"  # the bundled NJ-Font files
 
-FACES = [("Thmanyah Serif Display", 700, "thmanyahserifdisplay", "Bold"),
-         ("Thmanyah Serif Text", 400, "thmanyahseriftext", "Regular"),
-         ("Thmanyah Sans", 400, "thmanyahsans", "Regular"),
-         ("Thmanyah Sans", 500, "thmanyahsans", "Medium"),
-         ("Thmanyah Sans", 700, "thmanyahsans", "Bold")]
+FACES = [("NJ Serif Display", "400 700", "NJSerifDisplay"),
+         ("NJ Serif Text", "300 700", "NJSerifText"),
+         ("NJ Sans", "200 900", "NJSans")]
 
 MOTION = [("--bw-dur-instant", "press"), ("--bw-dur-fast", "hover-in, small close, cap drop"),
           ("--bw-dur-base", "hover-out, dialog open, theme cross-fade"), ("--bw-dur-slow", "panel close, scroll reveal"),
@@ -171,7 +169,7 @@ JS = """
 def faces() -> str:
     return "\n".join(
         f'@font-face {{ font-family: "{fam}"; font-weight: {w}; font-display: swap; '
-        f'src: local("{fam}"), url("{FONT}/{d}/woff2/{d}-{f}.woff2") format("woff2"); }}' for fam, w, d, f in FACES)
+        f'src: url("{FONT}/{d}-Variable.woff2") format("woff2"); }}' for fam, w, d in FACES)
 
 
 def inline_svg(p: Path) -> str:
@@ -258,7 +256,7 @@ def main():
 </section>
 
 <section id="type" class="type"><h2><span class="no">04</span>Type</h2>
-<p>Thmanyah only: Serif Display for headings, Serif Text for long reading, Sans for the interface. Arabic is never tracked and reads at 1.8 leading.</p>
+<p>NJ-Font only: Serif Display for headings, Serif Text for long reading, Sans for the interface. Arabic is never tracked and reads at 1.8 leading.</p>
 <div class="card"><p class="disp">Evidence in. One document, two languages.</p><p class="disp" lang="ar" dir="rtl">أدلة تدخل. وثيقة واحدة بلغتين.</p>
 <p class="txt">Serif Text: the page you edit is the page that prints.</p><p class="txt" lang="ar" dir="rtl">الصفحة التي تحررها هي الصفحة التي تطبع.</p>
 <p class="ui">Sans 500: Install · How it works · Features</p><p class="ui" lang="ar" dir="rtl">التثبيت · كيف يعمل · المزايا</p></div>
