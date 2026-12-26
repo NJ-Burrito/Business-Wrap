@@ -1,5 +1,5 @@
 {
-  "$comment": "Fallback used only when fonts/manifest.json is missing. The bundled NJ-Font files (OFL-1.1) are in fonts/nj-fonts; BW_FONT_DIR may override them. .ttf is preferred over .woff2 because Chrome's PDF backend writes CFF outlines as Type 3 glyph procedures.",
+  "$comment": "Fallback used only when fonts/manifest.json is missing. The bundled NJ-Font 1.1 files (OFL-1.1) are in fonts/nj-fonts; BW_FONT_DIR may override them. .ttf is preferred over .woff2 because Chrome's PDF backend writes CFF outlines as Type 3 glyph procedures.",
   "fontDirs": [
     "${BW_FONT_DIR}",
     "${BW_ROOT}/fonts/nj-fonts"

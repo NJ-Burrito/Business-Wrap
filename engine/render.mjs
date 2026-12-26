@@ -1202,6 +1202,8 @@ table.control td{font-weight:700;border-bottom:1px solid var(--rule);padding:2mm
 .cover-rule{margin:10mm 16mm 0;height:1px;background:var(--rule-strong)}
 .cover-body{flex:1;padding:0 16mm 30mm;display:flex;flex-direction:column;justify-content:center}
 .kicker{font-size:var(--t-table);font-weight:700;color:var(--accent);margin-bottom:5mm;letter-spacing:.10em}
+/* Arabic is never tracked: spaced-out NJ letters extract from the PDF as split words */
+:lang(ar) .kicker{letter-spacing:0}
 .rule-short{width:30mm;height:3px;background:var(--accent-rule);margin-bottom:7mm}
 .cover h1{color:var(--ink)}
 .cover .subtitle{font-size:var(--t-table);font-weight:400;color:var(--muted);margin-top:6mm;letter-spacing:.01em}

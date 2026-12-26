@@ -24,7 +24,7 @@
 
 ## 🎁 الملفات المضمّنة
 
-📁 `fonts/nj-fonts/`: أوزان TrueType ثابتة لملفات PDF وDOCX، وملف `woff2` متغير لكل عائلة للمحرر والموقع.
+📁 `fonts/nj-fonts/` (‏NJ-Font 1.1): أوزان TrueType ثابتة لملفات PDF وDOCX، وملف `woff2` متغير لكل عائلة للمحرر والموقع.
 
 🔐 يسمح `security/check.py` و`security/gitleaks.toml` بملفات الخط هناك وفي الملفين تحت `site/assets/fonts/` فقط. وأي ملف خط في مكان آخر يُسقط الفحص.
 

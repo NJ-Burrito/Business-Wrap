@@ -1,5 +1,5 @@
 {
-  "$comment": "Font manifest. The bundled NJ-Font files in fonts/nj-fonts (OFL-1.1) are used on every machine; BW_FONT_DIR (env, or fontDir in the gitignored .local/config.json) may hold your own copies of the same file names and wins. TrueType for print because Chrome prints CFF outlines as Type 3. ${BW_ROOT} is the repo or plugin root; other ${VAR} expand from the environment.",
+  "$comment": "Font manifest. The bundled NJ-Font 1.1 files in fonts/nj-fonts (OFL-1.1) are used on every machine; BW_FONT_DIR (env, or fontDir in the gitignored .local/config.json) may hold your own copies of the same file names and wins. TrueType for print because Chrome prints CFF outlines as Type 3. ${BW_ROOT} is the repo or plugin root; other ${VAR} expand from the environment.",
   "version": 1,
   "fontDirs": [
     "${BW_FONT_DIR}",

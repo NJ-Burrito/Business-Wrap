@@ -22,7 +22,7 @@
 
 ## 🎁 Bundled files
 
-📁 `fonts/nj-fonts/`: static TrueType cuts for PDF and DOCX, and one variable `woff2` per family for the editor and the site.
+📁 `fonts/nj-fonts/` (NJ-Font 1.1): static TrueType cuts for PDF and DOCX, and one variable `woff2` per family for the editor and the site.
 
 🔐 `security/check.py` and `security/gitleaks.toml` allow font binaries only there and in the two files under `site/assets/fonts/`. Any font file anywhere else fails the gate.
 
