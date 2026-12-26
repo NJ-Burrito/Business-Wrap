@@ -139,6 +139,9 @@
   font-size: 11.5px; line-height: 14px; font-weight: 600; white-space: normal; text-align: center;
 }
 .ribbon .rb-tools .b .w { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; inline-size: 100%; white-space: normal; text-align: center; }
+/* NJ Sans sets Arabic wider: half a point less and the full cell width keep the longest tool names on two lines */
+.ribbon .rb-tools .b:lang(ar) { padding-inline: 0; }
+.ribbon .rb-tools .b .w:lang(ar) { font-size: 11px; }
 .ribbon .rb-tools .b .i, .ribbon .rb-tools .b .ic { width: 24px; height: 24px; }
 .ribbon .b[aria-pressed="true"] { background: color-mix(in srgb, var(--on-glass) 18%, transparent); box-shadow: inset 0 -2px 0 var(--gold); }
 .ribbon .b:disabled, .ribbon .b[aria-disabled="true"] { opacity: .45; cursor: default; }
